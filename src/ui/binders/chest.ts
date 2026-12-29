@@ -1877,7 +1877,14 @@ function lay(elements: LayoutElement[], { state, file, ui, sibling }: BindContex
   // The plate of Collect's lesson, when the summary's rows stand where they stay: as far from Collect as the
   // lessons' file of the family and Text size lays it.
   if (collectDue) {
-    const plate = reserved ?? layFirstChestCollectLesson(elements, file, byKey(elements, KEY_COLLECT)[0]);
+    const collect = byKey(elements, KEY_COLLECT)[0];
+    const plate = reserved ?? layFirstChestCollectLesson(elements, file, collect);
+    // Keep focus and layout in place, but light the first Collect instruction
+    // and its button together only when the summary accepts a press.
+    if (state.run.gateTick < overlay.inputFrom) {
+      if (collect) collect.opacity = .48;
+      if (plate) plate.opacity = .48;
+    }
     if (plate !== null) {
       /** What of the chest stands on the page beside the plate: shown, not pinned, with words of the text table. */
       const others = elements.filter((el) => el !== plate && el.hidden !== true && el.pin === undefined && el.box !== undefined && hasTableWords(el));

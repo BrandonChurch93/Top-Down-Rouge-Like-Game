@@ -164,7 +164,7 @@ it('joins the flash, edges and both rings to the bent ink; the cape translates, 
       const base = ink.find(c => c[0] === s[0])!;
       expect(s.slice(1, 6)).toEqual(base.slice(1, 6));
       expect(s[6]).toBe(plan.flashRgb);
-      expect(s[7]).toBe(flags & FLAG.flash ? 1 : rig.look.flashCap);
+      expect(s[7]).toBe(flags & FLAG.flash ? .62 : rig.look.flashCap);
     }
     const rings = shapes.slice(0, -5);
     expect(new Set(rings.filter(s => s[0] === body).map(s => s[6]))).toEqual(new Set([plan.hurt.dark, plan.hurt.pale]));

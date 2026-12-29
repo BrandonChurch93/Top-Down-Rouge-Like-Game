@@ -132,6 +132,7 @@ export interface CardNamed { kind: string; item: string | null }
  */
 export interface HandFrame {
   name?: string;
+  retained?: readonly boolean[];
   stage?: StageShares | null;
   chosen?: number | null;
   before?: readonly CardNamed[] | null;
@@ -593,10 +594,11 @@ export function handParts(elements: LayoutElement[], shares: HandShares | null |
   const { cards, again } = cardRows(elements);
   cards.forEach((card, at) => {
     const said = fresh ? RESTING : shares.cards[at];
+    const fade = frame?.retained?.[at] ? WHOLE : over;
     // PICK H5: a card nothing is said of is not there.
-    made.set(card, said === undefined ? lit(card, NONE) : drawn(card, said, over, steady, travel?.rises[at]));
+    made.set(card, said === undefined ? lit(card, NONE) : drawn(card, said, fade, steady, travel?.rises[at]));
     // The whole choice beside the list takes exactly what is said of the row whose rim it wears (O2768).
-    if (again !== null && again.row === card) made.set(again.whole, said === undefined ? lit(again.whole, NONE) : drawn(again.whole, said, over, steady));
+    if (again !== null && again.row === card) made.set(again.whole, said === undefined ? lit(again.whole, NONE) : drawn(again.whole, said, fade, steady));
   });
   for (const tool of handTools(elements)) made.set(tool, lit(tool, shares.tools));
   if (stage !== null && stage !== undefined) {
