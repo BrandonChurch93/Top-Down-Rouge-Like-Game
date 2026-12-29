@@ -41,6 +41,27 @@ function contact(sink: WorldSink, x: number, y: number, angle: number, depth: nu
   };
 }
 
+// Feeding Reach hits the whole locked fan at once. Keep the needle fixed
+// on its axis, not the rider; the forelegs brace with the two sac pulses.
+export function feedingThrust(sink: Sink, x: number, y: number, angle: number,
+  r: number, half: number, t: number): void {
+  const pulse = Math.cos(4 * Math.PI * t);
+  const front = .94 * r;
+  const diameter = Math.min(.58 * r, front * 2 * Math.sin(half) / (1 + Math.sin(half)));
+  if (!limb(sink, beak, x, y, angle, front, 0, diameter, 1)) {
+    const cx = x + (front - diameter/2) * Math.cos(angle);
+    const cy = y + (front - diameter/2) * Math.sin(angle);
+    sink.add('tri', cx, cy, diameter, .14 * diameter, angle, ink, 1);
+    sink.add('tri', cx, cy, .88 * diameter, .06 * diameter, angle, 0xc5a483, 1);
+  }
+  for (const side of [-1, 1]) {
+    const across = (.205 + .024 * pulse) * r;
+    const room = .61 * r * Math.sin(half) - across * Math.cos(half);
+    const radius = Math.min(.115 * r, room);
+    if (radius > 0) limb(sink, leg, x, y, angle, .61 * r + radius, side * across, 2 * radius, side);
+  }
+}
+
 // Lance-Beak Dive and each Double-Whine Cross: one needle, forelegs
 // folding towards it. Only the tip breaks the clear strip between them.
 export function swoopLA3(sink: Sink, x: number, y: number, angle: number,

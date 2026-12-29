@@ -1,4 +1,6 @@
 import type { WorldItem, WorldSink } from '../../contracts/world';
+import { FEEDING_REACH } from '../../sim/boss/skylord-la3';
+import { feedingThrust } from './travel-la3';
 import { ashenFinality } from './ashen-finality';
 import { bellArc } from './bell-arc';
 import { bellyBelch } from './belly-belch';
@@ -106,6 +108,7 @@ export function eliteContact(it: WorldItem, card: Card, sink: WorldSink): void {
   const { x, y, r, hole } = card;
   if (card.kind === 'wedge') {
     if (hole > 0) return;
+    if (name === FEEDING_REACH) return feedingThrust(sink, x, y, card.dir, r, card.half, t);
     if (name === 'Heavy Cleave, Ironclad Captain') captainCleave(sink, x, y, card.dir, r, card.half, t);
     else if (name === 'Resonant Chime-Staff, Chime Caller') bellArc(sink, x, y, card.dir, r, card.half, t);
     else if (name === 'Frost-Wake Drag, Frost Giant Jarl') eliteLA5(sink, x, y, card.dir, r, card.half, t);
