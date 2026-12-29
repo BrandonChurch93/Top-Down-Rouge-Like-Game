@@ -40,11 +40,13 @@ export function meleeBendLA3(item: WorldItem, sink: WorldSink, key: string,
       item.card === 'Giant Hook, inherited giant Swarmer move' && key === 'field-la3/enemy_la3_bog_drowned' &&
       (item.state === 'tell' || item.state === 'strike' || item.state === 'recovery') && w && h > 0)
     return giantHook(item, t/span, w, h, rot);
-  if ((!hook && item.card !== 'Cut-in, Pack Flanker') || (item.form !== 'regular' && !reinforcement)) return;
+  const giantBite = item.form === 'giant' && item.look === 'enemy_la3_giant_marsh_leech' &&
+    item.card === 'Giant Cut-in, inherited giant Pack Flanker move' && key === 'field-la3/enemy_la3_marsh_leech';
+  const smallAttack = (item.form === 'regular' || reinforcement) && (hook || item.card === 'Cut-in, Pack Flanker');
+  if (!giantBite && !smallAttack) return;
   const cut = hook ? '/enemy_la3_bog_drowned' : '/enemy_la3_marsh_leech';
-  // A regular Cut-in has no painted lane. Keep its jaw load and release
-  // on the standing EN14-2 cut while the action sheets stream.
-  const primaryBite = !hook && item.form === 'regular' && key.endsWith(cut);
+  // Both sizes share EN14-2's raised mouth while the action sheets stream.
+  const primaryBite = giantBite || (!hook && item.form === 'regular' && key.endsWith(cut));
   const p = t / span;
   let reach: number, drop: number;
   // Reinforcements can keep the standing cut during a tell. Only a real
@@ -61,7 +63,8 @@ export function meleeBendLA3(item: WorldItem, sink: WorldSink, key: string,
     const extension = 4 * p * (1 - p);
     reach = hook ? 0.06 + 0.13 * extension : 0.04 + 0.21 * extension;
     drop = hook ? 0.19 * p - 0.04 : 0.04 - 0.08 * extension;
-  } else if (item.state === 'recover' && (key.endsWith(cut + '_strike') || key.endsWith(cut))) {
+  } else if ((giantBite && item.state === 'recovery') ||
+      (item.state === 'recover' && (key.endsWith(cut + '_strike') || key.endsWith(cut)))) {
     reach = hook ? 0.08 * (1 - p) : 0.04 * (1 - p) - 0.11 * Math.sin(Math.PI * p);
     drop = (hook ? 0.14 : 0.06) * (1 - p);
   } else return;
