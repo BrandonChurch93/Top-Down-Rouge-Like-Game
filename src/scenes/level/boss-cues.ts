@@ -11,6 +11,8 @@ import { CROSSFIRE_KEY, rimsOf } from '../../sim/boss/bombardier-la6';
 import { trampleOwn, TRAMPLE_KEY } from '../../sim/boss/bombardier-la7';
 import { SAND_PLUNGE_COLLAPSE, SAND_PLUNGE_COLLAPSE_KEY } from '../../sim/boss/runner-la4';
 import { skylordOwn } from '../../sim/boss/skylord';
+import { warlordOwn } from '../../sim/boss/warlord';
+import { BREAK_THE_SQUARE_KEY, squareOwn } from '../../sim/boss/warlord-la8';
 import { BARE_WING_VOLLEY, BARE_WING_VOLLEY_KEY, volleyOwn } from '../../sim/boss/skylord-la2';
 import { BUCK_THE_DOWNDRAFT, BUCK_THE_DOWNDRAFT_KEY, downdraftOwn } from '../../sim/boss/skylord-la4';
 import { lookFor } from '../../world/index';
@@ -215,14 +217,19 @@ export function bossFloorCues(state: State, fight: BossFight, reduceMotion: bool
   if (floor && lookFor('ring', floor.look, '')) {
     Object.assign(add('ring', fight.fight, floor.x, floor.y, floor.size), floor, { flags });
   }
-  if (square) {
+  if (fight.stage === 'fight' && fight.own[BREAK_THE_SQUARE_KEY]) {
+    const host = squareOwn(fight), role = warlordOwn(fight);
+    // Posts vanish on entry through the door. The guards can still hit while
+    // Reave finishes and through both openings, until another square forms.
+    const released = !host.formed && host.broke >= 0;
     for (const e of state.enemies) {
-      if (!e.post || e.gone || !e.contact || (e.pos.x === e.post.x && e.pos.y === e.post.y)) continue;
+      if (e.gone || !e.contact) continue;
+      const walking = square && e.post && (e.pos.x !== e.post.x || e.pos.y !== e.post.y);
+      if (!walking && !(released && role.guards.some(g => g.id === e.id))) continue;
       const it = add('ring', e.id, e.pos.x, e.pos.y, e.radius);
       it.look = HOST_SQUARE;
       it.state = 'hostContact';
     }
-  } else if (fight.own['warlord.la8']) {
     const split = hostBreak(fight, now);
     if (split) Object.assign(add('ring', fight.fight, split.x, split.y, split.size), split,
       { flags, t: reduceMotion ? .5 : split.t });
