@@ -2741,7 +2741,8 @@ export class SceneModel {
       // facing on every step (src/sim/weapons/greatsword.ts), so a painter that sweeps once round from `angle`
       // would begin anew at each turn. `angle` stays the rules' own. To undo: this line and the word's lines.
       if (first) seen.firstAngle = roundAngle(sh);
-      if (isArrowStep(sh)) {
+      const arrow = isArrowStep(sh);
+      if (arrow) {
         // The capsule already describes this step, including the short last step into a wall.
         seen.dx = it.x2 - it.x;
         seen.dy = it.y2 - it.y;
@@ -2751,17 +2752,21 @@ export class SceneModel {
         if (sh.from === now && this.bowRelease?.tick !== now) {
           this.bowRelease = { tick: now, angle: it.angle };
         }
-        // The first displayed frame may be several steps into the volley.
-        // Take the release pose and the original clear lane before either moves.
-        if (sh.from === now && !seen.bow && state.meta.start.loadout.starter === 'longbow') {
-          if (!releaseGrip) {
-            const pose = blankItem();
-            pose.starterId = 'longbow';
-            pose.mountId = state.meta.start.loadout.mount;
-            pose.bowShot = mountedBowShot(state, 0, this.bowRelease);
-            this.riderMotion(pose, state);
-            releaseGrip = hatchetGrip(pose, now);
-          }
+      }
+      // A frame may skip the throw. Capture the drawing archer's glove before
+      // a cursor reversal or the next draw moves the fan's release point.
+      const fan = sh.weapon === VOLLEY_LOOK && sh.flight && sh.shape.kind === 'capsule';
+      if ((arrow || fan) && sh.from === now && state.meta.start.loadout.starter === 'longbow' && !releaseGrip) {
+        const pose = blankItem();
+        pose.starterId = 'longbow';
+        pose.mountId = state.meta.start.loadout.mount;
+        pose.bowShot = mountedBowShot(state, 0, this.bowRelease);
+        this.riderMotion(pose, state);
+        releaseGrip = hatchetGrip(pose, now);
+      }
+      if (fan && sh.from === now && releaseGrip) it.hatchetGrip = releaseGrip;
+      if (arrow) {
+        if (sh.from === now && !seen.bow) {
           const grip = releaseGrip;
           if (grip) {
             const { x: x0, y: y0 } = state.rider.pos;
