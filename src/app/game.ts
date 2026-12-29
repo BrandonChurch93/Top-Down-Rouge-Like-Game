@@ -1441,6 +1441,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       kit.openingChest?.('cancel');
     }
     const list = start === null ? [] : startPictures(start);
+    if (opening && freshChest) kit.deferEvolutions?.(list);
     // The press is marked where its control is one of the marked and the screen it stood on is laid and holds it.
     taken = control !== null && MARKED.includes(control) && laidNow !== null && !stale && takenView(laidNow.laid, control, 0) !== null
       ? { mark: pressTaken(control), on: laidNow.laid, family: laidNow.family, level, meter: rideMeter(kit, list, config.ridePictureBytes) } : null;

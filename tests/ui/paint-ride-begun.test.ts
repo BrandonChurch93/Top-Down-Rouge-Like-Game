@@ -102,6 +102,32 @@ describe('a ride begun from the menus lets the menus\' single pictures go and th
     expect(since(log, 0, 'unload')).toEqual([]);
   });
 
+  it('readies base gear and Level Up before the first step, then replaces the painted fallback with the evolution', async () => {
+    const { itemAddress, shownItem } = await import('../../src/ui/item-art');
+    const base = itemAddress('greatsword'), partner = itemAddress('relic_whetstone');
+    const upgrade = itemAddress(shownItem({ item: 'greatsword', form: 'evolved' }));
+    const list = [base, partner, upgrade];
+    const log: string[] = [], io = ioOf(log, [upgrade]), kit = chestKit(io);
+    kit.openingChest!('defer');
+    kit.deferEvolutions!(list);
+    for (const address of list) kit.ask!(address);
+    await kit.asked!();
+    await kit.short!();
+    await kit.hold!(RUN, list);
+    const meter = kit.tally!(undefined, list);
+    expect(meter.come).toBe(meter.asked);
+    for (const key of [base, partner, file(level)]) expect(kit.texture(key)).toBeDefined();
+    expect(log).not.toContain('load ' + upgrade);
+    kit.openingChest!('live');
+    expect(log).toContain('load ' + upgrade);
+    expect(kit.texture(upgrade)).toBe(kit.texture(base));
+    io.go();
+    await new Promise(resolve => setTimeout(resolve, 0));
+    expect(kit.texture(upgrade)).toBeDefined();
+    expect(kit.texture(upgrade)).not.toBe(kit.texture(base));
+    expect(log.filter(line => line === 'load ' + upgrade)).toHaveLength(1);
+  });
+
   it('holds the lesson ribbon through immediate Pause and promotes the matching bare chest ribbon after an offline start', async () => {
     const tall = 'section.strip.iron.tall', bare = tall + '.bare';
     const raw = JSON.parse(readFileSync('public/assets/ui/kit/register.json', 'utf8'));
