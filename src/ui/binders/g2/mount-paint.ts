@@ -79,7 +79,16 @@ export function mountCanvas(original: CanvasImageSource, width: number, height: 
   ctx.translate(pad, pad);
   ctx.drawImage(base ?? original, 0, 0);
   if (marshal) marshalCape(ctx, mount);
-  if (hidePlume) for (const rect of plumes[mount] ?? []) ctx.clearRect(...rect);
+  if (hidePlume) {
+    for (const rect of plumes[mount] ?? []) ctx.clearRect(...rect);
+    // The Gravewarden hood is narrower than the coronet. Trim the exposed
+    // visor down to (but not through) the ridge of the far pauldron.
+    if (!marshal) {
+      if (mount === 'mount_war_bear') ctx.clearRect(259, 0, 32, 105);
+      if (mount === 'mount_wingless_drake') ctx.clearRect(318, 0, 28, 94);
+      if (mount === 'mount_aurochs') ctx.clearRect(303, 0, 18, 70);
+    }
+  }
   if (drawWeapon) eraseLance(ctx, mount);
   if (sheet && ranks) paintStages(ctx, mount, ranks, sheet);
   if (drawWeapon && weapon) drawWeapon(ctx, mount, weapon);
