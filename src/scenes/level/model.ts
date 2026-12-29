@@ -2820,6 +2820,9 @@ export class SceneModel {
             sh.shape.kind === 'circle' && sh.phase === SHAPE_LIVE &&
             sh.what === undefined && (seen.dx !== 0 || seen.dy !== 0)) {
           it.falconApproach = Math.atan2(seen.dy, seen.dx);
+          // The strike and its lightning open together at the last tracked
+          // point. Keep the incoming bearing, not a sliding hit circle.
+          if (!sh.flight && seen.perch) seen.dx = seen.dy = 0;
         }
         // sinceTurn resets at the tip. The first return segment aims at this
         // tick's rider, so undo just that segment to recover the exact corner.
