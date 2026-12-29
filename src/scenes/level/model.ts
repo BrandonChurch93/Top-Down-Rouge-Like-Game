@@ -190,6 +190,7 @@ const STILLED: readonly EffectKind[] = ['ring', 'spark', 'burst'];
  * age read from the world's tick in tick() and list().
  */
 interface Effect {
+  overMount?: boolean;
   shufflePose?: 'shuffleFirst' | 'shuffleSecond';
   kind: EffectKind;
   id: number;
@@ -3134,6 +3135,13 @@ export class SceneModel {
             spark.owner = e.id;
             spark.form = struck.form;
             spark.overR = struck.radius;
+            // The wolf runs across a close thrust's spark before it fades. Keep
+            // that spark over the muzzle, not the later radial shield wave.
+            if (e.weapon === CHARGE_LOOK && e.arrowWay !== undefined &&
+                state.meta.start.loadout.mount === 'mount_war_wolf' &&
+                Math.hypot(e.pos.x - r.x, e.pos.y - r.y) <= MOUNT_HALF_LENGTH_L + struck.radius) {
+              spark.overMount = true;
+            }
           }
         }
         // PICK (game-plan/BALANCE-feel.md l.177, "Light weapon hits apply `0.03 to 0.05 L`", says not which hit
@@ -10327,7 +10335,8 @@ function burstShown(look: string, form: string): boolean {
  * the lead's fx57, row (b)): every spark, which only a hit on a foe makes (onEvent, enemyHit), and a burst
  * that is no keg's (kegs.ts), no line's splash (isSplash) and is laid in this picture (burstShown).
  */
-function isOfBody(fx: { kind: string; look: string; form: string; line?: string | undefined }): boolean {
+function isOfBody(fx: Effect): boolean {
+  if (fx.overMount) return false;
   return fx.kind === 'spark' || (fx.kind === 'burst' && fx.line === undefined && !isKegLook(fx.look) && !isDeadFuseLook(fx.look) && !isStrayCoinLook(fx.look) && burstShown(fx.look, fx.form));
 }
 
