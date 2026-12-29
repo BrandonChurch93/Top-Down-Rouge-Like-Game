@@ -29,6 +29,7 @@ interface Plate {
   image: HTMLImageElement;
   fit: readonly [number, number];
   hood: boolean;
+  marshal: boolean;
   ready: Promise<void> | null;
 }
 
@@ -42,7 +43,8 @@ export function loadPlate(id?: string): Plate | undefined {
   if (cached) return cached;
   if (!Object.hasOwn(fittings, id)) return;
   const image = new Image();
-  const plate: Plate = { image, fit: fittings[id]!, hood: id === 'armour_gravewarden', ready: null };
+  const plate: Plate = { image, fit: fittings[id]!, hood: id === 'armour_gravewarden',
+    marshal: id === 'armour_crowned_marshal', ready: null };
   plates.set(id, plate);
   image.src = 'assets/outfit/loadout/'+id+'-helm.webp';
   if (!image.complete) {
@@ -73,9 +75,9 @@ export function preparePlate(id?: string): Promise<void> | null {
 export function seatPlate(ctx: CanvasRenderingContext2D, name: string, plate: Plate): void {
   const [visor, top] = plate.fit;
   ctx.save();
-  // The Gravewarden's lantern replaces the plume. The grounded plume
+  // The Gravewarden's lantern and Marshal's double crest replace the plume. The grounded plume
   // touches the cape, so follow their seam instead of clearing a box.
-  if (plate.hood && name.includes('fall-')) {
+  if ((plate.hood || plate.marshal) && name.includes('fall-')) {
     const grounded = name.endsWith('-2');
     const edge = name.startsWith('rider/edge-');
     if (edge) ctx.translate(1, 1);
@@ -94,6 +96,27 @@ export function seatPlate(ctx: CanvasRenderingContext2D, name: string, plate: Pl
     if (edge) return;
     ctx.save();
     ctx.translate(grounded ? 45 : 53, grounded ? 11 : 80);
+    if (plate.marshal) {
+      // CO2-3: keep the coronet above the visor and lay the feathers
+      // along the ground inside the shallow second cut. Stop at the fur.
+      ctx.rotate(grounded ? -1.54 : -.63);
+      ctx.scale(grounded ? .34 : .38, .36);
+      ctx.translate(-visor, -139);
+      ctx.beginPath();
+      ctx.moveTo(37, top);
+      ctx.lineTo(178, top);
+      ctx.lineTo(178, 120);
+      ctx.lineTo(165, 129);
+      ctx.lineTo(164, 164);
+      ctx.lineTo(135, 159);
+      ctx.lineTo(118, 123);
+      ctx.lineTo(37, 113);
+      ctx.closePath();
+      ctx.clip();
+      ctx.drawImage(plate.image, 0, 0);
+      ctx.restore();
+      return;
+    }
     ctx.rotate(grounded ? -1.07 : -.63);
     ctx.drawImage(plate.image, 66, 72, 120, 122, -29, -29, 43, 43);
     ctx.restore();
