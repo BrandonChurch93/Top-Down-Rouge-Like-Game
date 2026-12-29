@@ -1,4 +1,5 @@
 import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
+import { ticksOf } from '../../sim/contract/ticks';
 import { FLAG } from '../sheets/words';
 
 function ease(t: number): number {
@@ -16,6 +17,16 @@ export function vulnerableLA5(item: WorldItem, sink: WorldSink, key: string,
       now === undefined || now < start || now >= end) return;
   const base = item.picture === 2 ? 'field-la5-dread/' : 'field-la5/';
   if (key !== base + item.look + '_open') return;
+  // B1/B4 can stop well short of the full run. On the first open tick
+  // buckle over the planted pine, then recoil off the actual lane end.
+  if (item.look === 'enemy_la5_avalanche_ettin' && state === 'wallStun' &&
+      (item.card === 'B1' || item.card === 'B4')) {
+    const t = (now - start) / ticksOf(.24);
+    if (t >= 1) return;
+    const push = h * (.11 - .19 * ease(2 * t)) * (1 - t);
+    return { from: -.2*h, to: -.55*h, dx: push * Math.cos(item.angle),
+      dy: push * Math.sin(item.angle) + h * .08 * (1 - t) };
+  }
   // Only the signature stand. The loop opening and wall stun can share
   // this cut but are not another counter. The sled has its own painter.
   if (state !== (item.look === 'enemy_la5_avalanche_ettin' ? 'quarrel' : 'beat')) return;

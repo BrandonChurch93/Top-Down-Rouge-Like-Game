@@ -10,6 +10,15 @@ export interface EttinSide {
   readonly progress: number;
 }
 
+// A sidestep past the club changes the rider-relative facing, not the
+// committed charge. Keep the struck shoulder against the obstacle.
+export function ettinRushFace(item: WorldItem): number | undefined {
+  if (item.look !== 'enemy_la5_avalanche_ettin' || item.form !== 'boss' ||
+      (item.card !== 'B1' && item.card !== 'B4') ||
+      (item.state !== 'tell' && item.state !== 'strike' && item.state !== 'wallStun')) return;
+  return Math.cos(item.angle) < 0 ? -1 : 1;
+}
+
 // Two-Head Quarrel (LA5, 27–31). The sim clears held on completion.
 // Ready can outlast a tell, strike or ordinary open recovery; only the
 // actual quarrel consumes this loop's counter. The body shows that open.
