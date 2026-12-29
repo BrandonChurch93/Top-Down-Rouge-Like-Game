@@ -23,7 +23,7 @@ import { dangerOnBorder } from '../ui/border-danger';
 import { bossMarkerForm, CHEST_SOURCE, chestMarkerForm, chestsToFind, CHEVRON_SOURCE, clearOfHud, elitesToFind, eventMarks, guideMarkers, inDrawOrder, markerSource, runnerGlint, withdrawCues } from '../ui/edge-marker';
 import { MAIN_MENU } from '../ui/binders/abandon_confirm';
 import { levelName, openLevel } from '../ui/binders/g2/account';
-import { SKIP as REVEAL_SKIP } from '../ui/binders/fusion';
+import { atRest as revealAtRest, SKIP as REVEAL_SKIP } from '../ui/binders/fusion';
 import { recipeDetail } from '../ui/binders/evolve_fuse_choice';
 import { screens as BUY_SCREENS } from '../ui/binders/buy_confirm';
 import { hasRule, ruleKey, ruleMoment, stayTicks as ruleStayTicks } from '../ui/binders/land_rules';
@@ -541,6 +541,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   for (const name of Object.keys(chestPaint) as (keyof ChestShowLayers)[]) painter.guest(CHEST_SHOW_SEATS[name], chestPaint[name]);
   /** The screen of the chest: the one screen the show is drawn on (src/ui/flow.ts). */
   const CHEST_SCREEN = 'chest';
+  let shownReveal: RunUiFacts['reveal'] = null;
   /** The calm frame of the show (src/app/chest-show/index.ts, its moment `calm`), and a light that is whole. */
   const CALM_PART = 'calm', WHOLE_LIGHT = 1;
   /** The composing's key of the plate of a loop that threw. */
@@ -2847,6 +2848,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       rendered = true;
       if (normal && !driven && !stale) tabletInput.leave();
     }
+    if (rendered && submittedFrame && !stale) shownReveal = core.ui().reveal ?? null;
     if (tabletEntry && tabletEntry.frame === frame)
       tabletEntry.visible = submit && rendered && visible() ? visible : null;
     if (watch && rendered && submittedFrame && submittedFrame === composed && visible()) rememberMouseGlass(submittedFrame, visible);
@@ -2989,6 +2991,15 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   const LOST_RESUME = 'run.ctrl.lost_resume';
   function intent(i: Intent): boolean {
     refresh();
+    // Continue and Skip change the reveal immediately. A second device can
+    // confirm before the next draw; spend that edge on the old view only.
+    if (i.kind === 'confirm' && shownReveal) {
+      const chest = core.state()?.run.overlay;
+      const reveal = core.ui().reveal;
+      if (chest?.kind === 'chest' && chest.chestId === shownReveal.chestId
+          && (!reveal || revealAtRest(reveal) !== revealAtRest(shownReveal))
+          && [CHEST_SCREEN, 'evolution', 'fusion'].includes(core.screen().id)) return false;
+    }
     // AFTER A PAGE, THE FOCUS OUT OF SIGHT (the lead's term on O3110): an arrow or confirm first turns the list to
     // the focus and changes nothing by that press (./inputs/intents, `shownFirst`).
     const shown = shownFirst(i, paged === core.screen().id, focusPlaces());
