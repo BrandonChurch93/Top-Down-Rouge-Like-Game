@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import type { WorldSink } from '../../../src/contracts/world';
 import { blankItem } from '../../../src/scenes/level/kinds';
@@ -9,6 +10,52 @@ import { recorder } from '../marks/raster';
 import { eliteLA3 } from '../../../src/world/bodies/elite-la3';
 import { FLAG } from '../../../src/world/sheets/words';
 import { tellOf } from '../../sim/enemies/elites/looks';
+import { lookFor } from '../../../src/world';
+import { drop, showSheet, type PackJson } from '../../../src/world/sheets/pack';
+
+it.each(['Acid Stampede, Bile-Belly Troll', 'Mire Grasp, Coven Mire-Witch'])(
+  'shows the standing windup and live beats of %s', card => {
+    const { bed, marks } = tellOf(card), scene = new SceneModel();
+    const { state, e } = bed;
+    const pack: PackJson = JSON.parse(readFileSync('public/assets/la3/pack.json', 'utf8'));
+    const key = 'field-la3/' + e.body;
+    const draw = () => {
+      scene.tick(state, []);
+      const row = scene.list(state, 1).find(r => r.kind === 'enemy' && r.id === e.id)!;
+      const { sink } = recorder(0, state.clock.tick);
+      let lead = 0, down = 0, kick = false;
+      sink.picture = (id, _x, _y, w, h, rot, _rgb, _a, _ax, _ay, _add, _cut, bend) => {
+        if (id === 'fx-steel/dust-1') kick = true;
+        if (id !== key) return;
+        expect(bend, row.state).toBeDefined();
+        lead = (bend!.dx*Math.cos(rot) + bend!.dy*Math.sin(rot))/w;
+        down = (bend!.dy*Math.cos(rot) - bend!.dx*Math.sin(rot))/h;
+      };
+      lookFor(row.kind, row.look, row.form)!(row, sink);
+      return { lead, down, kick };
+    };
+    showSheet(pack, pack.frames[key]!.sheet, true);
+    try {
+      bed.step(e.act!.until - state.clock.tick - 1);
+      const loaded = draw();
+      bed.step();
+      expect(e.act?.state).toBe('strike');
+      const launch = draw();
+      if (card.startsWith('Acid')) {
+        expect(loaded.lead).toBeLessThan(0);
+        expect(launch.lead).toBeGreaterThan(0);
+        expect(launch.kick).toBe(true);
+      } else {
+        expect(loaded.down).toBeLessThan(0);
+        expect(launch.down).toBeGreaterThan(0);
+        const next = Math.max(...marks.map(m => m.liveAt));
+        bed.step(next - state.clock.tick - 1);
+        expect(draw().down).toBeLessThan(0);
+        bed.step();
+        expect(draw().down).toBeGreaterThan(0);
+      }
+    } finally { drop(pack); }
+  });
 
 it('shows both Troll recoveries as the rider cuts wide and returns inside the spent Belch beside live pools', () => {
   const data = buildData();
