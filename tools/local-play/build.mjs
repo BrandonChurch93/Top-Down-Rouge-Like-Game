@@ -55,6 +55,13 @@ function retryButton(help) {
 function watchPlayerBoot() {
   const boot = document.getElementById('boot');
   const fill = boot.querySelector('i');
+  // A fetched entry that cannot parse or evaluate reports to the window,
+  // not the script's load-error handler. Ignore unrelated and in-game errors.
+  const entry = document.querySelector('script[type="module"][src]')?.src;
+  const failed = event => {
+    if (boot.isConnected && entry && event.filename === entry) showRetry();
+  };
+  window.addEventListener('error', failed);
   let timer;
   const offer = document.createElement('aside');
   offer.style.cssText = 'position:fixed;inset:62% 0 0;overflow:auto;text-align:center;color:#f4ecd8;font:18px/1.5 Georgia,serif';
@@ -66,7 +73,11 @@ function watchPlayerBoot() {
   const progress = () => {
     clearTimeout(timer);
     offer.remove();
-    if (!boot.isConnected) { observer.disconnect(); return; }
+    if (!boot.isConnected) {
+      window.removeEventListener('error', failed);
+      observer.disconnect();
+      return;
+    }
     timer = setTimeout(() => document.body.append(offer), 30_000);
   };
   const observer = new MutationObserver(changes => {
