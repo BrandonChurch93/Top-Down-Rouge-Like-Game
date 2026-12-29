@@ -818,6 +818,24 @@ function called(state: State, ctx: Ctx, _host: Host, body: Enemy, born: readonly
   const mine = born.filter((e) => !e.gone && e.owner === 'enemies' && e.form === 'helper' && fileWord(e) === null
     && rosterBody(ctx.data, e.body).name === FORMATION_CARRIERS.file);
   if (mine.length === 0) return;
+  placeRanks(state, ctx, ring, mine, (e, head, way, place) => {
+    e.ai[FILE_KEY] = { id: Number.MAX_SAFE_INTEGER - head.id, x: way.x, y: way.y };
+    if (e !== head) {
+      e.pos.x = e.prev.x = place.x;
+      e.pos.y = e.prev.y = place.y;
+    }
+  });
+}
+
+export function acolyteMarks(state: State, ctx: Ctx, entries: readonly Vec[], radius: number): Vec[] {
+  const mine = entries.map(pos => ({ pos, radius }));
+  if (state.boss?.ring) placeRanks(state, ctx, state.boss.ring, mine, (e, _head, _way, place) => { e.pos = place; });
+  return mine.map(e => e.pos);
+}
+
+// The warning and the birth must split files at the same wall, clearance and grid-axis boundaries.
+function placeRanks<T extends { pos: Vec; radius: number }>(state: State, ctx: Ctx, ring: Vec,
+  mine: readonly T[], placeAt: (e: T, head: T, way: Vec, place: Vec) => void): void {
   const gap = landRuleAttackNumber(CARD, 'fileGap_L');
   const most = landRuleAttackNumber(CARD, 'fileMost');
   const clear = ctx.data.number('boss_helper_clearance_L');
@@ -829,8 +847,7 @@ function called(state: State, ctx: Ctx, _host: Host, body: Enemy, born: readonly
     const way = wayThrough(ring, head.pos);
     const toward = (rider.x - head.pos.x) * way.x + (rider.y - head.pos.y) * way.y;
     if (toward <= 0) continue;
-    const word = { id: Number.MAX_SAFE_INTEGER - head.id, x: way.x, y: way.y };
-    head.ai[FILE_KEY] = { ...word };
+    placeAt(head, head, way, head.pos);
     for (let k = 1; k < most && at < mine.length; k++) {
       const e = mine[at]!;
       // `+ 0`: no negative zero in a place.
@@ -838,11 +855,7 @@ function called(state: State, ctx: Ctx, _host: Host, body: Enemy, born: readonly
       if (hypot(rider.x - place.x, rider.y - place.y) < clear) break;
       const free = ctx.modules.field.freePlace?.(state, ctx, place, e.radius);
       if (free !== undefined && (free.x !== place.x || free.y !== place.y)) break;
-      e.pos.x = place.x;
-      e.pos.y = place.y;
-      e.prev.x = place.x;
-      e.prev.y = place.y;
-      e.ai[FILE_KEY] = { ...word };
+      placeAt(e, head, way, place);
       at += 1;
     }
   }

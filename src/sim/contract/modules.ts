@@ -834,6 +834,8 @@ export interface EnemiesModule extends Resumable {
    * into files sees the whole call at once. To undo: drop the call; no state is kept by it.
    */
   landRuleCalled?(state: State, ctx: Ctx, body: Enemy, born: readonly Enemy[]): void;
+  /** Preview the called Acolytes' ranks without spawning bodies or claiming formation slots. */
+  acolyteMarks?(state: State, ctx: Ctx, entries: readonly Vec[], radius: number): Vec[];
   /**
    * R97 (kit/REQUESTS.md; the lead's order of Dec 4, 2026, 9:16 AM MT; the manager's BUILD-53, point 10 (b),
    * work/manager/BUILD-53.md l.60: "THE PROMISE IS OF THE BIRTH: the count told is the count born. What the

@@ -7466,6 +7466,9 @@ export class SceneModel {
       this.entryMarks(fight, marks, ROLE_CALL.phase, span > 0 ? clamp01((now + alpha - from) / span) : 1, until, until);
       return;
     }
+    // A full Acolyte cap has no entry cue. Its raw radial spawn
+    // requests are never a fallback for the two marching files.
+    if (fight.card === 'Giant Marble Acolyte') return;
     const marks = fight.own['marks'];
     if (fight.own['attack'] !== 'warcry' || !Array.isArray(marks)) return;
     const id = fight.own['hazard'];
@@ -7513,7 +7516,9 @@ export class SceneModel {
     it.t = t;
     it.liveAt = liveAt;
     it.endAt = endAt;
-    if (ring) {
+    // Followers queue outside the ring. Only a head on the wall needs
+    // the entry painter's inward offset to clear the wall.
+    if (ring && !(fight.card === 'Giant Marble Acolyte' && Math.hypot(x - ring.x, y - ring.y) > ring.r + it.size)) {
       it.x2 = ring.x;
       it.y2 = ring.y;
       it.size2 = ring.r;
