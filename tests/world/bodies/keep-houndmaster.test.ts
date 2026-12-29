@@ -6,6 +6,43 @@ import { drop, hold, type PackJson } from '../../../src/world/sheets/pack';
 import { recorder } from '../../scenes/level/run';
 import { item } from '../marks/raster';
 
+it('moves and lashes on the first Keep cut until the command sheet takes over', () => {
+  const pack = JSON.parse(readFileSync('public/assets/la1/pack.json', 'utf8')) as PackJson;
+  const body = houndmasterBody(), command = 'command-la1/' + HOUNDMASTER_PART + '/';
+  const prefix = 'first-la1/' + HOUNDMASTER_PART + '/';
+  const key = prefix + 'idle-1', lash = prefix + 'lash-tell-4';
+  const f = pack.frames[key] ?? pack.frames[command + 'idle-1']!;
+  const first = { ...pack, frames: { [key]: f, [lash]: pack.frames[lash] ?? pack.frames[command + 'lash-tell-4']! } };
+  const next = { ...pack, frames: Object.fromEntries(Object.entries(pack.frames).filter(([k]) => k.startsWith(command))) };
+  hold(first);
+  onTestFinished(() => { drop(next); drop(first); });
+  const draw = (state: string, now: number, facing: 1 | -1, card = '') => {
+    const rec = recorder();
+    const paint = keepHoundmasterFallback(body.id, 'namedElite');
+    expect(paint).not.toBeNull();
+    paint!(item('enemy', { look: body.id, form: 'namedElite', size: body.radiusL, facing, speed: 1,
+      x: 3, y: 4, state, card, until: 100 }), { ...rec.sink, now });
+    expect(rec.pictures[0]).toMatchObject({ x: 3, y: 4 });
+    return rec;
+  };
+  const left = draw('move', 30, -1).pictures[0]!;
+  expect(left).toMatchObject({ frame: key, sx: -f.wL, ax: f.ax, ay: f.ay });
+  expect(draw('move', 31, 1).pictures[0]).toMatchObject({ frame: key, sx: f.wL });
+  expect(draw('move', 31, 1).pictures[0]!.sy).not.toBe(left.sy);
+  for (const attack of body.clips.attacks) {
+    const card = attack.names[0]!;
+    const tell = draw('tell', 99, 1, card), hit = draw('strike', 99, 1, card);
+    expect(tell.pictures[0]!.frame).toBe(attack.prefix === 'lash' ? lash : key);
+    expect(hit.pictures[0]!.frame).toBe(key);
+    expect(tell.pictures[0]!.rot).toBeLessThan(0);
+    expect(hit.pictures[0]!.rot).toBeGreaterThan(0);
+    expect(tell.parts.some(p => p.shape === 'annulus')).toBe(false);
+    expect(hit.parts.some(p => p.shape === 'annulus')).toBe(attack.prefix === 'lash');
+  }
+  hold(next);
+  expect(draw('move', 32, 1).pictures[0]!.frame).toBe(command + 'idle-1');
+});
+
 it('keeps the Houndmaster’s two attacks and fall distinct with only six command cuts', () => {
   const native = JSON.parse(readFileSync('public/assets/la1/pack.json', 'utf8')) as PackJson;
   const body = houndmasterBody(), prefix = 'command-la1/' + HOUNDMASTER_PART + '/';
