@@ -23,7 +23,9 @@ export function bossBendLA5(item: WorldItem, sink: WorldSink, key: string,
   if (!tell && !strike && state !== 'recovery') return;
   if (start === undefined || end === undefined || now === undefined || now < start || now >= end) return;
   const base = (item.picture === 2 ? 'field-la5-dread/' : 'field-la5/') + item.look;
-  if (tell ? key !== base + '_tell' : strike ? key !== base + '_strike' :
+  const braced = item.look === 'enemy_la5_avalanche_ettin' && (card === 'B1' || card === 'B4') &&
+    key === base + '_strike';
+  if (tell ? !braced && key !== base + '_tell' : strike ? key !== base + '_strike' :
       key !== base && key !== base + '_strike') return;
   const age = now - start, p = age/(end - start);
   const load = ease(1.5*p), settle = 1-ease(p);
