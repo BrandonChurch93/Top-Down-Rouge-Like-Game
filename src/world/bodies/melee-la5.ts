@@ -14,6 +14,31 @@ function ease(t: number): number {
   return q*q*(3-2*q);
 }
 
+// Both 192×157 strike cuts have the upright sword behind the pauldron.
+// Double the seam at the wrist and in the clear column beside the guard:
+// no stretched pixels join the moving grip to the hip. Traverse from
+// bottom right so the sword crosses in front of the coat, not behind it.
+function broadsword(body: PictureBend, w: number, h: number, rot: number, angle: number,
+  swing: number, follow: number): PictureBend {
+  const aim = Math.atan2(Math.sin(angle - rot), Math.sign(w)*Math.cos(angle - rot));
+  const turn = swing * (1.66 + .72*aim) + .54*follow;
+  const c = Math.cos(turn), s = Math.sin(turn);
+  const xs = [192, 109, 109, 98, 80, 0];
+  const points = [157, 78, 78, 56, 0].flatMap((y, row) => xs.map((x, col) => {
+    const u = x/192, v = y/157;
+    if (row < 2 || col < 2 || x === 0) return { u, v, du: 0, dv: 0 };
+    // Undo the row lean on the blade only: tip to knuckle stays rigid.
+    const share = Math.max(0, Math.min(1, ((v-1)*h-body.from)/(body.to-body.from)));
+    const dx = share*(body.dx*Math.cos(rot) + body.dy*Math.sin(rot))/w;
+    const dy = share*(body.dy*Math.cos(rot) - body.dx*Math.sin(rot))/h;
+    const px = x-98, py = y-56;
+    return { u, v,
+      du: ((c-1)*px - s*py + swing*(29 + 23*Math.cos(aim)))/192 - dx,
+      dv: (s*px + (c-1)*py + swing*(9 + 19*Math.sin(aim)) + 15*follow)/157 - dy };
+  }));
+  return { ...body, pins: { columns: xs.length, points } };
+}
+
 export function meleeBendLA5(item: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
   const wolf = item.look === 'enemy_la5_snow_stalker';
@@ -56,13 +81,13 @@ export function meleeBendLA5(item: WorldItem, sink: WorldSink, key: string,
     return bend(.15, .55, (.05 - .12*a + .07*b)*(1-c), (.09 - .06*b)*(1-c));
   }
 
-  // EN18-1, 192x157: the drawn blade points back over the shoulder.
-  // Raise it, then pivot the upright strike blade above the fist (row 56).
-  // A small mirrored cross-cut remains visible even on a vertical lock.
+  // EN18-1: the drawn blade points back over the shoulder.
   if (state === 'tell') return bend(.24, .9, -.085*b, .065*a - .145*b);
   if (state === 'strike') {
     const chop = bend(.62, 1, .055 + .105*a + .045*b, .015 + .07*b + .035*c);
-    return { ...chop, dx: chop.dx + face*h*(.055*b + .035*c) };
+    return broadsword({ ...chop, dx: chop.dx + face*h*(.055*b + .035*c) },
+      w, h, rot, item.angle, ease(beat/1.55), ease((beat-1.55)/.95));
   }
-  return bend(.22, .78, (.105 - .15*a + .045*b)*(1-c), (.09 - .07*b)*(1-c));
+  const recover = bend(.22, .78, (.105 - .15*a + .045*b)*(1-c), (.09 - .07*b)*(1-c));
+  return key === base ? recover : broadsword(recover, w, h, rot, item.angle, 1-a, 1-a);
 }
