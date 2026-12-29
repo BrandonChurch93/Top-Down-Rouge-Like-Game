@@ -106,7 +106,8 @@ import { screens as ENDING_SCREENS } from '../ui/binders/campaign_ending';
 import { OPENS } from '../ui/binders/g2/deeds';
 import { knownIds, landCode } from './save/index';
 import type { RunRead, Saves } from './save/index';
-import { SEEN_NEW } from '../ui/binders/store';
+import { SEEN_NEW, stockOf, tileControl, type StoreView } from '../ui/binders/store';
+import type { Control } from '../ui/compose';
 import { savedStore } from './saved-store';
 import { doorsEarned } from './earned-doors';
 import type { Stages } from './earned-doors';
@@ -390,6 +391,7 @@ export interface Core {
   turn(deg: number): Taken;
   /** The view the road holds of the screen showing, for its binder (BindContext.view); undefined where the road holds none. */
   view(): unknown;
+  storeShown(controls: readonly Control[]): void;
   /**
    * THE SETTINGS' SAVE GROUP WITH THE PACKS' ROW (the keeper's rows O65 and O470 (2); game-plan/PACKS.md l.178:
    * "the row `RESTORE PURCHASES` in Settings (S22)", "Both are drawn only with `packs` on"): the file the pack
@@ -2321,6 +2323,12 @@ export function createCore(options: CoreOptions): Core {
     if (typeof thing !== 'string' || !STARTERS.includes(thing)) return undefined;
     return (view as BuyView | null | undefined)?.over === 'loadout' ? { type: DEED.equipStarter, starter: thing } : undefined;
   }
+  /** A tap or a whole row of newly visible Store tiles takes one account write. */
+  function markSeen(ids: readonly string[]): void {
+    if (saves === null) kept = { ...kept, fresh: (kept.fresh ?? []).filter((id) => !ids.includes(id)) };
+    else if (!readsOnly()) void saves.changeAccount((draft) => { draft.fresh = draft.fresh.filter((id) => !ids.includes(id)); });
+  }
+
   /**
    * A deed handed on: the account's change, or the app's own. False where it is refused. `also`: a second deed
    * of the account laid in the same change where the first is taken (`putOn`).
@@ -2366,9 +2374,7 @@ export function createCore(options: CoreOptions): Core {
       // leaves the account's list of the new at once (src/app/save/account.ts, `fresh`: "who shows a thing takes
       // its id out"). The tile is picked where nothing is written too: a page that reads only writes nothing
       // (exact-rules l.129, H6).
-      const thing = String(deed.thing);
-      if (saves === null) kept = { ...kept, fresh: (kept.fresh ?? []).filter((id) => id !== thing) };
-      else if (!readsOnly()) void saves.changeAccount((draft) => { draft.fresh = draft.fresh.filter((id) => id !== thing); });
+      markSeen([String(deed.thing)]);
       return true;
     }
     if (deed.type === BIND_KEY) {
@@ -4629,6 +4635,18 @@ export function createCore(options: CoreOptions): Core {
       return ui;
     },
     fading,
+    storeShown(controls) {
+      if (menu.id !== 'store' || fixed !== null || !menuView || readsOnly()) return;
+      const view = menuView as StoreView;
+      if (!view.fresh.length) return;
+      const shown = stockOf(view).filter(({ id }) => view.fresh.includes(id) && controls.some(c =>
+        c.id === tileControl(id) && c.enabled && !c.unseen && !c.stop && c.reach === undefined && !c.across
+      )).map(item => item.id);
+      if (!shown.length) return;
+      // LR511 (17)(ae): leave the tags on this tab, but not on a later visit.
+      markSeen(shown);
+      menuView = { ...view, fresh: view.fresh.filter(id => !shown.includes(id)), tagged: [...(view.tagged ?? []), ...shown] };
+    },
     view() {
       if (fixed !== null || (sim !== null && !aside)) return undefined;
       if (menu.id === SETTINGS) return settingsView();
