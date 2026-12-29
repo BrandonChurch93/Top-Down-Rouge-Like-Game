@@ -1,8 +1,11 @@
 import type { State } from '../../sim/contract/index';
+import { ticksOf } from '../../sim/contract/ticks';
+import { settingNumber } from '../../data/settings';
 import { coinLook, FLAG, gemLook, type DrawItem } from './kinds';
 
 type Loot = State['field'];
 type Stamp = (kind: 'coin' | 'gem', id: number, x: number, y: number) => DrawItem;
+const sweepTicks = ticksOf(settingNumber('victory_settle_s'));
 
 // Reused scratch lists, rebuilt from this picture alone. A pull can persist
 // beyond normal reach (Horn, boss shower), so follow the field's own IDs.
@@ -33,17 +36,33 @@ export class MagnetPull {
   }
 
   draw(state: State, still: boolean, x: number, y: number, stamp: Stamp) {
+    // The Archon's ring XP is paid directly at finish, not placed in field.gems.
+    // Rebuild its visible sweep from the saved clear clock, even after a take-up.
+    const fight = state.boss;
+    const rim = state.run.phase === 'settling' && state.meta.level.land === 8 &&
+      fight?.stage === 'dead' && fight.last && state.stats.lordKilled ? fight.ring : null;
     // F4: everything is already paid, even beyond the camera. Show one
     // stationary emblem per collected kind rather than a field of moving loot.
     if (still) {
       const gem = state.field.gems[0], coin = state.field.coins[0];
-      if (gem) {
-        const item = stamp('gem', gem.id, x - 0.24, y + 0.55);
-        item.look = gemLook(gem.tier);
+      if (gem || rim) {
+        const item = stamp('gem', gem?.id ?? -1, x - 0.24, y + 0.55);
+        item.look = gemLook(gem?.tier ?? 0);
         item.flags |= FLAG.reduceMotion;
       }
       if (coin) stamp('coin', coin.id, x + 0.24, y + 0.55).look = coinLook(coin.gold);
       return;
+    }
+    if (rim) {
+      const left = (state.run.settleUntil - state.clock.tick) / sweepTicks;
+      for (let i = 0; i < 16 && left > 0; i++) {
+        const angle = i * Math.PI / 8;
+        // Stagger the inward scatter, then draw every shard under the saddle.
+        const share = left * (1 - (1 - left) * ((i * 7) % 5) * .18);
+        const gx = rim.x + rim.r * Math.cos(angle);
+        const gy = rim.y + rim.r * Math.sin(angle);
+        stamp('gem', -1-i, x + (gx-x)*share, y + (gy-y)*share).look = gemLook(0);
+      }
     }
     for (const g of this.gems) stamp('gem', g.id, g.pos.x, g.pos.y).look = gemLook(g.tier);
     for (const c of this.coins) stamp('coin', c.id, c.pos.x, c.pos.y).look = coinLook(c.gold);
