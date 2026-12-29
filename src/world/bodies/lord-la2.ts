@@ -88,6 +88,19 @@ export function lordBendLA2(item: WorldItem, sink: WorldSink, key: string, _x: n
   const load = ease(t*1.3), settle = 1-ease(t), arc = Math.sin(Math.PI*t);
   let aim = item.angle, push: number, drop: number;
   switch (card) {
+    case 'W1': {
+      if (state !== 'recovery' || item.heldSince !== undefined || item.glamour) return;
+      // Hook the crown down over the stopped hooves, shake off the dirt,
+      // then carry the low axe back across the chest. This is plain
+      // recovery, not the shorn-shoulder bonus pose.
+      const brake = 1 - ease((t - .64) / .36);
+      const shake = Math.sin(4 * Math.PI * ease((t - .16) / .48));
+      const skull = item.picture === 3 ? 112 : 141;
+      const dx = w * ((.07 + .032 * ease(t / .16)) * brake + .04 * shake);
+      const dy = h * ((.105 + .068 * ease(t / .16)) * brake + .018 * shake);
+      return { from: -h * 32 / 234, to: -h * skull / 234,
+        dx: dx * Math.cos(rot) - dy * Math.sin(rot), dy: dx * Math.sin(rot) + dy * Math.cos(rot) };
+    }
     case 'W2':
       // fanCard advances the leading edge by one tick on entry. Its
       // turn is clockwise in the world, even on the mirrored plate.

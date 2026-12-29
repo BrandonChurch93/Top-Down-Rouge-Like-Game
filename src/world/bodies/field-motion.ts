@@ -163,6 +163,8 @@ function striking(state: string | undefined): boolean {
 }
 
 function releasing(item: WorldItem, state: string | undefined, since: number | undefined, at: number): boolean {
+  // Antler Rush brakes on arrival, including a short run into the rim.
+  if (item.look === 'enemy_la2_the_horned_warden' && item.card === 'W1') return false;
   // These are sustained attacks. Lower the blades at the Champion's pivot
   // and the spear as the Huntsman skids, on the first safe tick.
   if (item.look === 'enemy_la6_dread_champion' || spearVault(item)) return false;
