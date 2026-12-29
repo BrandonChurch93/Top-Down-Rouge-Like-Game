@@ -136,7 +136,7 @@ export interface Forms {
   /**
    * A PRESS OF THE PLAYER ASKS AGAIN (row O1494 (C); the plate's TRY AGAIN): the clocks of the files that did not
    * come are not waited for, so each is asked for at its next asking. Their count of failures stays: one that
-   * fails again waits twice as long, as before. Nothing is asked here, and nothing on its way is touched.
+   * fails again waits twice as long, as before. A timed-out form can race its still pending import.
    */
   again(): void;
 }
@@ -152,6 +152,7 @@ const browserIo: FormsIo = { loaded: loadedLayout, load: loadLayout, table: widt
 export function formsOf(given: Partial<FormsIo> = {}, deferStopped = false): Forms {
   const io: FormsIo = { ...browserIo, ...given };
   const asks = new Map<string, Ask>();
+  let retryBlocked: (() => void) | undefined;
   let frame = 0;
   let tableHeld = false;
   let landRules = true;
@@ -268,10 +269,27 @@ export function formsOf(given: Partial<FormsIo> = {}, deferStopped = false): For
       if (io.loaded(id, moment, family, textPct) !== null) return false;
       const at = asks.get(layoutPath(id, moment, family, textPct));
       if (!at) return false;
-      if (at.coming === null) return at.tries > 0;
-      return at.demandWait?.last === frame && frame - at.demandWait.start >= DEMAND_WAIT;
+      if (at.coming === null) {
+        retryBlocked = undefined;
+        return at.tries > 0;
+      }
+      if (at.demandWait?.last !== frame) return false;
+      const waited = frame - at.demandWait.start;
+      // Only a form blocking the visible screen gets to bring forward its
+      // existing chunk retry. Leave the other half for the answer to arrive.
+      if (import.meta.env.LOCAL_PLAY && (waited === DEMAND_WAIT / 2 || waited >= DEMAND_WAIT)) {
+        const player = globalThis as typeof globalThis & {
+          __duskScreen?: { demand(id: string, family: Family, pct: number, moment: string, pressed?: boolean): void };
+        };
+        if (waited < DEMAND_WAIT) player.__duskScreen?.demand(id, family, textPct, moment);
+        else retryBlocked = () => player.__duskScreen?.demand(id, family, textPct, moment, true);
+      }
+      return waited >= DEMAND_WAIT;
     },
     again() {
+      // Only Try Again spends a fresh URL. The panel itself and Back do not.
+      retryBlocked?.();
+      retryBlocked = undefined;
       for (const at of asks.values()) {
         if (at.coming === null) at.left = 0;
         delete at.demandWait;

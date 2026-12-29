@@ -4,7 +4,6 @@ export function screenRequests(onFailure = () => {}) {
   // Only the opening plan and its selected pose can report a Title stall.
   // Let a single rejected import recover quietly on its next URL.
   const title = /^\.\/(?:map_title-|layouts-\w+-title-)/;
-  const worldMap = /^\.\/(?:map_world_map-|layouts-\w+-world_map-)/;
   const titleWait = name => {
     if (title.test(name)) {
       globalThis.dispatchEvent?.(new Event('dusk-title-wait'));
@@ -12,16 +11,15 @@ export function screenRequests(onFailure = () => {}) {
   };
   const chunks = new Map();
   const waiting = new Set();
+  const active = new Map();
   let interrupted = new Set();
   const screen = (name, reload) => {
     if (chunks.has(name)) return chunks.get(name);
     let next = 0, held;
     const request = first => {
       if (held) return held;
-      // A silent first World Map otherwise reaches the form's Back / Try
-      // Again panel before the normal 12-second retry can help.
-      const opening = next === 0 && (worldMap.test(name) ||
-        (title.test(name) && globalThis.document?.getElementById('boot')));
+      const opening = next === 0 && title.test(name) && globalThis.document?.getElementById('boot');
+      let race = !!opening;
       let timer, lost, retry;
       const loading = new Promise((resolve, reject) => {
         lost = () => reject(new Error('Screen did not load: ' + name));
@@ -35,17 +33,20 @@ export function screenRequests(onFailure = () => {}) {
           pending++;
           answer.then(resolve, error => {
             // Even a failed alternate can still be rescued by the original.
-            if (opening ? --pending === 0 : attempt === next - 1) reject(error);
+            if (race ? --pending === 0 : attempt === next - 1) reject(error);
           });
         };
         // A native import cannot be aborted. Go around a silent module-map
         // entry once, then give control to the existing Back / Try Again UI.
-        retry = () => {
-          if (!waiting.delete(retry)) return;
+        retry = (demand = false, pressed = false) => {
+          if (!waiting.delete(retry) && !pressed) return;
+          // A press can bypass both silent URLs. Any success still wins,
+          // but a fresh rejection should return control to the player.
+          race = !pressed && (race || demand);
           clearTimeout(timer);
           // Race the small opening plan early, without bringing the visible
           // offer or final timeout forward. Only one timer is live at a time.
-          if (opening) timer = setTimeout(() => {
+          if (opening && !pressed) timer = setTimeout(() => {
             titleWait(name);
             timer = setTimeout(lost, 18_000);
           }, 9_000);
@@ -53,11 +54,13 @@ export function screenRequests(onFailure = () => {}) {
           start();
         };
         waiting.add(retry);
+        active.set(name, { retry, first: next === 0 });
         timer = opening ? setTimeout(retry, 3_000)
           : setTimeout(() => { titleWait(name); retry(); }, 12_000);
         start();
       });
       held = loading.finally(() => {
+        active.delete(name);
         waiting.delete(retry);
         interrupted.delete(retry);
         clearTimeout(timer);
@@ -74,6 +77,23 @@ export function screenRequests(onFailure = () => {}) {
     };
     chunks.set(name, request);
     return request;
+  };
+  // The map and its selected layout load in series. Spend at most one
+  // alternate on the actual outstanding chunk, never on another pose.
+  screen.demand = (id, family, pct, moment, pressed = false) => {
+    const map = './map_' + id + '-';
+    const layout = './layouts-' + family + (pct === 100 ? '' : '_t' + pct) + '-' + id + '-';
+    // Match layoutScript's device twins as well as its unsuffixed poses.
+    const device = /^.+_(keys|pad)(?:_not_approved)?$/.exec(moment)?.[1];
+    for (const [name, { retry, first }] of active) {
+      if (!first && !pressed) continue;
+      if (!name.startsWith(map)) {
+        if (!name.startsWith(layout)) continue;
+        if (/^(keys|pad)-/.exec(name.slice(layout.length))?.[1] !== device) continue;
+      }
+      retry(true, pressed);
+      return;
+    }
   };
   // Back alone spends no request. On the next launch, bring forward the
   // single retry only for imports still waiting from the abandoned ride.

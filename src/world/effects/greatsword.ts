@@ -83,6 +83,15 @@ export function keyAt(t: number): number {
   return k < 1 ? 1 : k > early ? early : k;
 }
 
+/** Follow the painted lead through the middle of each key, without
+ * snapping the wrist when the trail switches pictures. */
+export function sideBladeAt(t: number): number {
+  const key = Math.max(0, t * (SWING.keys - 1) / SWING.wholeFrom - .5);
+  if (key >= 2) return BLADE_AT[2];
+  const i = key < 1 ? 0 : 1;
+  return BLADE_AT[i] + (BLADE_AT[i + 1]! - BLADE_AT[i]) * (key - i);
+}
+
 /** How bright the cut is at a share of its life: whole, then down to `fadeTo` at its end. */
 export function lightAt(t: number): number {
   if (t <= SWING.fadeFrom) return 1;

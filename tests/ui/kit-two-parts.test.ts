@@ -83,6 +83,35 @@ describe('the kit in two parts', () => {
   const behind = (io: KitIo): TwoParts => paint.kitOf(MADE_UP, io, paint.CARD_FREED_AT_RIDE, null, true) as TwoParts;
   const settled = (promise: Promise<unknown>): (() => boolean) => { let done = false; void promise.then(() => { done = true; }, () => { done = true; }); return () => done; };
 
+  it('starts the opening field while parchment warms, but its first user joins the same request', async ({ onTestFinished }) => {
+    vi.stubEnv('LOCAL_PLAY', 'true');
+    onTestFinished(() => { vi.unstubAllEnvs(); });
+    const { register } = readRegister({ version: 1, fonts: {}, parts: {
+      hud: row('hud', { hold: RUN }), 'floor.parchment': row('paper', { hold: RUN }),
+    } });
+    const net = gate();
+    let page = 'title';
+    const kit = paint.kitOf(register, net.io, false, null, true, false, null, () => page);
+    kit.warmRide!();
+    const ready = settled(kit.short!());
+    await net.turn();
+    expect(ready()).toBe(false);
+    await net.let(at('hud'));
+    expect(ready()).toBe(true);
+    page = 'teach_captions';
+    const field = settled(kit.hold!(RUN, []));
+    await net.turn();
+    expect(field()).toBe(true);
+    page = 'level_up';
+    const rail = settled(kit.take!([at('paper')]));
+    await net.turn();
+    expect(rail()).toBe(false);
+    await net.let(at('paper'));
+    expect(rail()).toBe(true);
+    expect(kit.texture(at('paper'))).toBeDefined();
+    expect(net.asked.filter(a => a === at('paper'))).toHaveLength(1);
+  });
+
   it('starts live Ride before the Winter Crown cue, then repaints it without shortening driven waits', async () => {
     const cue = 'assets/mutations/mutation_frost_winter_crown_cue.webp';
     const { register } = readRegister({ version: 1, fonts: {}, parts: { hud: row('hud', { hold: RUN }) } });

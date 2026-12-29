@@ -803,10 +803,12 @@ function seatedMotion(rider: WorldItem, pose: RiderPose, seated: string, base: n
   const sword = seated === 'knight-greatsword' && !pose.fall && Math.abs(w) === 1 ? rider.swordFacing : undefined;
   const hand = bow ? (Math.cos(bow.angle) < 0 ? -1 : 1) : sword ?? side;
   const swing = moving && seated === 'knight-greatsword' ? rider.swordSweep ?? 0 : 0;
-  const lean = base + flailLean(rider, w) + hand * swing * 0.28 + (bow ? Math.sin(bow.angle) * 0.32 : 0);
+  const swordLean = hand * swing * 0.28;
+  const lean = base + flailLean(rider, w) + swordLean + (bow ? Math.sin(bow.angle) * 0.32 : 0);
   // Project from the raised grip to chest height and remove the key's uphill rake.
   const aim = moving && sword !== undefined ? rider.swordAim : undefined;
-  const turn = aim && (Math.atan2(Math.sin(aim.angle) + .5, Math.cos(aim.angle)) + .21) * aim.reach;
+  // The trail already supplies the sweep. Don't turn the steel a second time with the shoulder.
+  const turn = aim && (Math.atan2(Math.sin(aim.angle) + .5, Math.cos(aim.angle)) + .21) * aim.reach - swordLean;
   const reach = .09 * (aim?.reach ?? 0);
   return { bow, hand, upper: bow || sword !== undefined ? hand : w, brace: -hand * (bow?.pull ?? 0) * 0.04, lean, turn, reach };
 }
@@ -1134,7 +1136,7 @@ export const FLASH_LINE: FlashLine = 'pale';
 /**
  * What the hit's white shape is laid at, as a share of it: the setting `flashing` in the scene's words
  * (GAME-PLAN-settings.md l.36; the manager's BUILD-31 (b), Dec 3, 2026; agreed with the scene's builder).
- * on: the item carries `flash` for `flash_hit_pulse_s`, and the white shape is laid whole. reduced: it carries
+ * on: the item carries `flash` for `flash_hit_pulse_s` at full strength (the seated painter keeps ink under it). reduced: it carries
  * `hitTint` for the same ticks and never `flash`: the pulse is capped, the white shape laid at the share
  * `look.flashCap` of rig.json, so his own colours stand under it and he is never a flat white figure. off:
  * neither bit, and nothing is laid over him: the outline of rule 7 and the recoil tell the hit.
@@ -1328,6 +1330,9 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     const offer = proof.flash;
     const beat = Math.floor(struck ? sinceEnd ?? 0 : item.hitAt === undefined ? 0 : (sink.now ?? 0) - item.hitAt);
     const capped = proof.flashing === 'reduced' || (item.flags & world.FLAG.flash) === 0;
+    // Full seated hit only. Wash each painted layer once, before its black
+    // edge, so the horse underneath cannot bleach the cape or armour twice.
+    const paintedHit = !offer && lit === 1 && !struck && line === 'pale' && hurt && pose.hurt > 0;
     const shareAt = (list: readonly number[]): number => (lit > 0 && beat >= 0 && beat < p.flashTicks ? (list[beat] ?? 0) * (capped ? RIG.look.flashCap : 1) : 0);
     const body = offer ? shareAt(capped ? offer.reduced.body : offer.body) : lit;
     const glow = offer ? shareAt(capped ? offer.reduced.light : offer.light) : 0;
@@ -1413,6 +1418,7 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
       if (part === species && item.look) {
         beastMarks(sink, part, key, item.look, baseFrame, xAt(at), yAt(at), w, rot, frames, mountNoseOf(item.mountId, key));
       }
+      if (paintedHit) shape(part, key, xAt(at), yAt(at), rot, p.flashRgb, .62, undefined, key !== frost && key !== wing);
       if (edged) one(`${part}/edge-${key}`, at, rot);
       if (light > 0) {
         if (look.auraGlaze > 0) one(`${part}/rim-${key}`, at, rot, look.auraGlaze * left, p.aura.gold);
@@ -1670,7 +1676,7 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
       for (const l of rig) { layer(...l); over(...l); }
     } else {
       for (const l of rig) layer(...l);
-      for (const l of rig) over(...l);
+      if (!paintedHit) for (const l of rig) over(...l);
     }
     if (grip && key) {
       // Do not mirror the bearing again when the mount turns. The edge

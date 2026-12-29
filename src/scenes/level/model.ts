@@ -30,6 +30,7 @@ import { fieldContact } from './field-contact';
 import { lungeContact, lungeFront } from './lunge-contact';
 import { travelContact } from './travel-contact';
 import { flatRootLock } from '../../world/marks/flat-roots';
+import { sideBladeAt } from '../../world/effects/greatsword';
 import { CINDER_FALL } from '../../world/marks/cinder-card';
 import { BELL_LOOK, CATHEDRAL_LOOK, COMET_LOOK, FLAIL_LOOK, HORN_LOOK, HUNT_LOOK, LANCE_LOOK, PYRE_LOOK, RAY_LOOK, SNARES_SPRUNG_OVER_THE_BODIES, hazardLookParts } from './kinds';
 import type { AshBody, BlastBody, DeadBody } from './bodies';
@@ -2859,9 +2860,8 @@ export class SceneModel {
         // facing the same way across both, but let a new tell choose again.
         if (sh.weapon === 'greatsword' && sh.shape.kind === 'sector' && roundAngle(sh) === undefined) {
           const held = previous?.swordFacing;
-          const { x, y } = wayForward(state);
+          const { x } = wayForward(state);
           seen.swordFacing = held ?? (x === 0 ? state.rider.facing : x < 0 ? -1 : 1);
-          seen.swordAim = held === undefined ? Math.atan2(y, Math.abs(x)) : previous?.swordAim;
         }
       }
       // A WHOLE ROUND KEEPS THE ANGLE OF ITS FIRST TICK (row O3674; the lead's scene248 of Dec 13, 2026,
@@ -3923,10 +3923,13 @@ export class SceneModel {
       stand(fx, fx.x + fx.ox, held(fx.x + fx.ox, fx.y + fx.oy, box), box);
     }
     const met = this.metNumbers;
-    // A phone-sized sweep can fill more than a whole stack across the knight.
+    // A sweep can fill more than a whole stack across the knight.
     // Open a lane for the mount before stacking, not on every frame of the rise:
     // the offset then follows the struck body without flipping sides as it moves.
-    const crowded = state.meta.capRow.name === 'phone' && count + born.length > NUMBER_STEPS_MOST + 1;
+    const phone = state.meta.capRow.name === 'phone';
+    const crowded = count + born.length > (phone ? 1 : 2) * (NUMBER_STEPS_MOST + 1);
+    // In a full ring of melee attackers, leave their inward swing visible too.
+    const laneRadius = phone ? MOUNT_HALF_LENGTH_L : 2 * MOUNT_HALF_LENGTH_L;
     const rider = state.rider.pos;
     const gap = crowded ? Math.max(clear, NUMBER_CLEAR_PX * pointL) : 0;
     const sideSpace = Math.max(clear, gap);
@@ -3952,10 +3955,10 @@ export class SceneModel {
       const ownY = fx.y;
       const ownPx = fx.px;
       const ownPy = fx.py;
-      if (crowded && ownY + box.y1 > rider.y - MOUNT_HALF_LENGTH_L &&
+      if (crowded && ownY + box.y1 > rider.y - laneRadius &&
           ownY + box.y0 - rises < rider.y + this.riderR) {
         const dx = ownX - rider.x;
-        const lane = MOUNT_HALF_LENGTH_L + (box.x1 - box.x0) / 2 + clear;
+        const lane = laneRadius + (box.x1 - box.x0) / 2 + clear;
         // Taper the shift so neighbouring labels don't all land on the same edge.
         const shift = Math.max(0, lane - Math.abs(dx) / 3);
         fx.ox = dx < 0 ? -shift : shift;
@@ -7568,9 +7571,14 @@ export class SceneModel {
         // Draw back on the tell, pass through guard, then settle before the next tell.
         r.swordSweep = sense * (sh.phase === SHAPE_TELL ? -Math.sin(t * Math.PI / 2)
           : t < 2 / 3 ? -Math.cos(t * 1.5 * Math.PI) : Math.sin((1 - t) * 1.5 * Math.PI));
-        if (seen?.swordAim !== undefined) {
+        if (seen?.swordFacing !== undefined) {
           const reach = sh.phase !== SHAPE_TELL && t < 2 / 3 ? 1 : Math.abs(r.swordSweep);
-          r.swordAim = { angle: seen.swordAim, reach };
+          // The hand is mirrored, the sector is not. Keep the committed
+          // side even when the sweep crosses the vertical behind the grip.
+          const lead = sideBladeAt(sh.phase === SHAPE_TELL ? 0 : t);
+          const edge = sh.shape.dir + sense * (2 * lead - 1) * sh.shape.halfAngle;
+          const angle = Math.atan2(Math.sin(edge), Math.max(0, seen.swordFacing * Math.cos(edge)));
+          r.swordAim = { angle, reach };
         }
         break;
       }
@@ -7840,7 +7848,11 @@ export class SceneModel {
           const { x, y, x0, y0, span, coverAt } = seen.bow;
           const travel = Math.hypot(shot.x2 - x0, shot.y2 - y0);
           const lift = span > 0 ? Math.max(0, 1 - travel / span) : 0;
-          const share = coverAt === undefined ? lift : Math.min(lift, Math.max(0, (coverAt - travel) / BOW_LIFT_L));
+          // Let the shaft leave along the string's aim before lowering it
+          // onto the ground lane. Close hits and cover need the full descent.
+          const clear = shot.look === 'longbow' && shot.form === 'base' && span === BOW_LIFT_L;
+          const share = coverAt !== undefined ? Math.min(lift, Math.max(0, (coverAt - travel) / BOW_LIFT_L))
+            : clear ? lift + lift * lift * (1 - lift) : lift;
           shot.bowLaunch = shot.stateSince === now
             ? { x: x + rx - x0, y: y + ry - y0, share, travel }
             : { x, y, share, travel };
@@ -10113,7 +10125,6 @@ interface SeenShape {
   caught?: readonly { id: number; until: number }[];
   tick: number; dx: number; dy: number; sense: 1 | -1; item: DrawItem;
   swordFacing?: 1 | -1 | undefined;
-  swordAim?: number | undefined;
   /** A whole round's angle on the first tick the scene saw it (roundAngle; row O3674), `undefined` on every other shape. */
   firstAngle: number | undefined;
   /**

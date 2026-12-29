@@ -1336,8 +1336,10 @@ export function createCore(options: CoreOptions): Core {
   const returning = (): boolean => store.hasSave() || (saves !== null && saves.rides() >= ONE_RIDE);
   /** The rides begun: the profile's where a save is given, else those since the page loaded. The next ride's seed is drawn from it. */
   const begun = (): number => (saves !== null ? saves.rides() : store.runsStarted());
-  /** The page reads only: another page writes the profile (exact-rules l.129, H6). */
-  const readsOnly = (): boolean => saves !== null && saves.status() === ELSEWHERE;
+  // A failed takeover may leave only a placeholder wallet beside the displaced
+  // campaign. Allow Export and Retry, not a second run or purchases on that wallet.
+  const readsOnly = (): boolean => saves !== null && (saves.status() === ELSEWHERE ||
+    (saves.local() === 'unreachable' && saves.temporaryExport() !== null));
   /**
    * THE RIDE OF A PAGE THAT READS ONLY GOES NO FURTHER (the lead's row of Dec 10, 2026, 2:39 PM MT, fault 1b:
    * "the old tab after Take over is told nothing ... RESUME rides on, Victory says the gold is already in the
@@ -1374,7 +1376,12 @@ export function createCore(options: CoreOptions): Core {
    * other page's notice composes Take over alone): that offer is this same Export, and it hands the temporary
    * progress, which the save keeps as a code (OWED O2531).
    */
-  const exportOf = (): string | null => (saves === null ? null : readsOnly() ? saves.temporaryExport() : saves.exportCode());
+  const exportOf = (): string | null => {
+    if (saves === null) return null;
+    // A failed takeover read can leave a blank account under the storage
+    // banner. The displaced campaign still belongs to both Export buttons.
+    return saves.temporaryExport() ?? (readsOnly() ? null : saves.exportCode());
+  };
   /**
    * The view of a save this build cannot read is the way still: it stands, or the Delete it opened does. It
    * says its trouble itself and carries no banner; neither does the prompt over it (SCREENS-menus.md l.550:

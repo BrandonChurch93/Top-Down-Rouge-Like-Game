@@ -5,9 +5,10 @@ import { createSaves, memoryDoor, readCode, settingRules } from '../../src/app/s
 import { composed, quietField, SEED, toDefeat, windowOf } from './helpers';
 import { browser, rules, turn, unanswered, until } from './save/web';
 
-it.each(['purchase', 'identical'])('takeover during a pending account write: %s', async scenario => {
+it.each(['purchase', 'identical', 'delayed query', 'delayed read', 'lost writer'])('pending setting during Store confirmation: %s', async scenario => {
   const web = browser(), first = web.tab(), disk = new Map<string, string>();
-  const a = createSaves({ door: memoryDoor(disk), tabs: first.tabs });
+  const door = memoryDoor(disk);
+  const a = createSaves({ door, tabs: first.tabs });
   await a.open();
   const prompts: ((confirmed: boolean) => void)[] = [];
   const core = createCore({ window: windowOf('wide'), seed: SEED, saves: a,
@@ -22,15 +23,62 @@ it.each(['purchase', 'identical'])('takeover during a pending account write: %s'
   const b = createSaves({ door: memoryDoor(disk), tabs: web.tab().tabs });
   await b.open();
   first.freeze();
-  const pending = a.setSetting(flag, scenario === 'purchase');
-  await turn(); // The ordinary write is waiting on the frozen tab's claim check.
-  if (scenario === 'purchase') expect(core.act('menu.store.buy.confirm')).not.toBe('none');
+  // A blocked slot read cannot be superseded. Preserve the displaced-export
+  // case even though the browser query alone no longer blocks confirmation.
+  let resumeRead: (() => void) | undefined;
+  if (scenario === 'purchase' || scenario === 'delayed read') {
+    const read = door.read;
+    door.read = async key => {
+      door.read = read;
+      await new Promise<void>(resolve => { resumeRead = resolve; });
+      return read(key);
+    };
+  }
+  const pending = a.setSetting(flag, scenario !== 'identical');
+  await turn();
+  if (scenario === 'purchase' || scenario === 'delayed read') expect(resumeRead).toBeDefined();
+  if (scenario === 'lost writer') {
+    expect((await unanswered(web, b.takeOver())).status).toBe('saved');
+    const stored = new Map(disk);
+    expect(core.act('menu.store.buy.confirm')).not.toBe('none');
+    const displaced = a.exportCode();
+    await turn();
+    await first.wake();
+    await pending;
+    expect(a.status()).toBe('elsewhere');
+    expect(a.temporaryExport()).toBe(displaced);
+    expect(disk).toEqual(stored);
+    return;
+  }
+  const before = new Map(disk);
+  if (scenario !== 'identical') expect(core.act('menu.store.buy.confirm')).not.toBe('none');
   expect(a.status()).toBe('saved');
   expect(a.hasPendingWrites()).toBe(true);
+  if (scenario === 'delayed read') {
+    await turn();
+    expect(disk).toEqual(before);
+    resumeRead!(); // Finish the slot read, but keep the browser query frozen.
+  }
+  if (scenario === 'delayed query' || scenario === 'delayed read') {
+    await turn();
+    const banked = new Map(disk);
+    const fresh = createSaves({ door: memoryDoor(new Map(banked)), tabs: browser().tab().tabs });
+    await fresh.open();
+    expect(fresh.account()).toMatchObject({
+      gold: price, unlocks: { weapons: ['knight_lance'] }, settings: { [flag]: true },
+    });
+    await first.wake();
+    await pending;
+    await turn();
+    expect(disk).toEqual(banked);
+    expect(a.hasPendingWrites()).toBe(false);
+    return;
+  }
   const displaced = a.exportCode();
   expect((await unanswered(web, b.takeOver())).status).toBe('saved');
   const stored = new Map(disk);
   await first.wake();
+  resumeRead?.();
   await pending;
   expect(a.status()).toBe('elsewhere');
   expect(a.account().gold).toBe(2 * price);
