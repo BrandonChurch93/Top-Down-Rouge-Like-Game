@@ -277,14 +277,15 @@ export interface Saves {
    * is written in the task that asked, ahead of every write that waits its turn, on the token alone and
    * under this page's own name (rule 2); what else memory owes the store follows in its turn, under the
    * guard. A page that reads only, that holds no claim or that cannot save writes nothing (rule 1); a
-   * hiding told twice with the same state writes once.
+   * hiding told twice with the same state writes once. A projected Collect can
+   * supply its snapshot's recipe tallies without changing the live ride's counts.
    * MEASURED Dec 3, 2026, Chromium 159.0.8154.6: of a page that ends, a write made in the task of
    * `pagehide` or `visibilitychange` reached the storage 5 times of 5, and a write made after an answer of
    * the browser's locks 0 times of 5 (five ways to end a page).
    * An old tab whose claim was taken while it ran no task, and whose first task after is its own hiding,
    * still reads its old token and writes: to its own name, which no page reads (rule 6).
    */
-  leave(state: State, why: string): Promise<Saved>;
+  leave(state: State, why: string, snapshotTallies?: RideTallies): Promise<Saved>;
   /** The player's deliberate discard of the ride under way or of one that cannot be read. */
   discardRun(): Promise<Saved>;
   /** Settle the ride: one receipt for its id, paid once however often this is called. */
@@ -1506,9 +1507,9 @@ export function createSaves(options: SavesOptions): Saves {
       return queued(commitAll);
     },
 
-    leave(state, why) {
+    leave(state, why, snapshotTallies) {
       if (activeRun === null || refuses()) return Promise.resolve({ saved: false });
-      const body = runBody(activeRun, why, state, rules, tallies, tallies?.revealedLoan);
+      const body = runBody(activeRun, why, state, rules, snapshotTallies ?? tallies, tallies?.revealedLoan);
       // Told twice (by the document and by the window) with the same state: the store has it, or a hiding
       // of this task is handing it over. (The same text waiting in the queue for the browser's answer is
       // not that: it is written here, now.)

@@ -3041,7 +3041,13 @@ export function createCore(options: CoreOptions): Core {
       // delayed or put in another order, and a body pressed from outside (`Core.press`) is no press of this door.
       if (rewardTaken !== null && held.includes(rewardTaken)) return 'none';
       // The Collect taken is kept by its own body, so the page can ask whether it still waits for its step (row O4504, `Core.closeOwed`).
-      if (control === 'run.chest.collect') { const close: InputBody = { type: 'prompt', prompt: 'chestCollect' }; closeTaken = close; rewardTaken = close; return send(close); }
+      if (control === 'run.chest.collect') {
+        const close: InputBody = { type: 'prompt', prompt: 'chestCollect' };
+        closeTaken = rewardTaken = close;
+        const taken = send(close);
+        checkpointCollect(state);
+        return taken;
+      }
       if (control === 'run.chest.redraw' && redrawDim(state, overlay) === null) { const redraw: InputBody = { type: 'prompt', prompt: 'chestRedraw' }; rewardTaken = redraw; return send(redraw); }
       return 'none';
     }
@@ -4131,6 +4137,26 @@ export function createCore(options: CoreOptions): Core {
     if (saves !== null && ours && events.some((event) => event.type === 'checkpoint')) {
       saves.counted({ slain, escaped, kills, evolved, fused }, ui.revealedNow !== undefined);
     }
+  }
+
+  // Collect can be the last browser task before a tab disappears. Run the
+  // queued inputs on a copy, stopping before combat, without advancing live tallies.
+  function checkpointCollect(state: State): void {
+    if (playback || !ours || saves === null || readsOnly() || state.run.overlay?.kind !== 'chest') return;
+    const copy = structuredClone(state);
+    const checkpoint = resumeSim(copy, modules(), { data });
+    // Keep the current input gate: this is not a new Resume.
+    if (copy.run.overlay) copy.run.overlay.inputFrom = state.run.overlay.inputFrom;
+    const report = checkpoint.step([...held, { type: BACKGROUND }]);
+    if (!report.checkpoints.some(c => c.why === 'afterCollect')) return;
+    const forms = { evolved: [...evolved], fused: [...fused] };
+    for (const event of report.events) {
+      if (event.type === 'evolved' && !forms.evolved.includes(event.item)) forms.evolved.push(event.item);
+      if (event.type === 'fused' && !forms.fused.includes(event.into)) forms.fused.push(event.into);
+    }
+    // Match away() so a following pagehide with the same snapshot is deduplicated.
+    const why = report.checkpoints[report.checkpoints.length - 1]!.why;
+    void saves.leave(checkpoint.saved(), why, { slain, escaped, kills, ...forms });
   }
 
   function away(): { state: State; why: string } | null {
