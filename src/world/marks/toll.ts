@@ -35,14 +35,14 @@ interface Lines { readonly dark: number; readonly pale: number; readonly surroun
 export interface TollAsk { readonly run: number | null; readonly drain?: number }
 
 const dropAt = ticksOf(lordNumber(TOLL_SIGNS.heading, 'outEnd_s'));
-const returnAt = ticksOf(lordNumber(TOLL_SIGNS.heading, 'backAt_s'));
+export const tollReturnAt = ticksOf(lordNumber(TOLL_SIGNS.heading, 'backAt_s'));
 
 // During the harmless drop the hazard is a tell again, but its original
 // tell share is already spent. Follow the same two boundaries as the crest.
 export function tollDrop(it: WorldItem, elapsed: number): TollAsk {
   if (!it.lordMark || it.mark !== 'cone.front' || it.form !== 'tell' ||
-      elapsed < dropAt || elapsed >= returnAt) return { run: null };
-  const t = (elapsed - dropAt) / (returnAt - dropAt);
+      elapsed < dropAt || elapsed >= tollReturnAt) return { run: null };
+  const t = (elapsed - dropAt) / (tollReturnAt - dropAt);
   return { run: null, drain: it.flags & REDUCE_MOTION_BIT ? chevronStep(t) : t };
 }
 

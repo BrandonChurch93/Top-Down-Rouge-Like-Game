@@ -39,7 +39,7 @@ import { laneTeeth, teethAsk, type TeethAsk } from './teeth';
 import { notchAsk, notchMarks } from './notch';
 import { divePair, diveRoom, rimCaps, rimStroke, type DiveRoom } from './dive';
 import { shockTicks, ticksRoom } from './shock';
-import { tollDrop, tollRoom, tollSigns, type TollAsk } from './toll';
+import { tollDrop, tollReturnAt, tollRoom, tollSigns, type TollAsk } from './toll';
 import { lordTell } from './lord-tells';
 import { lordStrike } from './lord-strikes';
 import { reave } from './reave';
@@ -1494,6 +1494,10 @@ export function strikesNow(it: WorldItem, sink: WorldSink): boolean {
   const liveAt = it.liveAt;
   if (it.form !== 'live' || liveAt === undefined || sink.now === undefined) return false;
   const age = sink.now - liveAt;
+  // The Toll keeps one locked footprint through the harmless drop. Its
+  // returning crest becomes dangerous again without a new hazard id.
+  if (it.lordMark && it.card === TOLL_SIGNS.card && age >= tollReturnAt)
+    return age - tollReturnAt <= ACCENT_TICKS;
   return age >= 0 && age <= ACCENT_TICKS;
 }
 
