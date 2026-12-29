@@ -531,11 +531,13 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     lean = quiet ? .13 : -.08*coil + .42*tip - .13*sinkIn;
     stretch = quiet ? .78 : 1 - .12*coil - .27*tip - .29*sinkIn;
   } else if (item.raiseRise !== undefined && !figure) {
-    // Stay planted throughout the birth, including a hold mid-rise. Never
-    // borrow a stride frame or a foot lift from the walking swarm.
+    // Ring Call's Thralls pursue before contact grace ends. Keep the rise
+    // at ground level and use the pursuit clock for their feet only.
     key = baseKey;
     lift = 0;
     stretch = quiet ? 1 : item.raiseRise;
+    if (item.look === 'enemy_la2_briar_thrall')
+      cycle = paceCycle({ ...item, raiseRise: undefined }, now);
   } else if (openLord) {
     // The open window starts on recovery tick zero, before the usual release
     // hold expires. These cuts share the standing phase's canvas and feet.
