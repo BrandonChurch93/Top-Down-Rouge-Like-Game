@@ -408,7 +408,31 @@ const blockTold = new WeakMap<LayoutFile, WeakMap<WindowLayout, HudRect[]>>();
 // carried layout intact: both the binder and the occlusion test read this version.
 const seraphBars = new WeakMap<LayoutFile, LayoutFile>();
 const archonBars = new WeakMap<LayoutFile, LayoutFile>();
+const phoneLordBars = new WeakMap<LayoutFile, LayoutFile>();
+
+// A lord on the north causeway catches the sideways phase pill's empty
+// left margin, dimming the phase throughout the tell. Use the upright
+// phone's 109-point pill with the same 90-point label and flush right end.
+// Both the occlusion check and the binder must see the narrower footprint.
+function phoneLordBar(file: LayoutFile): LayoutFile {
+  const cached = phoneLordBars.get(file);
+  if (cached) return cached;
+  const pill = file.elements.find(el => el.name === 'phase tag pill')?.box;
+  const trim = (pill?.[2] ?? 0) - 109;
+  if (trim <= 0) return file;
+  const elements = file.elements.map(el => {
+    if (!el.box || (el.name !== 'phase tag pill' && el.name !== 'phase tag')) return el;
+    const [x, y, w, h] = el.box as [number, number, number, number];
+    const plate = el.name === 'phase tag pill';
+    return { ...el, box: [x + (plate ? trim : trim / 2), y, plate ? w - trim : w, h] };
+  });
+  const compact = { ...file, elements };
+  phoneLordBars.set(file, compact);
+  return compact;
+}
+
 export function flightBar(file: LayoutFile, state: State): LayoutFile {
+  if (file.shape === 'sideways_phone' && (state.boss?.phases ?? 1) > 1) return phoneLordBar(file);
   if (file.shape !== 'computer') return file;
   const archon = state.boss?.card === 'The Dawn Archon';
   if (!archon && state.boss?.card !== 'Seraph of the Long Watch') return file;
