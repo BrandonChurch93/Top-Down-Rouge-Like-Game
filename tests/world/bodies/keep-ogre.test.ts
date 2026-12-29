@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { SceneModel } from '../../../src/scenes/level/model';
+import { lookFor } from '../../../src/world/index';
 import { OGRE_PART } from '../../../src/world/bodies/big/ogre';
 import { keepOgreFallback } from '../../../src/world/bodies/keep-ogre';
 import { groupsOf } from '../../../src/world/sheets/levels';
@@ -13,29 +14,33 @@ it('keeps the Siege-Breaker on his actual charge until his own sheet arrives', (
   const boss = enter(f, 1);
   const pack: PackJson = JSON.parse(readFileSync('public/assets/la1/pack.json', 'utf8'));
   const rescue = 'rescue-la1/' + OGRE_PART + '/';
-  const groups = groupsOf(pack, 'LA1.1')!.filter(g => g !== OGRE_PART);
+  const first = 'first-la1/' + OGRE_PART + '/';
+  const groups = groupsOf(pack, 'LA1.1')!.filter(g => g !== OGRE_PART && g !== 'keep-rescue');
   hold(pack, groups);
   onTestFinished(() => drop(pack));
-  expect(keepOgreFallback(boss.body, 'boss')).toBeNull();
-  holdGroup(pack, 'keep-rescue');
   expect(keepOgreFallback(boss.body, 'giant')).toBeNull();
   const frames = new Set<string>();
-  untilPhase(f, 'tell', 'charge');
   const draw = () => {
     const row = scene.list(f.state, 1).find(q => q.kind === 'enemy' && q.id === boss.id)!;
     const { sink } = recorder(.01, f.state.clock.tick);
     let frame = '';
     sink.picture = (key, x, y, w, _h, _rot, _tint, _alpha, ax, ay) => {
-      if (!key.startsWith(rescue) && !key.startsWith(OGRE_PART + '/charge-')) return;
+      if (!key.startsWith(first) && !key.startsWith(rescue) && !key.startsWith(OGRE_PART + '/charge-')) return;
       expect([x, y, Math.sign(w)]).toEqual([row.x, row.y, row.facing]);
       const native = frameInfo(key)!;
       expect([ax, ay]).toEqual([native.ax, native.ay]);
       expect(Math.abs(w)).toBeCloseTo(native.wL);
       frame = key;
     };
-    keepOgreFallback(row.look, row.form)!(row, sink);
+    lookFor('enemy', row.look, row.form)!(row, sink);
     return frame;
   };
+  scene.tick(f.state, []);
+  expect(draw()).toBe(first + 'rest-1');
+  untilPhase(f, 'tell', 'charge');
+  scene.tick(f.state, []);
+  expect(draw()).toBe(first + 'charge-tell-4');
+  holdGroup(pack, 'keep-rescue');
   while (own(f).phase !== 'recovery') {
     scene.tick(f.state, []);
     const frame = draw();

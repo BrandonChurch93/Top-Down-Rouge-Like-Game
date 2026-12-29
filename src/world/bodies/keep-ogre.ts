@@ -5,10 +5,12 @@ import { OGRE_PART, ogreBody } from './big/ogre';
 import { bigPainter } from './big/painter';
 
 const rescue = 'rescue-la1/' + OGRE_PART;
+const first = 'first-la1/' + OGRE_PART;
+let resident: WorldPainter | undefined;
 let painted: WorldPainter | undefined;
 let dedicated: WorldPainter | undefined;
 
-// Only the six native cuts on the Keep's base sheet. Never leave the
+// Only the six native cuts on the Keep's rescue sheet. Never leave the
 // running pose up during recovery or start the charge on the warning.
 function rescueKey(clip: string): string {
   switch (clip) {
@@ -25,17 +27,22 @@ function rescueKey(clip: string): string {
 export function keepOgreFallback(look: string, form: string): WorldPainter | null {
   if (look !== 'enemy_la1_siege_breaker_ogre' || form !== 'boss') return null;
   if (frameInfo(OGRE_PART + '/rest-1')) return dedicated ??= bigPainter(ogreBody(), frameInfo);
-  if (!frameInfo(rescue + '/rest-1')) return null;
-  if (painted) return painted;
+  if (frameInfo(rescue + '/rest-1')) return painted ??= backup(rescue, rescueKey);
+  if (!frameInfo(first + '/rest-1') || !frameInfo(first + '/charge-tell-4')) return null;
+  // The first sheet has no overhead club. Don't signal a charge for
+  // Smash or Quake, or keep its wind-up on screen after launch.
+  return resident ??= backup(first, clip => clip === 'charge-tell' ? 'charge-tell-4' : 'rest-1');
+}
+
+function backup(part: string, key: (clip: string) => string): WorldPainter {
   const body = ogreBody();
   // Keep the real charge's shortened run, attack lean, foot anchor,
   // shadow and death clock. No new collision, lane or impact layer.
-  painted = bigPainter({
-    ...body, part: rescue,
+  return bigPainter({
+    ...body, part,
     poseAt(at, now) {
       const pose = bigPoseAt(body.clips, at, now);
-      return { ...pose, frame: rescueKey(pose.clip), ease: undefined };
+      return { ...pose, frame: key(pose.clip), ease: undefined };
     },
   }, frameInfo);
-  return painted;
 }
