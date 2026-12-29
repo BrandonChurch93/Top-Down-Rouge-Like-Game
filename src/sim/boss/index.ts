@@ -3614,7 +3614,7 @@ function callHelpers(state: State, ctx: Ctx, fight: BossFight): void {
   const giant = enemyById(state, fight.enemyId);
   // At release only the actual wall entries remain. A rider arriving at
   // the last instant may have moved a head off the preceding tell.
-  if ((fight.card === 'Giant Marble Acolyte' || fight.card === 'Giant Ash Thrall') && fight.entryMarks) {
+  if ((fight.card === 'Giant Marble Acolyte' || fight.card === 'Giant Ash Thrall' || fight.card === 'Giant Boar Raider') && fight.entryMarks) {
     fight.entryMarks.marks = born.map(e => ({ x: e.pos.x, y: e.pos.y }));
   }
   if (giant && born.length > 0) ctx.modules.enemies.landRuleCalled?.(state, ctx, giant, born);
@@ -5081,7 +5081,7 @@ function actState(phase: string): 'move' | 'tell' | 'strike' | 'recover' {
 function keepMarks(state: State, ctx: Ctx, fight: BossFight, own: BossOwn): void {
   const told = fight.entryMarks;
   const ranks = fight.card === 'Giant Marble Acolyte' ? ctx.modules.enemies.acolyteMarks : undefined;
-  const preview = (ranks || fight.card === 'Giant Ash Thrall') && own.phase === 'tell' && own.attack === 'warcry';
+  const preview = (ranks || fight.card === 'Giant Ash Thrall' || fight.card === 'Giant Boar Raider') && own.phase === 'tell' && own.attack === 'warcry';
   if (!told && !preview) return;
   let call: Hazard | undefined;
   if (own.attack === 'warcry') for (const h of state.hazards) if (h.owner === 'boss' && h.id === own.hazard && h.phase !== 'spent') call = h;
@@ -5091,7 +5091,7 @@ function keepMarks(state: State, ctx: Ctx, fight: BossFight, own: BossOwn): void
   }
   if (preview) {
     // Radial marks are spawn requests. Recheck clearance and the cap until
-    // release. Thralls enter singly; only the Acolytes form files.
+    // release. Boar Raiders and Thralls enter singly; only the Acolytes form files.
     const entries: Vec[] = [];
     const room = callRoom(state, kitFor(state, ctx));
     for (const mark of own.marks) {
