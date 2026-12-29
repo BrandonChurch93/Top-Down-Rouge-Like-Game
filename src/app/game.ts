@@ -146,6 +146,7 @@ import { landCode, watchPageHidden } from './save/index';
 import type { Saved, Saves } from './save/index';
 import { choicesOf } from './store';
 import { rideFetch } from './ride-fetch';
+import { rideCaps } from './ride-caps';
 import { ridePictures, startPictures } from './ride-list';
 import { MARKED, PRESSED, pressTaken, takenView } from '../ui/press-taken';
 import type { PressTaken, Tally } from '../ui/press-taken';
@@ -1840,6 +1841,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     let stockHand: LayoutFile | undefined;
     let laid = plated ? plateView(whole, core.under().id) : bound(screen.id, room.file, state, facts, !core.fixed(), room.sibling, core.view(), core.flashing(), 'presenter', secondPad,
       fades || troubled ? false : driven ? 'driven' : stock => { stockHand = stock; });
+    if (!plated && !core.fixed() && padThere && lastDevice === 'pad' && lay.family === 'computer'
+        && (screen.id === 'land_view' || screen.id === 'loadout')) {
+      const level = screen.id === 'land_view' ? (core.view() as { level?: number } | undefined)?.level : undefined;
+      laid = rideCaps(laid, core.bindings(), focus.peek(screen, controlsNow()), level);
+    }
     const uprightBound = stockHand ?? laid;
     // UNDER THE FALLEN PROMPT THE CLEAR PATCH STANDS ON THE RIDER (row O1381; src/ui/revive-patch.ts, floor reader
     // 7's; SCREENS-run.md l.1129): the carried ground's clear patch is written with its middle on the rider's ground
