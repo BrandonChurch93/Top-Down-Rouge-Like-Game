@@ -4450,6 +4450,7 @@ export class SceneModel {
     it.firstLightSpent = undefined;
     it.antlerFork = undefined;
     it.backdraftBloom = undefined;
+    it.wiltOwed = undefined;
     it.hostPosts = undefined;
     it.smashLand = undefined;
     it.dropLand = undefined;

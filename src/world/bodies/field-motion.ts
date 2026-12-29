@@ -5,7 +5,7 @@ import { settingNumber } from '../../data/settings';
 import { ticksOf } from '../../sim/contract/ticks';
 import { gustLA4 } from '../marks/gust-la4';
 import { mothDust } from './dive-la7';
-import { mothSearchEyes } from './vulnerable-la7';
+import { duchessSpores, mothSearchEyes } from './vulnerable-la7';
 import { paintArbiterAngles } from '../arbiter-angles';
 import { paintRackVent } from '../mire-bomb';
 import { paintBloomSeam } from '../backdraft-bloom';
@@ -703,6 +703,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     if (item.rackVent !== undefined && key.endsWith('_open'))
       paintRackVent(sink, item.rackVent, quiet, x, y, w, h, rot, bend);
     if (item.look === 'enemy_la7_deaths_head_moth') mothSearchEyes(item, sink, key, x, y, w, h, rot, bend);
+    if (active && item.look === 'enemy_la7_spore_duchess') duchessSpores(item, sink, key, x, y, h, rot, bend);
     if (item.state === 'wallStun') titanImpact(item, sink);
     // The field painter admits enemy_laN_* only. Use its signed width so the
     // drawn weapon and the attacking hand flip together on a left-facing cut.

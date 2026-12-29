@@ -8,6 +8,7 @@ import { marksmanOwn, type Shot } from '../../sim/boss/marksman';
 import { facingDeadShare } from './bodies';
 import { bombardierOwn } from '../../sim/boss/bombardier';
 import { CROSSFIRE_KEY, rimsOf } from '../../sim/boss/bombardier-la6';
+import { trampleOwn, TRAMPLE_KEY } from '../../sim/boss/bombardier-la7';
 import { SAND_PLUNGE_COLLAPSE, SAND_PLUNGE_COLLAPSE_KEY } from '../../sim/boss/runner-la4';
 import { skylordOwn } from '../../sim/boss/skylord';
 import { BUCK_THE_DOWNDRAFT, BUCK_THE_DOWNDRAFT_KEY, downdraftOwn } from '../../sim/boss/skylord-la4';
@@ -136,6 +137,9 @@ export function bossBodyCues(it: DrawItem, state: State, fight: BossFight, e: En
   }
   if (it.card === 'Bo1' && it.state === 'tell' && fight.own.bombardier) {
     it.lobThrown = bombardierOwn(fight).lob.thrown;
+  }
+  if (it.look === 'enemy_la7_spore_duchess' && fight.own[TRAMPLE_KEY]) {
+    it.wiltOwed = trampleOwn(fight).owed;
   }
   if (it.look === 'enemy_la2_rotcap_sporemother' && fight.open && fight.own.bombardier) {
     const stand = bombardierOwn(fight).inter;
