@@ -2982,7 +2982,19 @@ export function createCore(options: CoreOptions): Core {
       // NOT TOUCHED: Reroll and Skip, which open no step (the rules drop them where they tell no `ready`).
       const told = toolTold(state, overlay);
       switch (control) {
-        case 'run.card.tool_reroll': return ui.handMode === 'pick' && c.reroll > 0 ? send({ type: 'reroll' }) : 'none';
+        case 'run.card.tool_reroll': {
+          if (ui.handMode !== 'pick' || c.reroll <= 0) return 'none';
+          const taken = send({ type: 'reroll' });
+          // Reroll has no choice hold. Preview the same first press the hand
+          // will hear, without consuming it or changing the animation.
+          if (told.reroll === 'ready' && !playback && saves !== null) {
+            const inputs = moments ? handAsked(handPlayer, {
+              seen: seenOf(state, sameCard, ui.controllerLost), bodies: held, reduceMotion: optionsNow().reduceMotion, stored: false,
+            }, handData(state).moment).send : held;
+            if (inputs.some(b => b.type === 'reroll')) checkpointHand(state, inputs, 'afterTool');
+          }
+          return taken;
+        }
         case 'run.card.tool_hold':
           if (ui.handMode === 'hold') { ui.handMode = 'pick'; return 'screen'; }
           if (ui.handMode === 'pick' && told.hold === 'ready') { ui.handMode = 'hold'; return 'screen'; }
@@ -3662,6 +3674,17 @@ export function createCore(options: CoreOptions): Core {
   }
   const sameCard = (card: HandCard): HandCard => card;
 
+  function checkpointHand(state: State, inputs: readonly InputBody[], why: 'afterPick' | 'afterTool'): void {
+    if (playback || !ours || saves === null || readsOnly() || state.run.overlay?.kind !== 'hand') return;
+    const copy = structuredClone(state);
+    const checkpoint = resumeSim(copy, modules(), { data });
+    // This is the current step, not a new Resume with a fresh input delay.
+    if (copy.run.overlay) copy.run.overlay.inputFrom = state.run.overlay.inputFrom;
+    const report = checkpoint.step([...inputs, { type: BACKGROUND }]);
+    if (why === 'afterTool' && !report.events.some(e => e.type === 'toolUsed' && e.tool === 'reroll')) return;
+    if (report.checkpoints.some(c => c.why === why)) void saves.leave(checkpoint.saved(), why);
+  }
+
   /**
    * THE LEVEL UP MOMENT, ASKED BEFORE THE RULES' STEP (kit/addenda/037, rules 9, 10 and 12; the player's door,
    * src/app/hand-moment/index.ts): told the bodies gathered for this step, each once, it answers the bodies to
@@ -3677,14 +3700,8 @@ export function createCore(options: CoreOptions): Core {
     const answer = handAsked(handPlayer, { seen: seenOf(state, sameCard, ui.controllerLost), bodies, reduceMotion: optionsNow().reduceMotion, stored: playback }, handData(state).moment);
     // A tab can disappear without pagehide while the live rules wait for the
     // card to land. Save the accepted pick once, as if backgrounded now.
-    if (handPlayer.part !== 'choice' && answer.player.part === 'choice' && answer.player.cause?.by === 'pick'
-        && !playback && ours && saves !== null && !readsOnly() && state.run.overlay?.kind === 'hand') {
-      const copy = structuredClone(state);
-      const checkpoint = resumeSim(copy, modules(), { data });
-      // This is the current step, not a new Resume with a fresh input delay.
-      if (copy.run.overlay) copy.run.overlay.inputFrom = state.run.overlay.inputFrom;
-      const report = checkpoint.step([...answer.player.kept, { type: BACKGROUND }]);
-      if (report.checkpoints.some(c => c.why === 'afterPick')) void saves.leave(checkpoint.saved(), 'afterPick');
+    if (handPlayer.part !== 'choice' && answer.player.part === 'choice' && answer.player.cause?.by === 'pick') {
+      checkpointHand(state, answer.player.kept, 'afterPick');
     }
     handPlayer = answer.player;
     if (!answer.hold) return answer.send;

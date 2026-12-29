@@ -8,7 +8,7 @@ import { MAIN_MENU } from '../../src/ui/binders/title';
 import { handLimit, presentHand, SEED, toHand, windowOf } from './helpers';
 import { browser, turn } from './save/web';
 
-it('closing on a Level Up reroll keeps the new cards and the spent charge', async () => {
+it.each(['before', 'after'])('closing %s the Level Up reroll step keeps the new cards and the spent charge', async timing => {
   const web = browser(), tab = web.tab();
   const store = new Map<string, string>();
   const saves = createSaves({ door: memoryDoor(store), tabs: tab.tabs });
@@ -24,14 +24,21 @@ it('closing on a Level Up reroll keeps the new cards and the spent charge', asyn
   await saves.retry(); // Finish only the original hand's checkpoint.
   const original = structuredClone(hand.cards), before = state.charges.reroll;
   expect(core.act(reroll)).toBe('input');
-  for (let i = 0; i < handLimit() && state.charges.reroll === before; ++i) core.step();
-  expect(state.charges.reroll).toBe(before - 1);
-  expect(hand.cards).not.toEqual(original);
-  const cards = structuredClone(hand.cards);
+  const deal = () => {
+    for (let i = 0; i < handLimit() && state.charges.reroll === before; ++i) core.step();
+  };
+  if (timing === 'after') deal();
+  else expect(state.charges.reroll).toBe(before);
   tab.freeze();
   await turn();
   const disk = new Map(store);
   tab.end();
+
+  // For an immediate close, obtain the expected deal only after isolating the snapshot.
+  if (timing === 'before') deal();
+  expect(state.charges.reroll).toBe(before - 1);
+  expect(hand.cards).not.toEqual(original);
+  const cards = structuredClone(hand.cards);
 
   const fresh = createSaves({ door: memoryDoor(disk), tabs: web.tab().tabs });
   await fresh.open();
