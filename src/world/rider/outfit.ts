@@ -7,6 +7,7 @@ import { FEATHERS, GRYPHON, lightFeathers } from './gryphon-light';
 import { embroider, ridingFabric } from './riding-cloth';
 import { loadPlate, mountedKnight, seatPlate } from './plates';
 import { marshalCape } from './marshal-cape';
+import { swordSheaths } from './sword-sheaths';
 
 // Catalogue materials (KN1, CO1–4, CO8–13). The stock plate and crimson cloth
 // are already painted. Unknown or unworn choices leave their pixels alone.
@@ -180,6 +181,7 @@ export class RiderOutfit {
     }
     if (marshal) marshalCape(ctx, name);
     if (helmet) seatPlate(ctx, sourceKey, helmet);
+    if (mounted && helmet && this.plate === armour.armour_crown_of_swords) swordSheaths(ctx, helmet.image);
     if (drop) dropStarter(ctx, name, drop);
     if (split) splitLance(ctx, sourceKey, shaft);
     const dressed = new Texture({
