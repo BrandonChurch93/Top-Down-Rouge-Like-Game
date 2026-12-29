@@ -7177,6 +7177,15 @@
     "source": "pick",
     "status": "PICK"
   },
+  "menu.save.export_scope": {
+    "file": "pipeline/words.picks.tsv",
+    "fills": "Scope and privacy of the campaign code",
+    "line": 24,
+    "pick": "PICK: explain what Export keeps and Import replaces (H8).",
+    "section": ["pipeline/words.picks.tsv"],
+    "source": "pick",
+    "status": "PICK"
+  },
   "menu.save.export_select": {
     "file": "pipeline/words.picks.tsv",
     "fills": "Select the full profile code for manual copying",

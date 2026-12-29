@@ -1,10 +1,11 @@
 import { words } from '../ui/words';
 
-type Action = { copy: string } | { preview: (value: string) => void };
+type Action = { copy: string } | { copied: true } | { preview: (value: string) => void };
 
 // Canvas controls cannot host the operating system's Copy and Paste commands.
 export function codePanel(action: Action, dismissed: () => void): () => void {
-  const exporting = 'copy' in action;
+  const exporting = !('preview' in action);
+  const copied = 'copied' in action;
   const panel = document.createElement('dialog');
   panel.className = 'manual-code ' + (exporting ? 'manual-export' : 'manual-import');
   const style = document.createElement('style');
@@ -33,7 +34,7 @@ export function codePanel(action: Action, dismissed: () => void): () => void {
   note.id = 'manual-code-help';
   // The modal covers Settings, including the warning about an unfinished ride.
   note.textContent = exporting
-    ? [words('menu.settings.save_scope'), words('menu.save.export_manual')].join(' ')
+    ? [words(copied ? 'menu.save.export_done' : 'menu.save.export_manual'), words('menu.save.export_scope')].join(' ')
     : words('menu.save.import_paste');
   const field = document.createElement('textarea');
   field.readOnly = exporting;
@@ -53,11 +54,11 @@ export function codePanel(action: Action, dismissed: () => void): () => void {
     dismissed();
   };
   close.onclick = dismiss;
-  if (exporting) {
+  if ('copy' in action) {
     field.value = action.copy;
     primary.textContent = words('menu.save.export_select');
     primary.onclick = () => { field.focus(); field.select(); };
-  } else {
+  } else if ('preview' in action) {
     // Keep a native paste in the field until Continue. The page listener
     // must not also fill the canvas box when the player chooses Cancel.
     field.onpaste = event => event.stopPropagation();
@@ -72,15 +73,23 @@ export function codePanel(action: Action, dismissed: () => void): () => void {
     };
   }
   const actions = document.createElement('footer');
-  actions.append(primary, close);
-  panel.append(style, title, note, field, actions);
+  panel.append(style, title, note);
+  if (!copied) {
+    panel.append(field);
+    actions.append(primary);
+  }
+  actions.append(close);
+  panel.append(actions);
   // Let native text selection, shortcuts and Escape work without also
   // moving the menu behind the panel. Native close restores prior focus.
   panel.onkeydown = event => event.stopPropagation();
   panel.oncancel = event => { event.preventDefault(); dismiss(); };
   document.body.append(panel);
   panel.showModal();
-  field.focus();
-  if (exporting) field.select();
+  if (copied) close.focus();
+  else {
+    field.focus();
+    if (exporting) field.select();
+  }
   return dismiss;
 }

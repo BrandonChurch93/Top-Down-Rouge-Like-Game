@@ -1,7 +1,7 @@
 import { codePanel } from './code-panel';
 import type { Core } from './core';
 
-export function exportCodeHand(core: Pick<Core, 'screen' | 'exported' | 'tipLeaves'>) {
+export function exportCodeHand(core: Pick<Core, 'screen' | 'exported' | 'tipLeaves' | 'banner'>) {
   let dismiss: (() => void) | undefined;
   let request = 0;
   return {
@@ -20,9 +20,11 @@ export function exportCodeHand(core: Pick<Core, 'screen' | 'exported' | 'tipLeav
       } catch { /* Permission denied or unavailable in this browser. */ }
       if (ticket !== request || core.screen().id !== from.id || core.screen().moment !== from.moment) return;
       core.exported(copied);
-      if (!copied) {
+      // The storage banner replaces the normal Settings copy tip. Confirm
+      // the clipboard write here without exposing the code or claiming a save.
+      if (!copied || core.banner() === 'storage') {
         core.tipLeaves();
-        dismiss = codePanel({ copy: code }, () => { dismiss = undefined; });
+        dismiss = codePanel(copied ? { copied: true } : { copy: code }, () => { dismiss = undefined; });
       }
     },
   };

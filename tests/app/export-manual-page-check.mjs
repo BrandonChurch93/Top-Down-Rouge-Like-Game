@@ -23,8 +23,11 @@ let browser;
 try {
   await site.listen();
   browser = await chromium.launch({ executablePath: findBrowser().path });
-  const page = await browser.newPage({ viewport: { width: 1600, height: 900 } });
-  await page.goto(site.resolvedUrls.local[0] + '?mode=capture&window=wide&scene=game&save=page');
+  const page = await browser.newPage({ viewport: { width: 360, height: 640 }, isMobile: true });
+  await page.addInitScript(() => Object.defineProperty(window, 'localStorage', {
+    get() { throw new DOMException('Denied', 'SecurityError'); },
+  }));
+  await page.goto(site.resolvedUrls.local[0] + '?mode=capture&window=phoneUpright&scene=game&save=page');
   const before = await page.evaluate(async () => {
     await window.showcase.ready;
     let attempted;
@@ -47,7 +50,15 @@ try {
   });
   const dialog = page.getByRole('dialog');
   await dialog.waitFor({ timeout: 4000 });
-  assert.match(await dialog.locator('#manual-code-help').innerText(), /Codes exclude saved runs/);
+  const checkScope = async () => {
+    const note = await dialog.locator('#manual-code-help').innerText();
+    assert.match(note, /keeps campaign progress, but not an unfinished ride/);
+    assert.match(note, /Importing replaces the save on this device/);
+    assert.match(note, /Keep the code private/);
+    assert.equal(await dialog.evaluate(el => el.scrollHeight <= el.clientHeight && el.scrollWidth <= el.clientWidth), true);
+    return note;
+  };
+  assert.match(await checkScope(), /Automatic copy failed.*choose Copy/);
   assert.equal(await page.evaluate(() => game.screen().moment.includes('export_done')), false);
   await page.keyboard.press('ControlOrMeta+c');
   assert.equal(await page.evaluate(() => window.complete), true);
@@ -59,6 +70,14 @@ try {
   await dialog.getByRole('button').last().click();
   await page.locator('dialog.manual-export').waitFor({ state: 'detached', timeout: 3000 });
   assert.equal(await page.evaluate(() => game.screen().id), 'settings');
+  await page.evaluate(() => {
+    navigator.clipboard.writeText = async value => { if (!value) throw Error('empty'); };
+    if (!game.pressControl('menu.settings.export')) throw Error('Export unavailable');
+  });
+  await dialog.waitFor({ timeout: 4000 });
+  assert.match(await checkScope(), /^Save code copied\./);
+  assert.equal(await dialog.locator('textarea').count(), 0);
+  await dialog.getByRole('button', { name: 'CLOSE' }).click();
   await page.keyboard.press('Escape');
   assert.deepEqual(await page.evaluate(async () => {
     showcase.advance(75);
