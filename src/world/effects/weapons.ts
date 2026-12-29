@@ -168,7 +168,11 @@ function huntOf(falcon: WorldPainter, arrow: WorldPainter, mark: WorldPainter): 
     if (item.shape === 'capsule') arrow(item, sink);
     else if (item.shape !== 'circle') return;
     else if (item.what === undefined || (item.form === 'fusion' && item.state === 'armed' &&
-      item.what.startsWith('perch '))) falcon(item, sink);
+      item.what.startsWith('perch '))) {
+      // Use the parent bird's resident flight and strike while its sheet loads.
+      // The mark below is separate and must never paint another strike.
+      falcon({ ...item, look: 'storm_falcons' }, sink);
+    }
     else if (item.what === HUNT_MARK) mark(item, sink);
   };
 }

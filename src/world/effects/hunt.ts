@@ -24,7 +24,7 @@ import { paintNumbers } from '../marks/numbers';
 import { widths } from '../marks/paint';
 import { FALCON_CUT, FALCON_STRIKE } from './falcons';
 import { flareShare, paintUnder } from './flare';
-import { arrowPose, LONGBOW_PART } from './starters';
+import { arrowFlight, arrowPose, LONGBOW_PART } from './starters';
 import { shareOf } from './steel';
 import type { FrameBook, SettingsOf } from './steel';
 
@@ -77,10 +77,11 @@ const clamp01 = (v: number): number => (v < 0 ? 0 : v > 1 ? 1 : v);
  * behind an arrow on its curve the trace's faint far end swings with the shaft (named in the look's faults).
  */
 export function huntArrow(book: FrameBook, settings: SettingsOf, arrowRadiusL: number): WorldPainter {
+  const resident = arrowFlight(book, arrowRadiusL);
   return (item: WorldItem, sink: WorldSink): void => {
     if (!(item.size > 0) || !(arrowRadiusL > 0)) return;
     const f = book(HUNT_ARROW);
-    if (!f) return;
+    if (!f) return resident(item, sink);
     const r = item.size;
     const k = r / arrowRadiusL;
     const dx = item.x - item.x2, dy = item.y - item.y2;
