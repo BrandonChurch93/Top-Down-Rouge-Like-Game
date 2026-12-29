@@ -99,10 +99,17 @@ export function chargerGiantBody(part: PartName = GIANT_RAMMER_PART): BigBody {
     const toss = Math.max(1, Math.round(stepHz() / bossChargePoseRate()));
     ram = { ...ram, strike: { ...ram.strike, starts: [0, ram.strike.ticks - toss] } };
   }
-  const breaker: BigAttack = {
+  let breaker: BigAttack = {
     ...cardAttack(WALL_BREAKER, 'breaker', g.wallbreaker, n, times),
     strike: even(run, Math.max(1, ticksOf(g.wallbreaker.strikeS ?? 0))),
   };
+  if (part === GIANT_RAMMER_PART) {
+    // Off the back, level, then lift and plant three times. Keep the
+    // original final hold (including the first loop's extra warning).
+    const hold = breaker.tell.starts.at(-1)!;
+    const starts = [0, .2, .4, .52, .64, .76, .88, 1].map(share => share * hold);
+    breaker = { ...breaker, tell: { ...breaker.tell, starts }, tellKeys: [0, 1, 2, 3, 2, 3, 2, 3] };
+  }
   const clips: BigClips = {
     entry: even(n('entry'), n('entry') * times.entryKey),
     // a pose a second by the gait of the regular it grows from; not rounded to whole ticks
