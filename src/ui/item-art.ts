@@ -128,7 +128,7 @@ export function artAddress(el: { name?: string; picture?: string; crop?: unknown
  * research/round7/compose/SCHEMA.md l.96; row O2806). No `anchor` is told where the element names none: the
  * painter's default is the middle.
  */
-export interface ArtLaid { address: string; fit: PictureFit; anchor?: PictureSpot }
+export interface ArtLaid { address: string; fit: PictureFit; anchor?: PictureSpot; fallenArm?: true }
 
 /**
  * The single picture an element shows, with the fit its layout asks, or null where it shows none: whole in its
@@ -141,6 +141,10 @@ export interface ArtLaid { address: string; fit: PictureFit; anchor?: PictureSpo
  * has no spot (SCHEMA.md l.96: "for `cover`"), and a word that is no spot of the schema is not handed on.
  */
 export function artLaid(el: { name?: string; picture?: string; crop?: unknown; fit?: string; anchor?: unknown; darken?: number }, screen?: string): ArtLaid | null {
+  if (screen === 'UI63' && el.name === 'Fallen arm') {
+    const id = el.picture?.match(/^art\/cache\/(dye_[a-z0-9_]+)\.webp$/)?.[1];
+    if (id && outfitIds.has(id)) return { address: 'assets/outfit/loadout/' + id + KIND, fit: FIT_WHOLE, fallenArm: true };
+  }
   if ((screen === 'buy_confirm' || screen === 'store' || screen === 'outfitter' || screen === 'codex_achievements') &&
       !el.name?.startsWith('worn rider ') &&
       el.picture?.startsWith(COMPOSED_AT) && el.picture.endsWith(KIND)) {

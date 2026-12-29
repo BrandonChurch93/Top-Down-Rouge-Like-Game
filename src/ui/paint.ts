@@ -2342,6 +2342,17 @@ export class ScreenPainter {
     drawn.alpha = item.alpha;
     const level = Math.round((1 - art.darken) * WHITE_LEVEL);
     drawn.tint = (level << 16) | (level << 8) | level;
+    if (art.fallenArm) {
+      // Isolate the shared pauldron, elbow and cuff on the dye cut;
+      // the mounted head, cape and grip do not belong to the fallen pose.
+      const arm = new Cut(item.rect, [drawn]);
+      arm.window.clear().poly([82,176, 86,166, 97,155, 113,148, 124,150, 134,161, 138,175,
+        134,184, 129,187, 118,182, 115,195, 130,199, 143,199, 140,222, 120,221,
+        101,220, 90,215, 85,205, 88,195, 89,185], true).fill();
+      arm.window.position.set(item.rect.x, item.rect.y);
+      arm.window.scale.set(item.rect.width / 240, item.rect.height / 380);
+      return arm;
+    }
     return drawn;
   }
 
