@@ -4,11 +4,7 @@
 // 0.10 s"; game-plan/GAME-PLAN-catalogue.md l.23: "Toothed iron traps left in the rider's wake.", the picture
 // WE4-3; l.188, the Maw of the Pit; game-plan/SOUND.md l.303 to l.307, W029 to W033: the drop and the arming, the
 // snap, an unsprung snare going, the Maw's pull, its bite).
-// THE LEAD'S ORDER of Dec 9, 2026, 3:57 AM MT: "the look BUILT as your line on your own head ..., a failing test
-// first for each rule the look must hold"; the rules he names: BALANCE-weapons.md l.1208 to l.1211 (l.1211:
-// "ground effects (Censer smoke, Plague Mire pools, snares, Fireball scorch) never draw above this opacity
-// anywhere, so a ground danger mark under them reads"; l.1208 does NOT name the Iron Snares), l.1212 (never the
-// danger colour); "Each new look goes on the list of looks that wait on my look and rides in no round before it".
+// BALANCE-weapons.md l.1208–1212: apply the ground opacity cap, not the danger-mark dimmer.
 // What the painter lays for the rules' one circle of the look `iron_snares` (src/sim/weapons/iron_snares.ts,
 // `snare<n>`): waiting, its radius the circle that springs it, in the phase `tell` until it arms and `armed`
 // after; sprung, its radius the circle that bites, live until its last bite and its pull are through.
@@ -23,7 +19,7 @@ import { ROOT, buildPart, readPart, sharpest } from '../../../pipeline/art/pack.
 import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/world';
 import { proseNumber, settingNumber, settingNumbers, weapons } from '../../../src/data/index';
 import { ticksOf } from '../../../src/sim/contract/ticks';
-import { PACK, WAITS_ON_A_LOOK, installEffects, weaponLines } from '../../../src/world/effects/index';
+import { PACK, installEffects, weaponLines } from '../../../src/world/effects/index';
 import { MAW_CUT, MAW_FORM, MAW_FRAME, MAW_PART, MAW_PART_SETTING, SNARES, SNARE_CUT, SNARE_FRAME, SNARE_LOOK, SNARE_PART, SNARE_PART_SETTING } from '../../../src/world/effects/snares';
 import type { FrameBook } from '../../../src/world/effects/steel';
 import { DIM_IN_MARK } from '../../../src/world/effects/weapons';
@@ -33,7 +29,6 @@ import { bodyId, enemies } from '../../../src/sim/enemies/index';
 import { weapons as combat } from '../../../src/sim/weapons/index';
 import { checkRows, ridden, runWhile, weaponFixture } from '../../sim/weapons/helper';
 
-// The time limit of this file's tests is a named number of its own (the lead's rule of Dec 4, 2026, 1:22 AM MT: none stands on vitest's own).
 const OWN_LIMIT_MS = 60_000;
 vi.setConfig({ testTimeout: OWN_LIMIT_MS });
 
@@ -199,19 +194,11 @@ describe('the Iron Snares in the weapons\' register', () => {
   });
 });
 
-// THE IRON SNARES HAVE LEFT THE LIST OF LOOKS THAT WAIT, base and the Maw of the Pit together (the lead's RULE 24
-// of Dec 9, 2026, 1:08 PM MT: "(1) YOU DECIDE INSIDE YOUR OWN PIECE by the kit and the plan: looks inside your
-// files"; "(4) ... A question of yours still open with me that lies inside your piece: your own pick stands, build
-// on it"; my record of 1:41 PM (5): "Each look leaves the list in one sha with its test and a sheet from the
-// pack, as the Falcons did"). The two parts stand in the shared pack since the sheets builder's f7e6cb2c. The
-// iron stays at the plan's cap (l.1211 names the snares: the cap is the plan's, not mine). A WORKING LOOK under
-// the guard of the lead's fx20 (1:51 PM MT), never a finished one.
 describe('the Iron Snares in the game\'s register', () => {
   const COMMON = (JSON.parse(readFileSync(join(ROOT, 'public/assets/common/pack.json'), 'utf8')) as { sheets: unknown[]; parts: Record<string, unknown>; frames: Record<string, { sheet: number; wL: number; hL: number; ax: number; ay: number }> });
   const packed: FrameBook = (name) => { const f = COMMON.frames[name]; return f ? { wL: f.wL, hL: f.hL, ax: f.ax, ay: f.ay } : null; };
 
-  it('HAS LEFT THE LIST OF THE LOOKS THAT WAIT, base and evolved together (one painter for every form, for the common pack): the game\'s register is handed the look\'s painter, it does not say the word of a look held down in a mark, and it lays in every state of both forms what this file\'s clauses measure', () => {
-    expect(WAITS_ON_A_LOOK).not.toContain(SNARE_LOOK);
+  it('registers the packed trap and jaws in both forms without extra dimming', () => {
     const got = new Map<string, { pack: string; painter: WorldPainter }>();
     installEffects({ paint: (pack, kind, look, form, painter) => { got.set(`${kind}|${look}|${form}`, { pack, painter }); }, frameInfo: packed, ANY: '*' });
     const handed = got.get(`shape|${SNARE_LOOK}|*`);

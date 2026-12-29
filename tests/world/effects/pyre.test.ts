@@ -1,6 +1,5 @@
 // THE PYRE NOVA'S RING OF FLAME (game-plan/BALANCE-weapons.md l.422 to l.465, l.130; the catalogue's l.21: "An
-// expanding ring of orange fire."; the lead's order of Dec 6, 2026, 12:30 AM MT: on a sheet first, then built
-// red first; his cure (d) of 1:53 AM MT: the flame leans outward, the seam toward the inner side). What the
+// expanding ring of orange fire."). The flame leans outward and the seam faces inward. What the
 // painter lays for the rules' ring: the one-sided cut of the fire trail's band in chords, the seam near the inner
 // edge of the band that hits and the flame over all of it, never squeezed past its pick, the Fireball's embers
 // at the birth alone, and nothing by a clock of the wall or by dice.
@@ -14,7 +13,7 @@ import { ROOT, buildPart, readPart, sharpest } from '../../../pipeline/art/pack.
 import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/world';
 import { settingNumber, settingNumbers, weapons } from '../../../src/data/index';
 import { bandAt } from '../../../src/sim/weapons/pyre_nova';
-import { PACK, WAITS_ON_A_LOOK, installEffects, trailBandL, weaponLines } from '../../../src/world/effects/index';
+import { PACK, installEffects, trailBandL, weaponLines } from '../../../src/world/effects/index';
 import { TRAIL_PART } from '../../../src/world/effects/mutations';
 import { FIREBALL_PART, FIREBALL_PART_SETTING } from '../../../src/world/effects/open';
 import { PYRE, PYRE_LOOK, pyreRing } from '../../../src/world/effects/pyre';
@@ -22,7 +21,6 @@ import type { FrameBook } from '../../../src/world/effects/steel';
 import { AFTER, DIM_IN_MARK } from '../../../src/world/effects/weapons';
 import { expectPaintStays } from './flare-pairs';
 
-// The time limit of this file's tests is a named number of its own (the lead's rule of Dec 4, 2026, 1:22 AM MT: none stands on vitest's own).
 const OWN_LIMIT_MS = 60_000;
 vi.setConfig({ testTimeout: OWN_LIMIT_MS });
 
@@ -117,16 +115,12 @@ describe('the Pyre Nova in the weapons\' register', () => {
   });
 });
 
-// THE PYRE NOVA HAS LEFT THE LIST OF LOOKS THAT WAIT (the lead's fx20 of Dec 9, 2026, 1:51 PM MT: "THE PYRE
-// NOVA: my hold is lifted; your pick stands (it leaves the list as built, one sha with its test and a sheet from
-// the pack, after the Ray)"). A working look under the guard of the same mail, never a finished one.
 describe('the Pyre Nova in the game\'s register', () => {
   const COMMON = (JSON.parse(readFileSync(join(ROOT, 'public/assets/common/pack.json'), 'utf8')) as { sheets: unknown[]; parts: Record<string, unknown>; frames: Record<string, { sheet: number; wL: number; hL: number; ax: number; ay: number }> });
   const packed: FrameBook = (name) => { const f = COMMON.frames[name]; return f ? { wL: f.wL, hL: f.hL, ax: f.ax, ay: f.ay } : null; };
   const cases = (): [string, Partial<WorldItem>, number][] => LASTS.flatMap((last) => [0, Math.round(SPAN / 2), SPAN - 1].flatMap((into) => (['base', 'evolved'] as const).map((form): [string, Partial<WorldItem>, number] => [`${form}, ${last} L, step ${into}`, { ...ringAt(last, into), form }, 400 + into])));
 
-  it('HAS LEFT THE LIST OF THE LOOKS THAT WAIT, base and evolved together (one painter for every form, for the common pack): the game\'s register is handed the look\'s painter, and it lays what this file\'s clauses measure', () => {
-    expect(WAITS_ON_A_LOOK).not.toContain(PYRE_LOOK);
+  it('registers the packed fire ring in both forms', () => {
     const got = new Map<string, { pack: string; painter: WorldPainter }>();
     installEffects({ paint: (pack, kind, look, form, painter) => { got.set(`${kind}|${look}|${form}`, { pack, painter }); }, frameInfo: packed, ANY: '*' });
     const every = got.get(`shape|${PYRE_LOOK}|*`);

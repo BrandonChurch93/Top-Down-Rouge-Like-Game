@@ -3,15 +3,8 @@
 // game-plan/GAME-PLAN-catalogue.md l.24: "Green-purple pools that stain the ground.", the picture WE5-3; l.195, the
 // Drowned Fen, WE-EV10-3; game-plan/SOUND.md l.331 to l.334, W057 to W060: a pool opens, "a low thick glug and three
 // heavy bubbles breaking"; the pools seethe; a pool closes, "sucked back into the ground"; the Fen spreads).
-// THE LEAD'S ORDER of Dec 9, 2026, 3:57 AM MT: "the look BUILT as your line on your own head ..., a failing test
-// first for each rule the look must hold"; the rules he names: BALANCE-weapons.md l.1208 (the Plague Mire IS named
-// among the weapons held down inside a danger mark), l.1209 (brightness), l.1211 (the cap of a ground effect names
-// "Plague Mire pools"), l.1212 (never the danger colour).
-// HIS RULING of Dec 9, 2026, 9:11 AM MT on the join (l.955, w_mire_join_evolved, "touching pools draw one outline
-// (rule): joining is a look only; ticks stay per pool"): "no drawn line; the Fens soft-edged pools in the one capped
-// ground layer run together as one stain ... TWO CONDITIONS ... (a) where two Fen pools touch or lie over one another
-// no rim, no lens and no darker patch is seen inside the stain, and nothing stands over the cap of l.1211 (0.35);
-// (b) the base pool keeps its own rim, so that two base pools on one spot (l.953) read as two pools."
+// BALANCE-weapons.md l.955, 1208–1212: evolved pools merge visually under the ground opacity cap,
+// while each base pool keeps its rim. Damage still ticks per pool.
 // What the painter lays for the rules' one circle of the look `plague_mire` (src/sim/weapons/plague_mire.ts,
 // `pool<n>`): from the tick the pool is laid, in the phase `tell` while it bubbles and `live` while it ticks; its
 // radius the circle that hits, growing with its age in the evolved form.
@@ -25,13 +18,12 @@ import { ROOT, buildPart, readPart, sharpest } from '../../../pipeline/art/pack.
 import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/world';
 import { settingNumber, settingNumbers, weapons } from '../../../src/data/index';
 import { ticksOf } from '../../../src/sim/contract/ticks';
-import { PACK, WAITS_ON_A_LOOK, installEffects, mirePartRadiusL, weaponLines } from '../../../src/world/effects/index';
+import { PACK, installEffects, mirePartRadiusL, weaponLines } from '../../../src/world/effects/index';
 import { FEN_FORM, FEN_FRAME, MIRE, MIRE_AREA_CAP_SETTING, MIRE_CUT, MIRE_LOOK, MIRE_PART, MIRE_PART_SETTING, MIRE_SPREAD_SETTING, POOL_FRAME } from '../../../src/world/effects/mire';
 import type { FrameBook } from '../../../src/world/effects/steel';
 import { DIM_IN_MARK } from '../../../src/world/effects/weapons';
 import { dangerPalette } from '../../../src/world/marks/numbers';
 
-// The time limit of this file's tests is a named number of its own (the lead's rule of Dec 4, 2026, 1:22 AM MT: none stands on vitest's own).
 const OWN_LIMIT_MS = 60_000;
 vi.setConfig({ testTimeout: OWN_LIMIT_MS });
 
@@ -203,20 +195,11 @@ describe('the Plague Mire in the weapons\' register', () => {
   });
 });
 
-// THE PLAGUE MIRE HAS LEFT THE LIST OF LOOKS THAT WAIT, base and the Drowned Fen together (the lead's RULE 24 of
-// Dec 9, 2026, 1:08 PM MT: "(1) YOU DECIDE INSIDE YOUR OWN PIECE by the kit and the plan: looks inside your
-// files"; "(4) ... A question of yours still open with me that lies inside your piece: your own pick stands, build
-// on it"; my record of 1:41 PM (5): "Each look leaves the list in one sha with its test and a sheet from the
-// pack, as the Falcons did"). Its two frames stand in the shared pack since the sheets builder's f7e6cb2c, and the
-// scene lists its circles among the ground looks (the clause HANDED BY THE SCENE, below). The pool stays at the
-// plan's cap (l.1211 names the Plague Mire's pools). A WORKING LOOK under the guard of the lead's fx20 (1:51 PM
-// MT), never a finished one.
 describe('the Plague Mire in the game\'s register', () => {
   const COMMON = (JSON.parse(readFileSync(join(ROOT, 'public/assets/common/pack.json'), 'utf8')) as { sheets: unknown[]; parts: Record<string, unknown>; frames: Record<string, { sheet: number; wL: number; hL: number; ax: number; ay: number }> });
   const packed: FrameBook = (name) => { const f = COMMON.frames[name]; return f ? { wL: f.wL, hL: f.hL, ax: f.ax, ay: f.ay } : null; };
 
-  it('HAS LEFT THE LIST OF THE LOOKS THAT WAIT, base and evolved together (one painter for every form, for the common pack): the game\'s register is handed the look\'s painter, it says the word of a look held down inside a danger mark (l.1208), and it lays in every state of both forms what this file\'s clauses measure, a picture each and never the pool of code', () => {
-    expect(WAITS_ON_A_LOOK).not.toContain(MIRE_LOOK);
+  it('registers packed pools in both forms with danger-mark dimming', () => {
     const got = new Map<string, { pack: string; painter: WorldPainter }>();
     installEffects({ paint: (pack, kind, look, form, painter) => { got.set(`${kind}|${look}|${form}`, { pack, painter }); }, frameInfo: packed, ANY: '*' });
     const handed = got.get(`shape|${MIRE_LOOK}|*`);

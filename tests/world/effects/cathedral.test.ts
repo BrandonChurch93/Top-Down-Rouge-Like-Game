@@ -4,10 +4,7 @@
 // and then every 60 deg, flash every 1.0 s"; "Aim: Fixed pattern, star, turned with the facing."; game-plan/SOUND.md
 // l.352, W078: "Six rays of light flashing out at once: one short bright airy burst ..., cut off quickly";
 // game-plan/GAME-PLAN-catalogue.md l.203, the picture WE-FU4-2).
-// THE LEAD'S ORDER of Dec 9, 2026, 3:57 AM MT: "the five fusions, the Comet Flail first, then the Cathedral of Dawn
-// ... the look BUILT as your line on your own head ..., a failing test first for each rule the look must hold"; the
-// rules he names: BALANCE-weapons.md l.1208 ("... and all six fusions" hold their brightness down inside a danger
-// mark), l.1209 (brightness), l.1211 (the cap of a ground effect: "Censer smoke"), l.1212 (never the danger colour).
+// BALANCE-weapons.md l.1208–1212: dim the beams in danger marks and cap the smoke at ground opacity.
 // What the rules list for the look `cathedral_of_dawn` (src/sim/weapons/cathedral_of_dawn.ts): THE SMOKE, one circle
 // at the knight for as long as the fusion is carried; THE STAR, a box a beam from the knight, live on the flash's
 // ONE tick; and before a flash a box a beam in the phase `tell`.
@@ -25,12 +22,11 @@ import { SceneModel } from '../../../src/scenes/level/model';
 import { fusionRow, weaponFixture } from '../../sim/weapons/helper';
 import { ticksOf } from '../../../src/sim/contract/ticks';
 import { CATHEDRAL, CATHEDRAL_AREA_CAP_SETTING, CATHEDRAL_CUT, CATHEDRAL_LOOK, CATHEDRAL_MOST_SETTING, CATHEDRAL_PART, CATHEDRAL_PART_SETTING, CATHEDRAL_SMOKE, CATHEDRAL_TICK_SETTING } from '../../../src/world/effects/cathedral';
-import { PACK, WAITS_ON_A_LOOK, installEffects, cathedralPartRadiusL, cathedralTurnTicks, censerTurnTicks, weaponLines } from '../../../src/world/effects/index';
+import { PACK, installEffects, cathedralPartRadiusL, cathedralTurnTicks, censerTurnTicks, weaponLines } from '../../../src/world/effects/index';
 import type { FrameBook } from '../../../src/world/effects/steel';
 import { DIM_IN_MARK } from '../../../src/world/effects/weapons';
 import { dangerPalette } from '../../../src/world/marks/numbers';
 
-// The time limit of this file's tests is a named number of its own (the lead's rule of Dec 4, 2026, 1:22 AM MT: none stands on vitest's own).
 const OWN_LIMIT_MS = 60_000;
 vi.setConfig({ testTimeout: OWN_LIMIT_MS });
 
@@ -184,23 +180,13 @@ describe('the Cathedral of Dawn in the weapons\' register', () => {
   });
 });
 
-// THE CATHEDRAL OF DAWN HAS LEFT THE LIST OF LOOKS THAT WAIT (the lead's RULE 24 of Dec 9, 2026, 1:08 PM MT: "(1)
-// YOU DECIDE INSIDE YOUR OWN PIECE by the kit and the plan: looks inside your files"; "(4) ... A question of yours
-// still open with me that lies inside your piece: your own pick stands, build on it"; my record of 1:41 PM (5):
-// "Each look leaves the list in one sha with its test and a sheet from the pack, as the Falcons did"). Its one
-// frame, the smoke, stands in the shared pack since the sheets builder's f7e6cb2c; the beams are code alone. The
-// scene lists the smoke's circle on the ground, under the bodies and under the ground looks' one cap, and the
-// beams' boxes over the bodies (the clause THE SMOKE LIES ON THE GROUND, above). The smoke stays at the plan's cap
-// (l.1211 names the Censer's smoke, and "From the Censer: smoke" is this one). A WORKING LOOK under the guard of
-// the lead's fx20 (1:51 PM MT), never a finished one.
 describe('the Cathedral of Dawn in the game\'s register', () => {
   const COMMON = (JSON.parse(readFileSync(join(ROOT, 'public/assets/common/pack.json'), 'utf8')) as { sheets: unknown[]; parts: Record<string, unknown>; frames: Record<string, { sheet: number; wL: number; hL: number; ax: number; ay: number }> });
   const packed: FrameBook = (name) => { const f = COMMON.frames[name]; return f ? { wL: f.wL, hL: f.hL, ax: f.ax, ay: f.ay } : null; };
   /** Every state of the look, and a beam in its tell (which lays nothing). */
   const states: [string, WorldItem, number][] = [...every, ['a beam in its tell', tell(0), FLASH - 2]];
 
-  it('HAS LEFT THE LIST OF THE LOOKS THAT WAIT (one painter for every form, for the common pack): the game\'s register is handed the look\'s painter, it says the word of a look held down inside a danger mark (l.1208, "and all six fusions"), and it lays in every state of the smoke and of the star what this file\'s clauses measure: the smoke one picture and never the smoke of code, a beam parts of code and no picture', () => {
-    expect(WAITS_ON_A_LOOK).not.toContain(CATHEDRAL_LOOK);
+  it('registers the common smoke and six beams with danger-mark dimming', () => {
     const got = new Map<string, { pack: string; painter: WorldPainter }>();
     installEffects({ paint: (pack, kind, look, form, painter) => { got.set(`${kind}|${look}|${form}`, { pack, painter }); }, frameInfo: packed, ANY: '*' });
     const handed = got.get(`shape|${CATHEDRAL_LOOK}|*`);

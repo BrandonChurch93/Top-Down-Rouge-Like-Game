@@ -1,26 +1,4 @@
-// The stand-ins that are FALLBACKS (the lead's row of Dec 6, 2026, 1:04 AM MT, on the mapper's read of the
-// trial head: "standins.ts l.14 still lists level.ground, and its words end at the painted floor of LA1,
-// which stands in the pack (floor-la1) and is answered by src/world/floors. So land 1 counts one stand-in
-// that no player sees ... is that line still drawn on any page a player can reach, or only on a page with
-// no pack? If only with no pack: word or mark the list so the count's tool (the mapper's) can tell a
-// fallback from a stand-in").
-// MEASURED here: with the floors' painter named for the grounds its pack names (src/world/floors,
-// registerFloors: the same lands `paintFloors` names with the pack), the ground of every window of a level
-// of the first land is the painter's, the stand-in lays no part of it and `level.ground` has left the
-// scene's live list; with no painter named (a pack that did not load, a page with no pack) the stand-in
-// lays it. So the line is drawn only where the pack does not stand: a fallback, and marked so by name.
-// THE LOOK SAMPLE (the lead's sc44 of Dec 9, 2026, 1:51 PM MT: "if it is painted already and the register lags,
-// strike it from its stand-in list with the proof (the test or the still)"; his sc46 of 2:26 PM: nine rows, "you
-// lay the nine in your list and run npm run parts in your own head ... where my words of sc45 on lines of
-// PARTS.json read otherwise, the tool wins"; "the word says who lays the part, not that its look is finished").
-// The tool counts no line of the scene built (tests/tools/parts-rule.test.ts l.267 to l.270: no rule holds the
-// kind), so the nine are fallbacks, and the three the marks lay with no pack at all are named so among them.
-// MEASURED here: with the marks' painters named and no pack held, the ids that leave the live list of every land
-// are the fallbacks the list names as asking no pack, and no other (the marks' painter's own proof is
-// tests/world/marks/sample-standins.test.ts); with every painter that asks no land's pack named as the game
-// names it (the floors', the marks', the field's, the effects' and the rider's over the committed shared pack),
-// the ids that leave are the fallbacks and the one line named here as not yet said; with none named each is on
-// the list.
+// Compare actual scene fallbacks before and after installing the same painters used in play.
 import { readFileSync } from 'node:fs';
 import { afterEach, describe, expect, it } from 'vitest';
 import { ZOOM_NONE } from '../../../src/sim/contract/index';
@@ -43,7 +21,6 @@ import { drop, frameInfo, groupOfLine, heldBy, hold } from '../../../src/world/s
 import type { PackJson } from '../../../src/world/sheets/pack';
 import { PHASE_1_WINDOWS, aspectOf, copy, recorder } from './run';
 
-/** The limit of a test of this file, in milliseconds: it reads no pack and rides no loop (the lead's rule of Dec 4, 2026, 1:22 AM MT). */
 const TEST_MS = 60_000;
 /** The stand-in of the first land's floor, by the scene's own word. */
 const GROUND = groundStandIn(FIRST_LAND);
@@ -72,22 +49,6 @@ afterEach(() => {
 
 /** The fallbacks the list names as asking no pack, read as they come: a list that names none reads as none. */
 const NO_PACK: readonly string[] = (list as { FALLBACKS_NO_PACK?: readonly string[] }).FALLBACKS_NO_PACK ?? [];
-/**
- * The lines that leave with these painters too and are not yet said: none now. The health mark
- * (level.enemy.health) was the first held here (the lead's sc46: nine rows; it is the field's with the digits);
- * it has left this list for FALLBACKS of standins.ts (the keeper's row O534, Dec 11, 2026;
- * tests/scenes/level/health-fallback.test.ts holds it there). The shots left it before (the effects' painter's
- * yes of Dec 9, 2026, 3:10 PM MT).
- *
- * The weapons' trace (level.weapon.trace) was the second, from the join 932aadc73663e2912df2035289db7c95cc6d1c49
- * on (the landing builder's lb66 of Dec 10, 2026, 11:24 AM MT): the effects' painter's line there names a painter
- * for the two fusions that waited on a look (stormward_snares, frostfire_maelstrom; on main 57b00891
- * src/world/effects/index.ts, WAITS_ON_A_LOOK), so every case of the id has a painter where the shared pack
- * stands. MEASURED on main: those two cases alone stay open; at the join: none. It was held here because that
- * round took no line of src; it has left this list for FALLBACKS of standins.ts (the keeper's row O2752, Dec 10,
- * 2026; tests/scenes/level/weapon-trace-fallback.test.ts holds it there).
- */
-const NOT_YET_SAID: readonly string[] = [];
 /** The rows the field's painters are named for (src/world/marks/index.ts, installField): they are named on the register itself. */
 const FIELD_ROWS: readonly WorldKind[] = ['number', 'health'];
 
@@ -184,7 +145,7 @@ describe('the stand-ins the look sample found laid by a painter', () => {
     for (const id of NO_PACK) expect(FALLBACKS, id).toContain(id);
   }, TEST_MS);
 
-  it('every painter that asks no land\'s pack named as the game names it: the ids that leave the list of every land are the fallbacks and the lines not yet said, and no other', () => {
+  it('installing shared painters removes exactly the declared fallbacks', () => {
     const before = listed();
     // RED CONTROL: no painter named (a page with no pack): every fallback is on the list of any land.
     for (const id of FALLBACKS) expect(before[0]!.has(id), id).toBe(true);
@@ -193,8 +154,7 @@ describe('the stand-ins the look sample found laid by a painter', () => {
     installMarks(name);
     nameShared();
     const after = listed();
-    const said = [...FALLBACKS, ...NOT_YET_SAID];
-    expect(new Set(said).size).toBe(said.length);
-    SCOPES.forEach((at, i) => expect(left(before, after, i), at ?? 'any land').toEqual(said.filter((id) => before[i]!.has(id)).sort()));
+    expect(new Set(FALLBACKS).size).toBe(FALLBACKS.length);
+    SCOPES.forEach((at, i) => expect(left(before, after, i), at ?? 'any land').toEqual(FALLBACKS.filter((id) => before[i]!.has(id)).sort()));
   }, TEST_MS);
 });
