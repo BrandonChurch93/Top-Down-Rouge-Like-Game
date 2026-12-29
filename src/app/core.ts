@@ -1387,13 +1387,14 @@ export function createCore(options: CoreOptions): Core {
    */
   const changedNow = (): boolean => saves !== null && saves.changed();
   /**
-   * LOAD SAVED WAS PRESSED WITH A RIDE ON HAND (`offered`). PICK (the ruling names no ride): the ride, under way
+   * LOAD SAVED READ THE PROFILE WITH A RIDE ON HAND (`offered`). PICK (the ruling names no ride): the ride, under way
    * or ended, is of the progress this page held in memory alone, which the return drops (exact rules l.131, H7;
    * the lead's sb47 (3): "the store read again, this pages temporary progress dropped"). It is left at the next
    * step, for Main, with nothing of it settled and nothing written, as the ride of a page whose profile came
    * back by a Take over is (`cutOff`; H6: "never merge two runs").
    */
   let returned = false;
+  let loadingSaved = false;
   /**
    * THE BANNER THAT STANDS ON THE SCREEN SHOWING (`Core.banner`, where the rule and its picks are written): the
    * trouble of the save on every screen that is no live play, none elsewhere. Read of what the page stands on,
@@ -2289,21 +2290,17 @@ export function createCore(options: CoreOptions): Core {
       return true;
     }
     if (deed.type === NOTICE_DEED.loadSaved) {
-      // The return to the saved profile, the changed state's alone (l.131, H7; sb47 (3): "The return asks nothing
-      // first"): the store is read again as at a launch, so what this page held in memory alone is dropped, and
-      // its settings and keys are then the store's. A ride on hand is of that memory: left at the next step.
-      if (!changedNow()) return false;
-      returned = sim !== null;
-      void saves.open().then(() => { profileRead(); unreadFound(); });
-      return true;
-    }
-    if (deed.type === NOTICE_DEED.loadSaved) {
-      // The return to the saved profile, the changed state's alone (l.131, H7; sb47 (3): "The return asks nothing
-      // first"): the store is read again as at a launch, so what this page held in memory alone is dropped, and
-      // its settings and keys are then the store's. A ride on hand is of that memory: left at the next step.
-      if (!changedNow()) return false;
-      returned = sim !== null;
-      void saves.open().then(() => { profileRead(); });
+      // Retry saw the stored profile, but access can disappear before Load saved.
+      // Keep the temporary ride frozen until the store actually answers (H7).
+      if (!changedNow() || loadingSaved || returned) return false;
+      loadingSaved = true;
+      void saves.open().then(({ local }) => {
+        loadingSaved = false;
+        if (local === 'unreachable') return;
+        returned = sim !== null;
+        profileRead();
+        unreadFound();
+      }, () => { loadingSaved = false; });
       return true;
     }
     if (deed.type === NOTICE_DEED.exportCode) {
@@ -3239,6 +3236,7 @@ export function createCore(options: CoreOptions): Core {
   const GROOVE_ENDS = [0, 1] as const;
   /** Core.shut. Nothing is changed by the asking: a reducer's answer is a step, and no step is taken here. */
   function shut(control: string): boolean {
+    if (loadingSaved) return true;
     if (fixed !== null || wanted !== null) return false;
     // Over a ride: Resume and Restart on a page that reads only (`rideHeld`), and nothing else.
     if (sim !== null && !aside) return RIDES_ON.includes(control) && rideHeld();
@@ -3427,7 +3425,7 @@ export function createCore(options: CoreOptions): Core {
   }
   function stepRules(batch: ResumeBatch | null): boolean {
     // The loop threw in a ride: the rules take no more steps on this page.
-    if (halted) return false;
+    if (halted || loadingSaved) return false;
     if (sim === null) return false;
     if (parting !== null) {
       // Save and leave: frozen until the store has answered. It took the checkpoint: the ride is the store's
@@ -3438,7 +3436,7 @@ export function createCore(options: CoreOptions): Core {
       parting = null;
       if (saved) { ours = false; leaveRun(); return false; }
     }
-    // Load saved was pressed over this ride (`returned`): it is dropped, with nothing settled and nothing written.
+    // Load saved succeeded over this ride: drop it without settling or writing.
     if (returned) { returned = false; ours = false; leaveRun(); return false; }
     // LEAVE was pressed on the Pause of a page that lost the claim (`leftAtOnce`): to Main, the same way.
     if (leftAtOnce) { leftAtOnce = false; ours = false; leaveRun(); return false; }
@@ -4208,7 +4206,7 @@ export function createCore(options: CoreOptions): Core {
 
   function away(): { state: State; why: string } | null {
     // A halted page pauses nothing and has nothing to keep: the thrown state is never given to the save (BUILD-55, 2 (a)).
-    if (halted) return null;
+    if (halted || loadingSaved || returned) return null;
     if (sim === null || sim.state.run.end !== null || playback) return null;
     if (wentAway !== null) return wentAway;
     // "always clear stale input" (l.195, I6): the loop moves no stick at this input (the contract's pick); the page does.
@@ -4547,7 +4545,7 @@ export function createCore(options: CoreOptions): Core {
       // A ride played back shows no lesson: its moments were reached when it was ridden (l.889, "the first time").
       if (on) { delete ui.lesson; lessonBefore = null; handLessons = null; handWindow = {}; }
     },
-    press(body) { if (sim !== null && !halted) send(body); },
+    press(body) { if (sim !== null && !halted && !loadingSaved) send(body); },
     away,
     contextLost() {
       gone = true;
@@ -4587,12 +4585,14 @@ export function createCore(options: CoreOptions): Core {
     banner: () => bannerHere() ?? null,
     bindings: () => handed(),
     paste(text) {
+      if (loadingSaved) return false;
       if (halted || fixed !== null || landAsked || wanted !== null || sim !== null || menu.id !== CODE_SCREEN) return false;
       const road = roads[menu.id]!;
       const next = laidIn((menuView ?? seen(menu.id, road, undefined)) as ImportView, text);
       return next !== null && stand(menu.id, road, next, menu.moment);
     },
     heard(key) {
+      if (loadingSaved) return 'none';
       if (halted || fixed !== null || landAsked || wanted !== null || formless() || (sim !== null && !aside)) return 'none';
       const road = roads[menu.id];
       if (road === undefined || !REMAP_SCREENS.some((id) => id === menu.id)) return 'none';
@@ -4602,6 +4602,7 @@ export function createCore(options: CoreOptions): Core {
       return step === null ? 'none' : take(road, step, view);
     },
     act(control, along) {
+      if (loadingSaved) return 'none';
       // The plate of a loop that threw: its one action, by its own control and by the way back, and nothing under it.
       if (halted) {
         if (control !== FAULT_BACK && control !== BACK) return 'none';
@@ -4642,6 +4643,7 @@ export function createCore(options: CoreOptions): Core {
       try { return offerPressed(control) ?? (sim !== null && !aside ? actInRun(control, sim.state) : actInMenu(control, along)); } finally { acting = null; tapped = false; }
     },
     turn(deg) {
+      if (loadingSaved) return 'none';
       // Where `act`, above, hands a press to a menu's road, and nowhere else: not under the plate of a loop that
       // threw, on a page that only shows, in the wait, under the plate of a land, in a ride that is not put aside.
       if (deg === 0 || halted || fixed !== null || landAsked || wanted !== null || formless() || (sim !== null && (playback || !aside))) return 'none';
