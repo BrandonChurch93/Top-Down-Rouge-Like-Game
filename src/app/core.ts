@@ -2776,7 +2776,11 @@ export function createCore(options: CoreOptions): Core {
     if (net !== undefined) menu = at(menu.id, net);
   }
 
-  function send(body: InputBody): Taken { held.push(body); return 'input'; }
+  function send(body: InputBody): Taken {
+    held.push(body);
+    if (sim?.state.run.overlay?.kind === 'hand') checkpointHand(sim.state, body);
+    return 'input';
+  }
 
   function actInRun(control: string, state: State): Taken {
     // Save and leave is on its way to the store: the Leave screen stands frozen and takes no press (l.103, G6).
@@ -2982,19 +2986,7 @@ export function createCore(options: CoreOptions): Core {
       // NOT TOUCHED: Reroll and Skip, which open no step (the rules drop them where they tell no `ready`).
       const told = toolTold(state, overlay);
       switch (control) {
-        case 'run.card.tool_reroll': {
-          if (ui.handMode !== 'pick' || c.reroll <= 0) return 'none';
-          const taken = send({ type: 'reroll' });
-          // Reroll has no choice hold. Preview the same first press the hand
-          // will hear, without consuming it or changing the animation.
-          if (told.reroll === 'ready' && !playback && saves !== null) {
-            const inputs = moments ? handAsked(handPlayer, {
-              seen: seenOf(state, sameCard, ui.controllerLost), bodies: held, reduceMotion: optionsNow().reduceMotion, stored: false,
-            }, handData(state).moment).send : held;
-            if (inputs.some(b => b.type === 'reroll')) checkpointHand(state, inputs, 'afterTool');
-          }
-          return taken;
-        }
+        case 'run.card.tool_reroll': return ui.handMode === 'pick' && c.reroll > 0 ? send({ type: 'reroll' }) : 'none';
         case 'run.card.tool_hold':
           if (ui.handMode === 'hold') { ui.handMode = 'pick'; return 'screen'; }
           if (ui.handMode === 'pick' && told.hold === 'ready') { ui.handMode = 'hold'; return 'screen'; }
@@ -3680,14 +3672,22 @@ export function createCore(options: CoreOptions): Core {
   }
   const sameCard = (card: HandCard): HandCard => card;
 
-  function checkpointHand(state: State, inputs: readonly InputBody[], why: 'afterPick' | 'afterTool'): void {
+  function checkpointHand(state: State, body: InputBody): void {
+    if (body.type !== 'pick' && body.type !== 'skip' && body.type !== 'hold' && body.type !== 'reroll' && body.type !== 'confirm') return;
     if (playback || !ours || saves === null || readsOnly() || state.run.overlay?.kind !== 'hand') return;
+    // Preview the live hand's first accepted press before the tab can vanish.
+    // Pick/Skip may wait in the choice animation; tools go straight through.
+    const answer = moments ? handAsked(handPlayer, {
+      seen: seenOf(state, sameCard, ui.controllerLost), bodies: held, reduceMotion: optionsNow().reduceMotion, stored: false,
+    }, handData(state).moment) : null;
+    const inputs = answer?.player.part === 'choice' ? answer.player.kept : answer?.send ?? held;
+    if (!inputs.includes(body)) return;
     const copy = structuredClone(state);
     const checkpoint = resumeSim(copy, modules(), { data });
     // This is the current step, not a new Resume with a fresh input delay.
     if (copy.run.overlay) copy.run.overlay.inputFrom = state.run.overlay.inputFrom;
     const report = checkpoint.step([...inputs, { type: BACKGROUND }]);
-    if (why === 'afterTool' && !report.events.some(e => e.type === 'toolUsed' && e.tool === 'reroll')) return;
+    const why = body.type === 'pick' || body.type === 'skip' ? 'afterPick' : 'afterTool';
     if (report.checkpoints.some(c => c.why === why)) void saves.leave(checkpoint.saved(), why);
   }
 
@@ -3704,11 +3704,6 @@ export function createCore(options: CoreOptions): Core {
   function handAsks(state: State, bodies: InputBody[]): InputBody[] | null {
     if (!moments) return bodies;
     const answer = handAsked(handPlayer, { seen: seenOf(state, sameCard, ui.controllerLost), bodies, reduceMotion: optionsNow().reduceMotion, stored: playback }, handData(state).moment);
-    // A tab can disappear without pagehide while the live rules wait for the
-    // card to land. Save the accepted pick once, as if backgrounded now.
-    if (handPlayer.part !== 'choice' && answer.player.part === 'choice' && answer.player.cause?.by === 'pick') {
-      checkpointHand(state, answer.player.kept, 'afterPick');
-    }
     handPlayer = answer.player;
     if (!answer.hold) return answer.send;
     handShows(state);
@@ -4544,7 +4539,7 @@ export function createCore(options: CoreOptions): Core {
       // A ride played back shows no lesson: its moments were reached when it was ridden (l.889, "the first time").
       if (on) { delete ui.lesson; lessonBefore = null; handLessons = null; handWindow = {}; }
     },
-    press(body) { if (sim !== null && !halted) held.push(body); },
+    press(body) { if (sim !== null && !halted) send(body); },
     away,
     contextLost() {
       gone = true;
