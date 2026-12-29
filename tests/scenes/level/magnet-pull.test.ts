@@ -22,8 +22,9 @@ it('shows the Horn pull through a crowd, then substitutes a still cue for the fi
   field.place(state, ctx, { kind: 'pickup', pos: { x, y }, pickup: PICKUP.horn, amount: 0 });
   const model = new SceneModel();
   tick(f, 2);
-  model.tick(state, []);
+  model.tick(state, f.ctx.events);
   const live = model.list(state, 1);
+  expect(live.find(i => i.kind === 'ring' && i.look === 'pickup')?.form).toBe('horn');
   const gem = live.findIndex(i => i.kind === 'gem');
   expect(live[gem]!.x).toBeLessThan(at.x);
   expect(state.field.gems[1]!.pos.x).toBe(x + state.view.w);

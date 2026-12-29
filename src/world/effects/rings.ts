@@ -223,13 +223,16 @@ function crown(sink: WorldSink, book: FrameBook, item: WorldItem, c: typeof RING
       return;
     }
   }
-  const name = `${RINGS_PART}/${c.piece}`;
+  // Rallying Horn draws XP in, not gold out. Use the arrival chips,
+  // never a full floor gem that could be mistaken for another drop.
+  const pull = item.form === 'horn';
+  const name = `${RINGS_PART}/${pull ? RINGS.gem.piece : c.piece}`;
   const f = book(name);
   if (!f || !(f.hL > 0) || t >= 1) return;
-  const k = (item.size * c.long) / f.hL;
+  const k = (item.size * (pull ? .48 : c.long)) / f.hL;
   const alpha = held(t, c.holds) * brightness;
   const out = still ? c.to : c.from + (c.to - c.from) * (1 - (1 - t) * (1 - t));
-  const at = (out + c.long / 2) * item.size;
+  const at = (pull ? (still ? 1.2 : 1.75 - 1.25 * t) : out + c.long / 2) * item.size;
   const cy = item.y + c.drop * item.size;
   // the piece points up the screen as cut: the first tick stands `turn` of a step from straight up, the others follow round
   for (let i = 0; i < c.count; i++) {
