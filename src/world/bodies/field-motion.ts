@@ -199,7 +199,8 @@ function releasing(item: WorldItem, state: string | undefined, since: number | u
   if (item.look === 'enemy_la8_dawn_lancer' && item.form === 'regular' && item.card === 'Ram, Telegraphed Charger') return false;
   // Guard falls on the first recovery tick. A held shove would show a
   // raised shield for six ticks in which frontal blows already land in full.
-  if (item.look === 'enemy_la5_icebound_huskarl' && item.card === 'Shield Shove, Heavy Shieldbearer') return false;
+  if (item.card === 'Shield Shove, Heavy Shieldbearer' && (item.look === 'enemy_la5_icebound_huskarl' ||
+      (item.look === 'enemy_la8_marble_praetor' && item.form === 'regular'))) return false;
   // The Marshal can turn toward a rider behind him on recovery. Both
   // attacks already held the strike through the last live row or cone.
   if (item.look === 'enemy_la6_marshal_of_ruin' && (item.card === 'W4' || item.card === 'W3')) return false;

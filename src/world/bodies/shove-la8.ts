@@ -1,13 +1,45 @@
 import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
 import { FLAG } from '../sheets/words';
+import { gaitOf } from './pace-clock';
 
 const ease = (t: number) => t*t*(3-2*t);
+
+// The standing cut guards the ribs. Let the star plate hang outside the
+// front boot until R3; a counter jars the shoulder without raising guard.
+function loweredPlate(item: WorldItem, now: number, t: number): PictureBend {
+  const quiet = item.flags & FLAG.reduceMotion;
+  const open = quiet ? 1 : 1 - ease(Math.max(0, 3*t-2));
+  const lean = quiet ? 0 : Math.sin(Math.PI*t);
+  const age = item.hitAt === undefined ? -1 : now - item.hitAt;
+  const hit = quiet || age < 0 ? 0 : 1 - ease(Math.min(1, age/gaitOf(item.look, false).hitTicks));
+  const points = [];
+  // Both tiers share the 141×192 shield cut. The halberd and soles
+  // stay put; the narrow wrist row joins the plate to the pauldron.
+  for (const y of [0, 48, 74, 137, 168, 192]) {
+    for (const x of [0, 38, 68, 88, 105, 141]) {
+      const plate = x >= 88 && y >= 74 && y <= 168 ? 1 : 0;
+      const shoulder = x >= 38 && x <= 88 && y <= 74 ? 1 : 0;
+      const dx = plate*open*(17 - 5*lean) + shoulder*(6*lean - 9*hit);
+      const dy = plate*open*(13 + 5*lean) + shoulder*(8*lean + 5*hit);
+      points.push({ u: x/141, v: y/192, du: dx/141, dv: dy/192 });
+    }
+  }
+  return { from: 0, to: 0, dx: 0, dy: 0, pins: { columns: 6, points } };
+}
 
 /** Rock the Praetor's painted shield about the planted greaves. The cut
  * already brings the star forward from 56% to 83% of its original width. */
 export function shoveBendLA8(item: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
   const tell = item.state === 'tell';
+  if (item.form === 'regular' && item.card === 'Shield Shove, Heavy Shieldbearer' &&
+      item.state === 'recover' && key.endsWith('/enemy_la8_marble_praetor') &&
+      item.deadAt === undefined && !(item.flags & (FLAG.stunned | FLAG.leaving | FLAG.untargetable)) &&
+      item.stateSince !== undefined && item.until !== undefined) {
+    const now = sink.now ?? item.stateSince;
+    if (now >= item.stateSince && now < item.until)
+      return loweredPlate(item, now, (now-item.stateSince)/(item.until-item.stateSince));
+  }
   const braced = item.form === 'elite' && item.card === 'Braced Shove, elite Heavy Shieldbearer';
   if (braced && (item.glamour || item.flags & FLAG.untargetable)) return;
   if ((!braced && item.card !== 'Shield Shove, Heavy Shieldbearer') || (!tell && item.state !== 'strike') ||
