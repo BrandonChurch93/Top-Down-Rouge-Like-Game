@@ -269,7 +269,15 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     if (rocDive && stateSince !== undefined && until !== undefined && until > stateSince &&
         sink.now !== undefined && sink.now >= until - (until - stateSince) / 4 && sink.now < until) {
       const scale = full / Math.max(frame.h, frame.w / 1.3);
-      rocTalons(sink, key + '_strike', item.x, item.y, item.facing * frame.w * scale, frame.h * scale, 0, 1);
+      // The detached feet point up in the cut. Lock them down the actual
+      // dive, including the bank onto the perpendicular Sun-Cross lane.
+      const strike = (item.picture === 2 ? key.replace('/', '-dread/') : key) + '_strike';
+      const turn = item.angle + Math.PI / 2;
+      const w = item.facing * frame.w * scale;
+      // The strike sockets are centred at 175, not the 320px cut's midpoint.
+      const offset = (175 - 160) * w / 320;
+      rocTalons(sink, strike, item.x - offset * Math.cos(turn), item.y - offset * Math.sin(turn),
+        w, frame.h * scale, turn, 1);
     }
     return;
   }
