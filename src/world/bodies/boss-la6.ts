@@ -5,6 +5,8 @@ import { FLAG } from '../sheets/words';
 
 const behemoth = 'enemy_la6_basalt_behemoth';
 const bow = 'enemy_la6_ruin_arbalester';
+const fanCount = kitNumber('M1', 'Tell', 'count');
+const fanArc = settingNumber('marksman.fan.angle_deg') * Math.PI / 180;
 const marshal = 'enemy_la6_marshal_of_ruin';
 const gap = settingNumber('marksman.burst.gap_s');
 const releases = Array.from({ length: kitNumber('M2', 'Tell', 'count') }, (_, i) => ticksOf(i*gap));
@@ -12,6 +14,42 @@ const releases = Array.from({ length: kitNumber('M2', 'Tell', 'count') }, (_, i)
 function ease(t: number) {
   const v = Math.max(0, Math.min(1, t));
   return v*v*(3 - 2*v);
+}
+
+/** The approved stock has one point even on the recoil cut. Show the
+ * loaded spreader at the bow and the spent iron socket as it kicks. */
+export function slagFan(item: WorldItem, sink: WorldSink, key: string,
+  x: number, y: number, w: number, h: number, rot: number, bend?: PictureBend): void {
+  const tell = item.state === 'tell';
+  if (item.look !== bow || item.card !== 'M1' || (!tell && item.state !== 'strike' && item.state !== 'recovery') ||
+      !key.endsWith('/' + bow + (tell ? '_tell' : '_strike')) || item.deadAt !== undefined ||
+      item.flags & (FLAG.open | FLAG.stunned | FLAG.leaving | FLAG.untargetable)) return;
+  const { stateSince, until } = item, now = sink.now;
+  if (now === undefined || stateSince === undefined || until === undefined || now < stateSince || now >= until) return;
+  // Signed muzzle on the two 508 x 425 cuts. Only the socket mirrors;
+  // the tips follow the same world bearings as the locked Bolt lines.
+  const u = ((tell ? 407 : 424)/508 - .5)*w, v = ((tell ? 102 : 91)/425 - 1)*h;
+  const k = bend && bend.to !== bend.from ? Math.max(0, Math.min(1, (v - bend.from)/(bend.to - bend.from))) : 0;
+  const px = x + u*Math.cos(rot) - v*Math.sin(rot) + k*(bend?.dx ?? 0);
+  const py = y + u*Math.sin(rot) + v*Math.cos(rot) + k*(bend?.dy ?? 0);
+  const unit = Math.min(Math.abs(w)/508, h/425);
+  // Blank the baked-in single tip even on a steep lock, and keep it
+  // spent while the recoil painting carries over into recovery.
+  const rail = rot + Math.atan2((tell ? .03 : -.14)*h/425, w/508);
+  const mx = px + (tell ? 51 : 0)*w/508*Math.cos(rot);
+  const my = py + (tell ? 51 : 0)*w/508*Math.sin(rot);
+  sink.add('disc', mx, my, (tell ? 46 : 35)*unit, 13*unit, rail, 0x20181a, 1);
+  sink.add('disc', mx, my, 30*unit, 4*unit, rail, 0x836254, 1);
+  if (!tell) return;
+  const heat = item.flags & FLAG.reduceMotion ? 1 : ease(1.5*(now - stateSince)/(until - stateSince));
+  for (let i = 0; i < fanCount; i++) {
+    const a = item.angle + (i/(fanCount - 1) - .5)*fanArc;
+    const dx = unit*Math.cos(a), dy = unit*Math.sin(a);
+    sink.add('disc', px + 51*dx, py + 51*dy, 52*unit, 6*unit, a, 0x231719, 1);
+    sink.add('diamond', px + 97*dx, py + 97*dy, 53*unit, 22*unit, a, 0x231719, 1);
+    sink.add('diamond', px + 97*dx, py + 97*dy, 44*unit, 16*unit, a, 0xf36721, 1);
+    sink.add('diamond', px + 97*dx, py + 97*dy, (14 + 18*heat)*unit, 10*unit, a, 0xffebae, 1);
+  }
 }
 
 /** Each B4 lane starts a new act. In contrast M2 keeps one strike clock

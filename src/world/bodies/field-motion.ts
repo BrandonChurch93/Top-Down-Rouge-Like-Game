@@ -24,6 +24,7 @@ import { paintEmptyBanner } from '../empty-banner';
 import { ettinHeads, ettinRushFace, paintEttinSide } from '../ettin-side';
 import { frostThroat } from '../frost-throat';
 import { fusedGroove } from '../fused-groove';
+import { slagFan } from './boss-la6';
 import { paintHartHinge } from '../hart-hinge';
 import { paintPlatformCrew } from '../platform-crew';
 import { commandGlove, paintHuntHand, paintWolfCount } from '../wolf-count';
@@ -805,6 +806,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     if (item.hartHinge) paintHartHinge(item, sink, key, x, y, w, h, rot, bend);
     if (item.platformCrew) paintPlatformCrew(item, sink, key, x, y, w, h, rot, alpha);
     if (item.card === 'S3') frostThroat(item, sink, key, x, y, w, h, rot, anchor.ax, anchor.ay);
+    if (item.card === 'M1' && alpha === 1) slagFan(item, sink, key, x, y, w, h, rot, bend);
     if (item.groove) fusedGroove(item.groove, sink, x, y, w, h, rot, alpha, key, phase, quiet);
     if (item.arbiterAngles || item.arbiterWall)
       paintArbiterAngles(item, sink, key, x + (bend?.dx ?? 0), y + (bend?.dy ?? 0), w, h, rot, phase);
