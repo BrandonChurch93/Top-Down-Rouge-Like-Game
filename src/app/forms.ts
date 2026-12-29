@@ -139,7 +139,8 @@ export interface Forms {
   again(): void;
 }
 
-interface Ask { coming: Promise<boolean> | null; tries: number; left: number }
+type RequestKind = 'preload' | 'demand' | 'retry';
+interface Ask { coming: Promise<boolean> | null; tries: number; left: number; preloadOnly: boolean }
 const TABLE = 'the widths\' table';
 
 const browserIo: FormsIo = { loaded: loadedLayout, load: loadLayout, table: widths };
@@ -155,25 +156,31 @@ export function formsOf(given: Partial<FormsIo> = {}, deferStopped = false): For
   };
   const warmed = new Set<string>();
 
-  /** Ask for one thing by its name, unless it is on its way or (not `now`) waits on its clock. Null: nothing was asked. */
-  function ask(name: string, load: () => Promise<unknown>, now: boolean): Promise<boolean> | null {
-    const at = asks.get(name) ?? { coming: null, tries: 0, left: 0 };
+  /** A player opening a screen shares any preload, but only real demand starts a retry clock. */
+  function ask(name: string, load: () => Promise<unknown>, kind: RequestKind): Promise<boolean> | null {
+    const at = asks.get(name) ?? { coming: null, tries: 0, left: 0, preloadOnly: kind === 'preload' };
+    if (kind !== 'preload') at.preloadOnly = false;
     if (at.coming !== null) return at.coming;
-    if (!now && at.left > 0) return null;
+    if (kind === 'preload' && at.tries > 0) return null;
+    if (kind !== 'retry' && at.left > 0) return null;
     asks.set(name, at);
     let loading: Promise<unknown>;
     try { loading = load(); } catch (fault) { loading = Promise.reject(fault); }
     const coming = loading.then(
       () => { asks.delete(name); return true; },
-      () => { at.coming = null; at.tries += 1; at.left = waitAfter(at.tries); return false; },
+      () => {
+        if (at.preloadOnly) asks.delete(name);
+        else { at.coming = null; at.tries += 1; at.left = waitAfter(at.tries); }
+        return false;
+      },
     );
     at.coming = coming;
     io.asked?.(coming);
     return coming;
   }
-  const askForm = (id: string, moment: string, family: Family, textPct: number, now: boolean): Promise<boolean> | null =>
-    ask(layoutPath(id, moment, family, textPct), () => io.load(id, moment, family, textPct), now);
-  const askTable = (now: boolean): Promise<boolean> | null => (tableHeld ? null : ask(TABLE, () => io.table().then(() => { tableHeld = true; }), now));
+  const askForm = (id: string, moment: string, family: Family, textPct: number, kind: RequestKind): Promise<boolean> | null =>
+    ask(layoutPath(id, moment, family, textPct), () => io.load(id, moment, family, textPct), kind);
+  const askTable = (kind: RequestKind): Promise<boolean> | null => (tableHeld ? null : ask(TABLE, () => io.table().then(() => { tableHeld = true; }), kind));
 
   function state(family: Family, textPct: number): FormsState {
     let owed = false;
@@ -193,17 +200,18 @@ export function formsOf(given: Partial<FormsIo> = {}, deferStopped = false): For
       const key = family + '/' + textPct;
       if (!deferStopped || warmed.has(key)) return;
       warmed.add(key);
-      // Don't flood the first playable frame with imports. A screen opened
-      // early jumps the queue via get(), sharing requests and failure clocks.
-      // Start the ordinary first clear alongside Defeat, not behind the
-      // settings pages. Other Victory moments can use get() when chosen.
-      const stopped = rideForms(family, textPct).filter(([id]) => STOPPED.has(id));
-      const first = stopped.find(([id, moment]) => id === 'victory' && moment === 'victory_first_clear');
-      const queue = (first ? [first, ...stopped.filter(([id]) => id !== 'victory')] : stopped).values();
+      // A player's screen variants share a chunk. Give each worker a whole
+      // screen, starting with Victory and Defeat. If its import fails, don't
+      // retry it for every other variant before the player needs it.
+      const queue = STOPPED.values();
+      const stopped = rideForms(family, textPct).filter(([id, moment]) =>
+        STOPPED.has(id) && (id !== 'victory' || moment === 'victory_first_clear'));
       const next = async () => {
-        for (const [id, moment] of queue) {
-          if (io.loaded(id, moment, family, textPct) === null)
-            await askForm(id, moment, family, textPct, false);
+        for (const screen of queue) {
+          for (const [id, moment] of stopped) {
+            if (id !== screen || io.loaded(id, moment, family, textPct) !== null) continue;
+            if (!await askForm(id, moment, family, textPct, 'preload')) break;
+          }
         }
       };
       void next();
@@ -211,17 +219,18 @@ export function formsOf(given: Partial<FormsIo> = {}, deferStopped = false): For
     },
     get(id, moment, family, textPct) {
       const held = io.loaded(id, moment, family, textPct);
-      if (held === null) void askForm(id, moment, family, textPct, false);
+      if (held === null) void askForm(id, moment, family, textPct, 'demand');
       return held;
     },
     hold(family, textPct, now = false) {
       const coming: Promise<boolean>[] = [];
+      const kind = now ? 'retry' : 'demand';
       for (const [id, moment, pct] of required(family, textPct)) {
         if (io.loaded(id, moment, family, pct) !== null) continue;
-        const one = askForm(id, moment, family, pct, now);
+        const one = askForm(id, moment, family, pct, kind);
         if (one !== null) coming.push(one);
       }
-      const table = askTable(now);
+      const table = askTable(kind);
       if (table !== null) coming.push(table);
       if (coming.length === 0) return null;
       const all = Promise.all(coming).then((came) => came.every((ok) => ok) && state(family, textPct) === 'held');
