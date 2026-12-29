@@ -1,5 +1,5 @@
 import type { WorldItem, WorldSink } from '../contracts/world';
-import { budsOf, TRAMPLE_KEY } from '../sim/boss/bombardier-la7';
+import { budsOf, trampleOwn, TRAMPLE_KEY } from '../sim/boss/bombardier-la7';
 import type { BossFight } from '../sim/contract/index';
 import { FLAG } from './sheets/words';
 
@@ -15,6 +15,27 @@ export function sporeBuds(fight: BossFight | null | undefined, tick: number): ty
 
 const INK = 0x221921;
 const PLUM = 0xc1aabd;
+export type BudPuff = {
+  owner: number; at: number; x: number; y: number; r: number;
+  state: 'crushed' | 'withered' | 'bloom';
+};
+
+// Cap Lob throws are staggered. Remember only the one crown due next
+// tick. A deadline by itself is not a bloom: trampling wins on that tick,
+// and a full helper cap or blocked placement makes the crown wither.
+export function nextBud(fight: BossFight | null, tick: number) {
+  if (fight?.stage !== 'fight' || !fight.own[TRAMPLE_KEY]) return;
+  const { buds, grew, withered } = trampleOwn(fight);
+  const bud = buds.find(b => b.grows === tick + 1);
+  if (bud) return { owner: fight.enemyId, at: bud.grows, x: bud.x, y: bud.y, r: bud.r, grew, withered };
+}
+
+export function budOutcome(fight: BossFight | null, tick: number, due: ReturnType<typeof nextBud>): BudPuff | undefined {
+  if (!due || tick !== due.at || fight?.stage !== 'fight' || fight.enemyId !== due.owner || !fight.own[TRAMPLE_KEY]) return;
+  const { grew, withered } = trampleOwn(fight);
+  const state = grew > due.grew ? 'bloom' : withered > due.withered ? 'withered' : undefined;
+  if (state) return { owner: due.owner, at: tick, x: due.x, y: due.y, r: due.r, state };
+}
 const DOTS = Array.from({ length: 16 }, (_, i) => {
   const a = i * Math.PI / 8;
   return { x: Math.cos(a), y: Math.sin(a) };
@@ -23,6 +44,26 @@ const DOTS = Array.from({ length: 16 }, (_, i) => {
 export function paintSporeBud(it: WorldItem, sink: WorldSink): void {
   const { x, y, size: r, t } = it;
   if (it.kind !== 'prop' || it.look !== SPORE_BUD || !(r > 0 && t >= 0 && t < 1)) return;
+  if (it.state === 'withered' || it.state === 'bloom') {
+    // Dry gills fold into the moss. Only a successful hatch scatters
+    // pale spores up either side of the emerging Cap-Blight.
+    const bloom = it.state === 'bloom';
+    const p = it.flags & FLAG.reduceMotion ? .5 : t;
+    for (const side of [-1, 1]) {
+      const u = x + side * r * (bloom ? .31 + .57 * p : .23 - .13 * p);
+      const v = y - r * (bloom ? .2 + .19 * p : .16 * (1 - p));
+      const a = side * (bloom ? .48 + p : -.31 * (1 - p));
+      const h = r * (bloom ? .15 : .22 - .17 * p);
+      sink.add('disc', u, v, .31 * r, h, a, INK, 1 - t);
+      sink.add('disc', u, v, .26 * r, .7 * h, a, bloom ? 0xdea340 : 0x946e59, 1 - t);
+      if (bloom) for (let i = 0; i < 3; i++) {
+        const px = u + side * r * (.15 + .17 * i), py = v - r * (.16 + (.5 + i * .28) * p);
+        sink.add('disc', px, py, .107 * r, .107 * r, 0, INK, 1 - t);
+        sink.add('disc', px, py, .078 * r, .078 * r, 0, 0xffe2a0, 1 - t);
+      }
+    }
+    return;
+  }
   if (it.state === 'crushed') {
     // Split the ochre crown to either side of the hoof. No circle or danger fill.
     const p = it.flags & FLAG.reduceMotion ? .5 : t;
