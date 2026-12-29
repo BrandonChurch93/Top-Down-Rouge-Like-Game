@@ -642,6 +642,10 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   const optionalResultArt = new Set(behind && pages ? ['art.defeat.knight', 'art.defeat.knight.sword', 'pennant.victory']
     .flatMap(name => register.parts[name] ? [addressOf(register.parts[name]!.file)] : []) : []);
   const optionalTiles = new Set(behind && pages ? [...ITEM_IDS].map(itemAddress) : []);
+  // Loadout's mount tiles have separate portraits from the equipped body.
+  // Let them arrive like a refit, without holding Back or the ride's short kit.
+  const mountTiles = new Set(behind && pages ? Object.entries(register.parts)
+    .filter(([name]) => name.startsWith('portrait.mount_')).map(([, part]) => addressOf(part.file)) : []);
   const textures = new Map<string, Texture>();
   // Only the opening ground has an embedded substitute. Keep it outside
   // textures so normal loading, retries and the full-size cache stay intact.
@@ -686,6 +690,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   const coming = new Map<string, Promise<void>>();
   const retrying = new Set<string>();
   const refitting = new Set<string>();
+  const optionalTile = (address: string) => mountTiles.has(address) && (refitting.has(address) || pages?.() === 'loadout');
   // Late reward art → its already-held painted fallback. The closed chest
   // belongs to the HUD and the riveted ribbon also serves early lessons.
   const deferred = new Map<string, string>();
@@ -871,10 +876,12 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     const open = landed();
     const missing = addresses.filter(address => open.has(address) && !textures.has(address) && !faults.includes(address));
     const taken = Promise.all([faceComes, ...missing.map(address => {
+      const tile = optionalTile(address);
+      if (tile && coming.has(address)) return;
       // Only a new request can be optional. Never demote a load the ride already needs.
-      if (phase !== 'refit' || coming.has(address)) return load(io, address);
+      if ((phase !== 'refit' && !tile) || coming.has(address)) return load(io, address);
       refitting.add(address);
-      return load(io, address).then(() => {
+      const picture = load(io, address).then(() => {
         refitting.delete(address);
         // The field may have opened, or the phone turned back, in the meantime.
         if (textures.has(address) && !heldIn(register, at ?? MENUS, family(), land(), pageTold).includes(address)) {
@@ -882,6 +889,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
           void io.unload(address).catch(() => undefined);
         }
       });
+      return tile ? undefined : picture;
     })]).then(() => undefined);
     // Remote play starts this after the selected land and common lists.
     if (import.meta.env.LOCAL_PLAY && phase === undefined && onLoopback()) warmRide();
@@ -892,6 +900,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     const open = landed();
     return addresses.filter((address) => open.has(address) && !textures.has(address) && !faults.includes(address)
       && !(address === groundAddress && preview && coming.has(address))
+      && !(optionalTile(address) && coming.has(address))
       && !((pageTold === 'defeat' || pageTold === 'victory') && optionalResultArt.has(address)));
   };
   const tally: NonNullable<Kit['tally']> = (weight, singles) => {
@@ -1080,7 +1089,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
       await Promise.all([...held, ...wanted.keys()].filter((address) => !textures.has(address) && !retrying.has(address)).map(address => {
         const picture = load(io, address);
         // A successful load changes the paint stamp, including after the rise.
-        return optionalResultArt.has(address) || optionalTiles.has(address) ? undefined : picture;
+        return optionalResultArt.has(address) || optionalTiles.has(address) || optionalTile(address) ? undefined : picture;
       }));
       // A ride left: its single pictures go when the menus' own have come, so the screen that is left keeps its pictures until the menus can be drawn. A turn at the menus: the same of the family left.
       // The boot hold can finish after a turn during Ride/Resume. Keep the
@@ -1188,6 +1197,8 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   let quiet: ReadonlySet<string> | null = null;
   const ask = (address: string): void => {
     if (io === null || leaving || quiet?.has(address) === true || wanted.has(address)) return;
+    // The tile is already coming. A paint pass must not add it to Ride Out's list.
+    if (optionalTile(address) && coming.has(address)) return;
     // A row of a land or of a page that is not the one told is not fetched at a screen's asking (`LandTeller`, `ScreenTeller`).
     if (own.has(address) && !landed().has(address)) return;
     if (at === RIDE) late.push(address);
