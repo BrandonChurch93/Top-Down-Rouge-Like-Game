@@ -5840,6 +5840,7 @@ export class SceneModel {
       it.form = f.form;
       it.facing = f.facing;
       it.pale = strength;
+      if (this.reduceMotion && state.boss?.own['card'] === 'G8') it.flags |= FLAG.reduceMotion;
     };
     let rollsLaid = 0;
     const layRoll = (r: { id: number; x: number; y: number; half: number; heading: number; flown: number; from: number; until: number }): void => {
