@@ -116,16 +116,34 @@ it('swings the chained Dread Toadback chest only on a live, unobstructed R4', ()
     expect(Math.min(...parts.flatMap(rim).map(p => p.x))).toBeGreaterThanOrEqual(wall - 1e-7);
     contact({ ...attack, form: 'tell' }, rear, sink);
     expect(pictures).toEqual([key]);
-    // LA3.7: the rear cone points along the rail. Its late swing used
-    // to vanish completely while the inner part of the cone still hurt.
-    const edge = { ...rear, x: .18, y: 8.43, r: 3, dir: .067 };
-    const ring = { x: 0, y: 0, r: 9 };
-    const near = { ...attack, paintCut: { ring }, liveAt: 566, endAt: 584 };
-    parts.length = 0;
-    contact(near, edge, cutSink({ ...sink, now: 580 }, wallsOf(near, true, edge.r, .001)![0]!, .001));
-    expect(pictures).toEqual([key, key]);
-    inside(parts, edge);
-    expect(Math.max(...parts.flatMap(rim).map(p => Math.hypot(p.x, p.y)))).toBeLessThan(ring.r);
+  } finally { drop(cut); }
+});
+
+it('keeps painted R4 weights inside the late live cone along the rail', () => {
+  const pack = JSON.parse(readFileSync('public/assets/common/pack.json', 'utf8')) as PackJson;
+  const boss = 'field-loot/chest_boss', war = 'field-loot/chest_war';
+  const cut = { ...pack, frames: { [boss]: pack.frames[boss]!, [war]: pack.frames[war]! } };
+  // LA3.7 tick 580: the outer end of the sweep is beyond the ring.
+  const edge = { ...cone, half: Math.PI / 3, x: .18, y: 8.43, r: 3, dir: .067 };
+  const ring = { x: 0, y: 0, r: 9 };
+  hold(cut);
+  try {
+    for (const swingLand of ['LA2', 'LA3', 'LA4', 'LA6'] as const) {
+      const near = item('hazard', { form: 'live', card: 'R4', swingLand, paintCut: { ring }, liveAt: 566, endAt: 584 });
+      const { sink, parts } = recorder(.01, 580);
+      const pictures: string[] = [];
+      sink.picture = (name, x, y, w, h, rot, tint, alpha, _ax, ay = .5) => {
+        pictures.push(name);
+        const foot = (ay - .5) * h;
+        sink.add('box', x + foot * Math.sin(rot), y - foot * Math.cos(rot), w, h, rot, tint, alpha);
+      };
+      contact(near, edge, cutSink(sink, wallsOf(near, true, edge.r, .001)![0]!, .001));
+      expect.soft(pictures, swingLand).toEqual([swingLand === 'LA2' ? boss : war]);
+      if (pictures.length) {
+        inside(parts, edge);
+        expect(Math.max(...parts.flatMap(rim).map(p => Math.hypot(p.x, p.y)))).toBeLessThan(ring.r);
+      }
+    }
   } finally { drop(cut); }
 });
 
