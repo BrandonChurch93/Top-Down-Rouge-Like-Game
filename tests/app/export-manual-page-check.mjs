@@ -23,7 +23,7 @@ let browser;
 try {
   await site.listen();
   browser = await chromium.launch({ executablePath: findBrowser().path });
-  const page = await browser.newPage({ viewport: { width: 360, height: 640 }, isMobile: true });
+  const page = await browser.newPage({ viewport: { width: 360, height: 640 }, isMobile: true, hasTouch: true });
   await page.addInitScript(() => Object.defineProperty(window, 'localStorage', {
     get() { throw new DOMException('Denied', 'SecurityError'); },
   }));
@@ -42,6 +42,11 @@ try {
     });
     for (const id of ['menu.title.ride', 'pause', 'run.pause.settings', 'menu.settings.group_save', 'menu.settings.export']) {
       await game.draw();
+      if (id === 'menu.settings.export') {
+        const stage = document.getElementById('stage');
+        stage.tabIndex = 0;
+        stage.focus();
+      }
       if (!game.pressControl(id)) throw Error(id);
       showcase.advance(75);
       await game.draw();
@@ -61,8 +66,32 @@ try {
   };
   assert.match(await checkScope(), /Automatic copy failed.*choose Copy/);
   assert.equal(await page.evaluate(() => game.screen().moment.includes('export_done')), false);
+  const field = dialog.locator('textarea');
+  const status = dialog.getByRole('status');
+  const select = dialog.getByRole('button', { name: 'SELECT ALL' });
+  assert.equal(await status.innerText(), 'Full code selected');
+  const reselect = async touch => {
+    await field.evaluate(el => el.setSelectionRange(2, 5));
+    await page.waitForFunction(() => document.querySelector('dialog [role=status]').dataset.full === 'false');
+    if (touch) await select.tap();
+    else {
+      await select.focus();
+      await page.keyboard.press('Enter');
+    }
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    assert.equal(await status.innerText(), 'Full code selected');
+    assert.equal(await field.evaluate(el => document.activeElement === el && el.selectionStart === 0 &&
+      el.selectionEnd === el.value.length && el.value.length > 5), true);
+    assert.doesNotMatch(await dialog.innerText(), /copied|saved/i);
+  };
+  await reselect(true);
+  await reselect(true);
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await checkScope();
+  await reselect(false);
   await page.keyboard.press('ControlOrMeta+c');
   assert.equal(await page.evaluate(() => window.complete), true);
+  await page.setViewportSize({ width: 360, height: 640 });
   await page.evaluate(() => { window.complete = false; });
   await page.keyboard.press('ArrowRight');
   await dialog.getByRole('button').first().click();
@@ -70,6 +99,7 @@ try {
   assert.equal(await page.evaluate(() => window.complete), true);
   await dialog.getByRole('button').last().click();
   await page.locator('dialog.manual-export').waitFor({ state: 'detached', timeout: 3000 });
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'stage');
   assert.equal(await page.evaluate(() => game.screen().id), 'settings');
   await page.evaluate(() => {
     navigator.clipboard.writeText = async value => { if (!value) throw Error('empty'); };

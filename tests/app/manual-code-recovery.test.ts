@@ -33,7 +33,8 @@ it.each(['denied', 'stalled'])('allows a manual round trip without storage, clip
   vi.stubGlobal('document', {
     body: { append() {} },
     createElement(tag: string) {
-      const element = { value: '', disabled: false, append() {}, focus() {}, select() {}, setAttribute() {}, showModal() {}, close() {}, remove() {} };
+      const element = { value: '', disabled: false, append() {}, focus() {}, select() {}, setSelectionRange() {},
+        addEventListener() {}, setAttribute() {}, showModal() {}, close() {}, remove() {} };
       if (tag === 'textarea') fields.push(element);
       if (tag === 'button') buttons.push(element);
       return element;

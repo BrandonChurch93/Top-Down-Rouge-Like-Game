@@ -81,7 +81,27 @@ try {
   await press('menu.settings.group_save');
   await press('menu.settings.import');
   await tapBox();
+  assert.equal(await panel.locator('textarea').evaluate(el => getComputedStyle(el).webkitTextSecurity), 'disc');
+  // On a small landscape phone the keyboard can leave only a sliver of
+  // the layout viewport. The field and both actions must still fit.
+  await page.setViewportSize({ width: 480, height: 320 });
+  await page.evaluate(() => {
+    Object.defineProperty(visualViewport, 'offsetTop', { configurable: true, value: 38 });
+    window.keyboard(118);
+  });
+  assert.equal(await panel.evaluate(el => {
+    const v = visualViewport;
+    return el.scrollWidth <= el.clientWidth && el.scrollHeight <= el.clientHeight &&
+      [...el.querySelectorAll('textarea,button')].every(control => {
+        const r = control.getBoundingClientRect();
+        return r.width > 0 && r.height >= 40 && r.left >= 0 && r.right <= v.width &&
+          r.top >= v.offsetTop && r.bottom <= v.offsetTop + v.height &&
+          document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) === control;
+      });
+  }), true);
   await panel.getByRole('button').last().tap();
+  await page.evaluate(() => { delete visualViewport.offsetTop; });
+  await page.setViewportSize({ width: 360, height: 640 });
   await page.evaluate(() => window.keyboard());
   assert.equal(await page.evaluate(() => game.core.view().pasted === '' && !game.core.view().facts), true);
   await page.evaluate(() => { Object.defineProperty(navigator, 'clipboard', { value: undefined }); });

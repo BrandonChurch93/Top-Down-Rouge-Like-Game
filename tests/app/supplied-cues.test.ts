@@ -1,0 +1,79 @@
+import { expect, it, vi } from 'vitest';
+import { createSoundDoor } from '../../src/app/sound-door';
+import type { SuppliedCues } from '../../src/app/supplied-cues';
+import type { SourceLike } from '../../src/sound/engine';
+
+function setup(files?: SuppliedCues) {
+  const voices: SourceLike[] = [];
+  const decodeAudioData = vi.fn(async (bytes: ArrayBuffer) => ({ bytes }));
+  const context = {
+    decodeAudioData, state: 'running', destination: {}, resume: async () => {},
+    createGain: () => ({ gain: { value: 0 }, connect: () => {} }),
+    createBufferSource() {
+      const source: SourceLike = {
+        buffer: null, loop: false, connect: () => {}, stop: () => {},
+        start: () => { voices.push(source); },
+      };
+      return source;
+    },
+  };
+  const door = createSoundDoor({ makeContext: () => context, setting: () => 100, suppliedCues: files });
+  const hear = (fire: string[], end: string[] = []) => door.hear({ fire, end, cut: [], low: [] });
+  return { door, hear, voices, decodeAudioData };
+}
+
+it('does not read during prewarm; a requested Title loop starts once with supplied points after tap', async () => {
+  const bytes = new ArrayBuffer(1);
+  const file = { arrayBuffer: vi.fn(async () => bytes) };
+  const { door, hear, voices, decodeAudioData } = setup({ S027: { file, points: { startS: 1, endS: 3 } } });
+  door.ahead();
+  hear(['S027']);
+  expect(file.arrayBuffer).not.toHaveBeenCalled();
+  door.tap();
+  door.tap();
+  hear(['S027']);
+  await vi.waitFor(() => expect(voices).toHaveLength(1));
+  expect(voices[0]).toMatchObject({ buffer: { bytes }, loop: true, loopStart: 1, loopEnd: 3 });
+  expect(decodeAudioData).toHaveBeenCalledTimes(1);
+  hear([], ['S027']);
+  expect(door.engine!.has('S027')).toBe(false);
+});
+
+it('never reads an unused track or reinstalls it after a late decode', async () => {
+  const file = { arrayBuffer: vi.fn(async () => new ArrayBuffer(1)) };
+  const { door, hear, voices, decodeAudioData } = setup({ S001: { file } });
+  let finish!: () => void;
+  const pending = new Promise<void>(resolve => { finish = resolve; });
+  decodeAudioData.mockImplementationOnce(async bytes => { await pending; return { bytes }; });
+  door.tap();
+  expect(file.arrayBuffer).not.toHaveBeenCalled();
+  hear(['S001']);
+  await vi.waitFor(() => expect(decodeAudioData).toHaveBeenCalledOnce());
+  hear([], ['S001']);
+  finish();
+  await decodeAudioData.mock.results[0]!.value;
+  expect(door.engine!.has('S001')).toBe(false);
+  expect(voices).toHaveLength(0);
+});
+
+it('keeps missing and failed cues silent without losing another supplied one-shot', async () => {
+  const file = { arrayBuffer: async () => new ArrayBuffer(1) };
+  const { door, hear, voices, decodeAudioData } = setup({ S027: { file }, U001: { file } });
+  decodeAudioData.mockRejectedValueOnce(new Error('unsupported'));
+  hear(['S027']);
+  door.tap();
+  await vi.waitFor(() => expect(door.engine!.has('U001')).toBe(true));
+  expect(door.engine!.has('S027')).toBe(false);
+  expect(voices).toHaveLength(0);
+  hear(['S002', 'U001']);
+  expect(voices).toHaveLength(1);
+  expect(voices[0]!.loop).toBe(false);
+});
+
+it('keeps the default door silent without any supplied files', () => {
+  const { door, hear, voices, decodeAudioData } = setup();
+  door.tap();
+  hear(['S027', 'U001']);
+  expect(decodeAudioData).not.toHaveBeenCalled();
+  expect(voices).toHaveLength(0);
+});
