@@ -18,7 +18,8 @@ export function monarchAttack(it: WorldItem, sink: WorldSink, key: string,
   const lance = it.card === 'A1';
   const chain = it.card === 'A6' && !tell && it.hungChain;
   if (!lance && !chain && it.card !== 'A7') return;
-  if (!key.endsWith('/' + monarch + (lance ? '_' : chain ? '_phase2_' : '_phase3_') + it.state)) return;
+  const suffix = lance ? '_' : chain && it.picture === 2 ? '_phase2_' : '_phase3_';
+  if (!key.endsWith('/' + monarch + suffix + it.state)) return;
   const start = it.stateSince, end = it.until, now = sink.now ?? start;
   if (start === undefined || end === undefined || now === undefined || now < start || now >= end) return;
   const t = now - start, phase = t / (end - start);
@@ -39,9 +40,11 @@ export function monarchAttack(it: WorldItem, sink: WorldSink, key: string,
   }
 
   if (chain) {
-    // The cage drops first. The reverse sweep fires through the upper
-    // flute, not the hanging coals, after the harmless heel turn.
-    if (chain === 'censer') seam(357, 150, 9, 6, 0, fire);
+    // Phase III carries the blade flat across the hip, with the cage below its point.
+    if (it.picture === 3) {
+      if (chain === 'censer') seam(405, 179, 9, 6, 0, fire);
+      else seam(438, 152, 21, 3, 0, fire);
+    } else if (chain === 'censer') seam(357, 150, 9, 6, 0, fire);
     else seam(410, 64, 21, 3, -.43, fire);
     return;
   }
