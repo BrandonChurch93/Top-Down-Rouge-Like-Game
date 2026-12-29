@@ -31,7 +31,7 @@
 // (hits.ts, hitOrigin).
 import { atan2, cos, sin } from '../../core/math';
 import { hitOrigin } from '../contract/index';
-import type { BossFight, Json, Shape } from '../contract/index';
+import type { BossFight, Json, Shape, Vec } from '../contract/index';
 import { sayMoment } from './beats';
 import { rad } from './kit';
 import { angleTo, laySignOwn, signOwn, unitOf } from './role';
@@ -59,6 +59,14 @@ export type BreathOwn = {
 
 export function breathOwn(fight: BossFight): BreathOwn {
   return signOwn<BreathOwn>(fight, FROST_BREATH_KEY);
+}
+
+/** The cone starts at the lips, but the interrupt angle is measured from
+ * the body centre. Clearing the danger mark alone need not earn a cut. */
+export function onBreathFlank(body: Vec, from: Vec, dir: number, coneDeg: number): boolean {
+  const off = atan2(from.y - body.y, from.x - body.x) - dir;
+  const turn = atan2(sin(off), cos(off));
+  return (turn < 0 ? -turn : turn) > rad(coneDeg) / 2;
 }
 
 /** Interruptible Frost Breath, for the Skylord's role: `skylord(frame, [interruptibleFrostBreath()])`. */
@@ -153,9 +161,7 @@ export function interruptibleFrostBreath(): Signature<SkylordSeams> {
         if (own.cut) return null;
         const from = blow ? hitOrigin(state, blow) : state.rider.pos;
         if (from === null) return null;
-        const off = atan2(from.y - body.pos.y, from.x - body.pos.x) - own.dir;
-        const turn = atan2(sin(off), cos(off));
-        if ((turn < 0 ? -turn : turn) <= rad(ctx.data.number('matriarch.breath_cone_deg')) / 2) return null;
+        if (!onBreathFlank(body.pos, from, own.dir, ctx.data.number('matriarch.breath_cone_deg'))) return null;
         own.cut = true;
         // "the moment the rider's blow on her back or flanks cuts the breath short, at the start of the
         // 1.8 s stagger" (cues.tsv, B232): the role ends a beat under way on the tick of the answer.

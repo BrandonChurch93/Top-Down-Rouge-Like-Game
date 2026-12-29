@@ -4726,6 +4726,7 @@ export class SceneModel {
     it.digProgress = undefined;
     it.chimeBroken = undefined;
     it.lobThrown = undefined;
+    it.breathFlank = undefined;
     it.orbIndex = undefined;
     it.hexCrossL = undefined;
     it.starTurn = undefined;

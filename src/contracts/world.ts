@@ -43,6 +43,8 @@ export interface BossCues {
   chimeBroken?: true | undefined;
   /** Actual launches in this lob, excluding throws cancelled before release. */
   lobThrown?: number | undefined;
+  /** A blow from the rider's current position can interrupt the Matriarch. */
+  breathFlank?: boolean | undefined;
   /** Zero-based lock in the current Tri-Orb Barrage. */
   orbIndex?: number | undefined;
   /** Distance along this wand's warning to the locked crossing. */

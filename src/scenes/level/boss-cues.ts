@@ -20,6 +20,7 @@ import { crewOwn } from '../../sim/boss/warlord-la5';
 import { BREAK_THE_SQUARE_KEY, squareOwn } from '../../sim/boss/warlord-la8';
 import { BARE_WING_VOLLEY, BARE_WING_VOLLEY_KEY, volleyOwn } from '../../sim/boss/skylord-la2';
 import { BUCK_THE_DOWNDRAFT, BUCK_THE_DOWNDRAFT_KEY, downdraftOwn } from '../../sim/boss/skylord-la4';
+import { breathOwn, onBreathFlank } from '../../sim/boss/skylord-la5';
 import { lookFor } from '../../world/index';
 import { listAcidBackwash } from '../../world/acid-backwash';
 import { rocApproach } from '../../world/roc-downdraft';
@@ -311,6 +312,7 @@ export function bossBodyCues(it: DrawItem, state: State, fight: BossFight, e: En
   const breath = frostBreathStage(fight, e.id);
   if (breath) {
     const role = skylordOwn(fight);
+    it.breathFlank = onBreathFlank(e.pos, state.rider.pos, breathOwn(fight).dir, settingNumber('matriarch.breath_cone_deg'));
     it.state = breath;
     it.card = 'S3';
     it.stateSince = role.from;
