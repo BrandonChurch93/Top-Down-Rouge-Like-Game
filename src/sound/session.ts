@@ -64,7 +64,12 @@ export class SoundSession {
 
   /** One event of the rules. Before the first run there is none. */
   event(event: SimEvent): Moves {
-    return this.memory === null ? NO_MOVES : this.fromSignals(signalsOf(event, this.memory));
+    if (this.memory === null) return NO_MOVES;
+    const signals = signalsOf(event, this.memory);
+    // A Runner escape resumes the wave without bossKilled. The following
+    // ringFell stops the fight loop but is also sent on actual kills.
+    if (event.type === 'bossEscaped') signals.push({ trigger: 'levelGoesOn.land', key: this.memory.land });
+    return this.fromSignals(signals);
   }
 
   /** A move of the app the rules do not report: a press, a screen that stands. */
