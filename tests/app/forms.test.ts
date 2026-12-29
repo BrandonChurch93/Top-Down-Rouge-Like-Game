@@ -33,6 +33,30 @@ const RIDES_LOOP_MS = 240_000;
 const READS_FILES_MS = 60_000;
 
 const SHAPES = WINDOW_NAMES.filter((name) => name !== 'note');
+it('gives touch a way back from a silent Settings import without discarding a late answer', async () => {
+  const key = [SETTINGS_SCREEN, 'group_sound', 'sideways_phone', 100] as const;
+  let finish!: () => void;
+  let loaded: LayoutFile | null = null;
+  let requests = 0;
+  const forms = formsOf({ loaded: () => loaded, load: () => new Promise<LayoutFile>(resolve => {
+    requests++;
+    finish = () => { loaded = {} as LayoutFile; resolve(loaded); };
+  }) }, true);
+  forms.get(...key);
+  expect(forms.owed(...key)).toBe(false);
+  for (let i = 0; i < 360; i++) forms.picture();
+  forms.get(...key);
+  expect(forms.owed(...key)).toBe(false);
+  for (let i = 0; i < 300; i++) { forms.picture(); forms.get(...key); }
+  expect(forms.owed(...key)).toBe(true);
+  forms.again();
+  forms.get(...key);
+  expect(forms.owed(...key)).toBe(false);
+  expect(requests).toBe(1);
+  finish();
+  await Promise.resolve();
+  expect(forms.get(...key)).not.toBeNull();
+});
 const SIZES = textScales().map((scale) => pctOf(scale));
 const source = (path: string): string => readFileSync(new URL(path, import.meta.url), 'utf8');
 
