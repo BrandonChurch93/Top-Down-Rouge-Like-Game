@@ -282,6 +282,47 @@ it('rides and aims from the first field after loading a live checkpoint via Main
   expect([s.rider.steer.x, s.rider.faceTold]).toEqual([0, undefined]);
 });
 
+it('replaces held thumbs after Save and Leave in the same session', async () => {
+  const { c, game, saves, send, frame, point } = await sideways(false);
+  async function tap(id: string) {
+    for (let i = 0; i < 180; i++) {
+      await game.draw(); frame();
+      if (page().controls.some(t => t.id === id && t.enabled && !t.unseen)) break;
+    }
+    const at = point(id);
+    send('down', 12, at); send('up', 12, at);
+  }
+  await saves.retry();
+  await tap('menu.title.ride');
+  for (let i = 0; i < handLimit() && (c.state()?.clock.tick ?? 0) < 6; i++) {
+    await game.draw(); frame();
+  }
+  send('down', 8, [145, 300]); send('move', 8, [64, 300]);
+  send('down', 9, [725, 242]); send('move', 9, [810, 242]); frame();
+  const old = c.state()!;
+  expect([Math.sign(old.rider.steer.x), old.rider.faceTold]).toEqual([-1, 1]);
+  await tap('pause');
+  await tap('run.pause.leave');
+  await tap('run.pause.leave_save_btn');
+  await tap('resume_card');
+  await tap('menu.resume.resume');
+  frame();
+  expect(c.asking()).toBe(true);
+  send('down', 10, [130, 335]); send('move', 10, [214, 335]);
+  send('down', 11, [810, 240]); send('move', 11, [730, 240]);
+  for (let i = 0; i < 30; i++) {
+    await game.draw(); frame();
+  }
+  expect(c.screen().id).toBe('pause');
+  send('up', 10, [214, 335]); send('up', 11, [730, 240]);
+  await tap('run.pause.resume');
+  send('down', 14, [180, 360]); send('move', 14, [258, 360]);
+  send('down', 15, [678, 360]); send('move', 15, [600, 360]); frame();
+  const s = c.state()!;
+  expect([c.screen().id, s.clock.tick]).toEqual(['hud', old.clock.tick + 1]);
+  expect([Math.sign(s.rider.steer.x), s.rider.faceTold]).toEqual([1, -1]);
+});
+
 it('dodges and aims on the first step after touch Resume from a hidden fight', async () => {
   const { c, game, saves, frame, send, point } = await sideways(false);
   await saves.retry();

@@ -4709,7 +4709,13 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
           firstLive.head(head, core.turnsLaid(), before);
           tellHandFocus();
           tellRest(t);
+          const leaving = core.screen().id === 'leave_prompt';
           const alpha = firstLive.frame(() => core.frame(frameS, reprojectMouse));
+          // A refused save or cancelled Leave still owns the old contacts.
+          if (leaving && core.state() === null) {
+            thumbWire.letGo();
+            stick.lifted();
+          }
           // A queued dismissal can uncover the field in this picture. Count from here, not the next move.
           if (head !== 'ride' && liveHead()) voice.liveAt(facePoint?.client ?? null);
           return alpha;
