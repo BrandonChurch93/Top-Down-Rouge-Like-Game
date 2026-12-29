@@ -282,10 +282,11 @@ export function toldWay(e: Enemy): { x: number; y: number } | undefined {
  * moves; one that stands, to the rider.
  */
 export function facingAtFirst(e: Enemy, riderX: number, x: number = e.pos.x): 1 | -1 {
-  // A first look mid-Hook has no remembered wind-up. The rider may
-  // already be behind the cleaver, but the cone still owns its side.
-  if (e.body === 'enemy_la1_giant_boar_raider' && e.act?.card === 'Giant Hook, inherited giant Swarmer move' &&
-      TURN_LOCKED_STATES.includes(e.act.state)) {
+  // A first look mid-Hook or on the last crouch tick of a chain has no
+  // remembered wind-up. A rider behind the locked attack cannot turn it.
+  if (e.act && TURN_LOCKED_STATES.includes(e.act.state) &&
+      ((e.body === 'enemy_la1_giant_boar_raider' && e.act.card === 'Giant Hook, inherited giant Swarmer move') ||
+       (e.body === 'enemy_la5_giant_snow_stalker' && e.act.card === 'G2'))) {
     const side = aimSide(e.act, facingDeadShare());
     if (side) return side;
   }
