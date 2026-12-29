@@ -10,6 +10,9 @@ const site = await createServer({
   server: { host: '127.0.0.1', watch: null },
   plugins: [{
     name: 'stale-title-export',
+    transform(code, id) {
+      if (id.endsWith('/tools/local-play/player.mjs')) return code.replace('await game.ready;', 'await game.ready; window.game = game;');
+    },
     transformIndexHtml: { order: 'pre', handler(html) {
       return html.replace('/src/app/main.ts', '/tools/local-play/player.mjs')
         .replace('data-list=""', `data-list='{"page":1,"first":{"assets/game-old.js":1},"beyond":{}}'`);
@@ -55,6 +58,28 @@ try {
   await press('Escape');
   assert.equal(await discard.isVisible(), false);
   assert.equal(await backup.isVisible(), true);
+
+  await press('Escape');
+  await page.evaluate(() => window.game.pressControl('menu.title.ride'));
+  await page.waitForFunction(() => window.game.core.screen().id === 'hud');
+  await page.keyboard.down('d');
+  await page.waitForFunction(() => window.game.core.state().rider.steer.x > 0);
+  await page.evaluate(() => window.dispatchEvent(new Event('vite:preloadError')));
+  await backup.waitFor();
+  await press('Tab', 'Tab', 'Tab', 'Enter');
+  await page.locator('dialog[open] textarea').waitFor();
+  await page.waitForFunction(() => window.game.core.screen().id === 'pause');
+  const tick = () => page.evaluate(() => window.game.core.state().clock.tick);
+  const paused = await tick();
+  await page.keyboard.up('d');
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+  assert.equal(await tick(), paused);
+  await press('Escape', 'Escape');
+  assert.equal(await backup.isVisible(), false);
+  assert.equal(await tick(), paused);
+  await press('Escape');
+  await page.waitForFunction(t => window.game.core.state().clock.tick > t, paused);
+  assert.equal(await page.evaluate(() => window.game.core.state().rider.steer.x), 0);
 } finally {
   await browser?.close();
   await site.close();
