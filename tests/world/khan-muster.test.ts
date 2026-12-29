@@ -10,6 +10,70 @@ import { drop, hold, type PackJson } from '../../src/world/sheets/pack';
 import { made, step } from '../sim/weapons/made_loop';
 import { recorder } from './marks/raster';
 
+it('ties the fork and its snap to the moving sun-disc through Broken Flank and the return', ({ onTestFinished }) => {
+  const packs = ['common', 'la4'].map(p =>
+    JSON.parse(readFileSync('public/assets/' + p + '/pack.json', 'utf8')) as PackJson);
+  for (const pack of packs) hold(pack);
+  register('burst', 'outrider_ribbon', ANY, outriderRibbon());
+  register('burst', 'outrider_snap', ANY, outriderSnap());
+  onTestFinished(() => {
+    unregister('burst', 'outrider_ribbon', ANY);
+    unregister('burst', 'outrider_snap', ANY);
+    for (const pack of packs) drop(pack);
+  });
+  const run = made('LA4.4', null);
+  const { state, ctx } = run.sim;
+  const scene = new SceneModel();
+  state.due.bossWarning = ctx.data.level('LA4.4').fights.findIndex(f => f.card.includes('Sand-Khan'));
+  run.modules.boss.warning(state, ctx);
+  const ride = (x: number) => scene.tick(state, step(run, [{ type: 'steer', x, y: 0 }]));
+  for (let i = 0; i < ctx.ticks(10); i++) {
+    ride(0);
+    if (state.boss?.stage === 'fight' && forkOwn(state.boss).riders.length) break;
+  }
+  const fight = state.boss!;
+  const [fallen] = forkOwn(fight).riders;
+  const check = (snap: boolean) => {
+    const rows = scene.list(state, .5);
+    const khan = rows.find(i => i.kind === 'enemy' && i.id === fight.enemyId)!;
+    const { sink, parts } = recorder(.02, state.clock.tick + .5);
+    let disc: number[] = [];
+    layItem(khan, { ...sink, picture(key, x, y, w, h, rot, _t, _a, _ax, _ay, _add, _cut, bend) {
+      if (!key.includes('sand_khan')) return;
+      const u = (266 / 305 - .5) * w;
+      const v = ((key.endsWith('_open') ? 67 : 39) / 320 - 1) * h;
+      const k = bend ? Math.max(0, Math.min(1, (v - bend.from) / (bend.to - bend.from))) : 0;
+      disc = [x + u*Math.cos(rot) - v*Math.sin(rot) + k*(bend?.dx ?? 0),
+        y + u*Math.sin(rot) + v*Math.cos(rot) + k*(bend?.dy ?? 0)];
+    } }, undefined, false, state);
+    const ribbon = rows.find(i => i.look === 'outrider_ribbon')!;
+    parts.length = 0;
+    outriderRibbon()(ribbon, sink);
+    const p = parts[0]!;
+    expect(p.x - p.sx/2*Math.cos(p.rot)).toBeCloseTo(disc[0]!, 1);
+    expect(p.y - p.sx/2*Math.sin(p.rot)).toBeCloseTo(disc[1]!, 1);
+    if (snap) expect(rows.find(i => i.look === 'outrider_snap')!.khanDisc).toEqual(ribbon.khanDisc);
+  };
+  for (let i = 0; i < 12; i++) ride(-1000);
+  check(false);
+  const before = ctx.events.length;
+  const jackal = state.enemies.find(e => e.id === fallen)!;
+  run.modules.enemies.damage(state, ctx, { enemyId: jackal.id, amount: jackal.maxHp * 2,
+    weapon: state.meta.start.loadout.starter, crit: false });
+  scene.tick(state, ctx.events.slice(before));
+  ride(1000);
+  expect(fight.open).toBe(true);
+  check(true);
+  const duration = ctx.ticks(ctx.data.number('sandkhan.fork_open_s'));
+  for (let i = 0; i < duration - 2; i++) ride(1000);
+  expect(fight.open).toBe(true);
+  check(false);
+  ride(1000);
+  if (fight.open) ride(1000);
+  expect(fight.open).toBe(false);
+  check(false);
+});
+
 it.for([0, 1])('breaks the opposite flank when Outrider %i falls on arrival', (which, { onTestFinished }) => {
   const scene = new SceneModel();
   register('burst', 'outrider_ribbon', ANY, outriderRibbon());

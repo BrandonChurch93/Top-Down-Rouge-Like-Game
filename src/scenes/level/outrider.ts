@@ -41,6 +41,30 @@ import { WARLORD_KEY } from '../../sim/boss/warlord';
 import type { WarlordAttack, WarlordPhase } from '../../sim/boss/warlord';
 import { OUTRIDER_FORK_KEY } from '../../sim/boss/warlord-la4';
 import type { BossFight, Json } from '../../sim/contract/index';
+import type { WorldItem, WorldPainter } from '../../contracts/world';
+import { bendWeight } from './bend';
+
+/** The disc is part of the 305x320 Khan cut. Read its posed transform once
+ * for both tethers, including the mirror, flinch and Broken-Flank return. */
+export function sunDisc(khan: WorldItem, paint: WorldPainter, now: number) {
+  let disc: { x: number; y: number } | undefined;
+  paint(khan, {
+    now, add() {},
+    picture(key, x, y, w, h, angle, _tint, _alpha, ax = .5, ay = 1, _add, _cut, bend) {
+      if (!key.includes('/' + khan.look)) return;
+      const dread = key.startsWith('field-la4-dread/');
+      const [px, py]: [number, number] = key.endsWith('_open') ? [266, 67]
+        : key.endsWith('_strike') ? (dread ? [257, 54] : [259, 52])
+        : key.endsWith('_tell') ? (dread ? [241, 39] : [244, 40])
+        : dread ? [262, 40] : [266, 39];
+      const u = (px / 305 - ax) * w, v = (py / 320 - ay) * h;
+      const mix = bend ? bendWeight(bend, v) : 0;
+      const c = Math.cos(angle), s = Math.sin(angle);
+      disc = { x: x + u*c - v*s + mix*(bend?.dx ?? 0), y: y + u*s + v*c + mix*(bend?.dy ?? 0) };
+    },
+  });
+  return disc;
+}
 
 /** The kind the two are listed under (the lead's ruling of Dec 5, 2026, 8:36 AM MT, as the kegs': "the kind is `burst` or `spark`"). */
 export const OUTRIDER_KIND = 'burst';
