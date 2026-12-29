@@ -155,6 +155,12 @@ export function ironSnare(book: FrameBook, settings: SettingsOf, facts: SnareFac
       name = 'fx-flail/chain';
       frame = book(name);
     }
+    // Stormward can resume before either jaw arrives, with no Flail in
+    // the loadout to supply the chain. Use resident steel for both rails.
+    if (!frame && item.look === 'stormward_snares') {
+      name = 'fx-knife/knife';
+      frame = book(name);
+    }
     if (!frame) return;
     const ironR = Math.min(item.size, facts.trapRadiusL);
     const scale = ironR / (name === MAW_FRAME ? facts.mawRadiusL : facts.trapRadiusL);
@@ -166,14 +172,15 @@ export function ironSnare(book: FrameBook, settings: SettingsOf, facts: SnareFac
     const side = (Number(item.id) || 0) % 2 === 0 ? 1 : -1;
     const iron = (y: number, high: number, alpha: number): void => {
       if (!(alpha > 0)) return;
-      if (name !== 'fx-flail/chain') {
+      if (name === SNARE_FRAME || name === MAW_FRAME) {
         sink.picture(name, item.x, y, frame.wL * side * scale, frame.hL * high * scale, 0, WHITE, alpha, frame.ax, frame.ay, false);
         return;
       }
       // Two painted iron rails with inward teeth when neither jaw cut stands.
       const rise = ironR * high;
       for (const jaw of [-1, 1]) {
-        sink.picture(name, item.x, y + jaw * .52 * rise, 1.4 * ironR, .34 * rise, 0, WHITE, alpha, frame.ax, frame.ay, false);
+        const dir = name === 'fx-knife/knife' ? jaw : 1;
+        sink.picture(name, item.x, y + jaw * .52 * rise, dir * 1.4 * ironR, .34 * rise, 0, WHITE, alpha, frame.ax, frame.ay, false);
         for (let tooth = -1; tooth <= 1; tooth++) {
           sink.add('tri', item.x + tooth * .45 * ironR, y + jaw * .31 * rise,
             .42 * rise, .34 * ironR, -jaw * Math.PI / 2, SNARE_CUT.pale, alpha);
