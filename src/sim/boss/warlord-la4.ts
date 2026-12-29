@@ -48,6 +48,7 @@
 import { cos, sin, hypot, PI, TAU } from '../../core/math';
 import type { BossFight, Ctx, Json, Shape, State, Vec } from '../contract/index';
 import { sayMoment } from './beats';
+import { groundAt } from './grounds';
 import { laySignOwn, namedOrNull, signOwn } from './role';
 import type { Signature } from './role';
 import { warlordKit, warlordOwn } from './warlord';
@@ -162,6 +163,29 @@ function largestGuard(state: State, ctx: Ctx): number {
     if (radius !== null && radius > most) most = radius;
   }
   return most;
+}
+
+/** A rider cutting inside the fork can divert a Jackal to the nearest safe
+ * wall point. Move only the displayed trail and paired marks; always predict
+ * from the original call, never from the previous picture's detour. */
+export function showForkEntries(state: State, ctx: Ctx, fight: BossFight,
+  arrival: (kind: string, mark: Vec) => Vec | null): void {
+  const { marks, trails } = warlordOwn(fight);
+  const ids = trails?.grounds;
+  const told = fight.entryMarks;
+  if (!ids?.length || !told || marks.length !== ids.length * 2) return;
+  const kind = kindOf(state, ctx, OUTRIDER_BODY);
+  if (!kind) return;
+  ids.forEach((id, i) => {
+    const trail = groundAt(fight, id);
+    if (trail?.kind !== FORK_TRAIL_KIND || trail.shape.kind !== 'capsule') return;
+    const mark = marks[i]!;
+    const p = arrival(kind, mark) ?? mark;
+    trail.shape.x1 = p.x;
+    trail.shape.y1 = p.y;
+    told.marks[i] = { ...p };
+    told.marks[i + ids.length] = { ...p };
+  });
 }
 
 /** Outrider Fork, for the Warlord's role: `warlord(frame, [outriderFork()])`. */
