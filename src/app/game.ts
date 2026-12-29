@@ -923,7 +923,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   let facePoint: MouseSample | null = null;
   let chestAim: MouseSample | null = null;
   let pauseAim: MouseSample | null | undefined;
-  let resumeMouse: { pause?: object; rise?: object; chest?: object; lift?: MouseSample['client'] } | null = null;
+  let resumeMouse: { pause?: object; rise?: object; chest?: object; lift?: MouseSample['client']; drag?: number } | null = null;
   // Undefined until a free move after the pick; null if that move was the first mouse report.
   let pickOrigin: MouseSample['client'] | null | undefined;
   function closingPick(): boolean {
@@ -3330,6 +3330,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   }
   core.onResumeTouch = () => {
     const state = core.state();
+    // Only a new hold begun after Resume survives the old-input clear.
+    if (resumeMouse?.drag !== undefined && resumeMouse.drag === mousePointer && resumeMouse.pause === state?.run.pause
+        && mouse.held && !fingerLast) {
+      steerFromMouse(true);
+      return;
+    }
     // Resume clears stale input before this callback. A free move after
     // its lift may already be waiting, even when a movement key came last.
     const lift = freeMouseLift();
@@ -3418,7 +3424,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
    * turns it back"); a finger on the stick is the touch's, and a finger's press that turns the device from
    * the keys or a controller leaves the mouse steering nothing until it is pressed itself (row O4513; `fingerLed`).
    */
-  function steerFromMouse(): boolean {
+  function steerFromMouse(resuming = false): boolean {
     if (lastDevice !== 'pointer' || fingerLed || stick.pointer !== null || mouse.at === null || !mouseSteers()) return false;
     const hold = mouseHolds();
     // The ride's lesson draws the mouse's own icon, by the way it steers (the device told: src/app/core.ts, deviceNow).
@@ -3430,7 +3436,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // while the core waits (`holdForgot`) and steers from a press made after the wait. No device is read for it.
     const waits = core.steerWaits();
     const leans = state !== null && (!hold || mouse.held)
-      && (ground() === 'ride' || waits || (hold && leavingPrompt()));
+      && (ground() === 'ride' || waits || (hold && (resuming || leavingPrompt())));
     const s = leans ? mouseSteer(groundOf(mouse.at, inputSize(), state.view), state.rider.pos, mouseRamp(core.data)) : { x: 0, y: 0 };
     if (!waits) steerTo(s.x, s.y);
     return s.x !== 0 || s.y !== 0;
@@ -4108,10 +4114,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // where the cog stood is the one thing of the marked screen that takes a press, and only while its land is
     // asked for. The keys' focus is given nothing there, so a second Enter in the wait still takes nothing.
     if (waitBackAt(p)) { core.act(BACK); e.preventDefault(); return; }
-    // The press that accepted a reward or Rise was consumed by the UI.
     // A new drag belongs to the ride even if the old button is still drawn.
     if (byMouse && e.isPrimary && e.button === MOUSE_LEFT && e.buttons === 1
-        && mouseSteers() && mouseHolds() && !core.steerWaits() && leavingPrompt()) {
+        && mouseSteers() && mouseHolds() && !core.steerWaits() && (leavingPrompt() || core.resumeOwed())) {
+      const pause = core.state()?.run.pause;
+      if (pause) resumeMouse = { pause, drag: e.pointerId };
       mouse.held = true;
       e.preventDefault();
       return;

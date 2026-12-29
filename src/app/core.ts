@@ -368,6 +368,8 @@ export interface Core {
   closeOwed(): boolean;
   /** A card was picked between frames and will close the last hand, not deal another. */
   pickOwed(): boolean;
+  /** A single Resume is about to return the player directly to combat. */
+  resumeOwed(): boolean;
   /**
    * A RISE TAKEN WAITS FOR ITS STEP (row O4505): true from the press of the FALLEN prompt's Rise that this core
    * took itself (`act`: past the guard, with no Pause and no Controller lost over it), while that Rise is the
@@ -3443,8 +3445,7 @@ export function createCore(options: CoreOptions): Core {
     else if (state.run.pause !== null && !rideHeld() && held.some((body) => body.type === 'resume')) {
       steering = { x: 0, y: 0 };
       facing = undefined;
-      if (held.length === 1 && state.run.pause.stage === 'menu' && !state.run.overlay &&
-          !state.run.frozen && !ui.controllerLost && !restOwed) core.onResumeTouch?.();
+      if (core.resumeOwed()) core.onResumeTouch?.();
     }
     if ((steering.x !== steerSent.x || steering.y !== steerSent.y) && state.run.end === null) {
       bodies.push({ type: 'steer', x: steering.x, y: steering.y });
@@ -4468,6 +4469,9 @@ export function createCore(options: CoreOptions): Core {
     faceLaid: () => faceLaid ?? null,
     closeOwed: () => !playback && closeTaken !== null && held.includes(closeTaken),
     pickOwed: () => !playback && held[0]?.type === 'pick' && sim?.state.xp.handQueue.length === 0,
+    resumeOwed: () => held.length === 1 && held[0]?.type === 'resume' && !playback && !aside
+      && sim?.state.run.pause?.stage === 'menu' && !sim.state.run.overlay && !sim.state.run.frozen
+      && !ui.controllerLost && !restOwed && !rideHeld(),
     riseOwed: () => !playback && riseTaken !== null && held[0] === riseTaken,
     shut: (control) => shut(control),
     saveStands: () => (saves === null ? null : saves.status()),

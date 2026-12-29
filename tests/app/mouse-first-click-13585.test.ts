@@ -78,6 +78,7 @@ it('takes the first free mouse move after keyboard Collect without a click', () 
 it('steers on a fresh drag from the closing Collect button', () => ride('steerCollect'));
 it('steers on a fresh drag from the closing Rise Again button', () => ride('steerRise'));
 it('steers on a fresh drag from the chosen card before its flight', () => ride('steerPick'));
+it('steers on a fresh drag from the closing Resume button', () => ride('steerResume'));
 
 it('lifts the painted Hold icon and lowers it on cancel without moving the target', () => ride('tool'));
 
@@ -89,7 +90,7 @@ it('previews a mouse move during Reroll when the new hand unlocks without pickin
 
 it('cancels a drag off Reroll and leaves the held card playable after a fresh redraw', () => ride('drag'));
 
-async function ride(bare: boolean | 'resume' | 'escape' | 'confirm' | 'rise' | 'raise' | 'collect' | 'claim' | 'tool' | 'redraw' | 'banish' | 'hover' | 'drag' | 'steerCollect' | 'steerRise' | 'steerPick') {
+async function ride(bare: boolean | 'resume' | 'escape' | 'confirm' | 'rise' | 'raise' | 'collect' | 'claim' | 'tool' | 'redraw' | 'banish' | 'hover' | 'drag' | 'steerCollect' | 'steerRise' | 'steerPick' | 'steerResume') {
   const [width, height, pct] = typeof bare === 'string' ? [1440, 810, 100] as const : [960, 540, 150] as const;
   expect(COMMITTED_FAULTS).toEqual([]);
   vi.stubGlobal('navigator', { userAgent: '' });
@@ -151,7 +152,7 @@ async function ride(bare: boolean | 'resume' | 'escape' | 'confirm' | 'rise' | '
     await game.draw();
     frame();
     expect(c.store.setting(MOUSE_MODE)).toBe('face');
-    if (bare === 'steerCollect' || bare === 'steerRise' || bare === 'steerPick') {
+    if (bare === 'steerCollect' || bare === 'steerRise' || bare === 'steerPick' || bare === 'steerResume') {
       c.store.setSetting(MOUSE_MODE, MOUSE_STEER);
       c.store.setSetting(MOUSE_HOLD, 'on');
     }
@@ -387,9 +388,15 @@ async function ride(bare: boolean | 'resume' | 'escape' | 'confirm' | 'rise' | '
           return;
         }
         pointer('down', x, y); pointer('up', x, y);
+        if (bare === 'steerResume') freshDrag(x, y);
       };
       if (bare === 'confirm') key('KeyA');
       await resume();
+      if (bare === 'steerResume') {
+        expect(state.run.pause).toBeNull();
+        expect(c.replay()!.inputs.filter(i => i.type === 'resume')).toHaveLength(1);
+        return;
+      }
       const begin = c.replay()!.inputs.length;
       pointer('move', 1169, 340);
       if (bare !== 'confirm') key('KeyA');
