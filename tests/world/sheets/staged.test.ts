@@ -111,6 +111,7 @@ const settle = async (): Promise<void> => { for (let i = 0; i < TURNS; i += 1) a
 it.each([
   ['Wastes', 'la4', 'sand_skitterer'],
   ['Frostpeak', 'la5', 'frost_draugr'],
+  ['Citadel', 'la6', 'ash_thrall'],
 ])('skips %s perimeter strips on warm and first ride, restoring them for the courtyard', async (_, pack, enemy) => {
   const land = JSON.parse(readFileSync(join(ROOT, 'public/assets', pack, 'pack.json'), 'utf8')) as PackJson;
   const field = pack.toUpperCase() + '.1';
