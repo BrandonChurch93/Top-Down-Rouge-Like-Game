@@ -151,6 +151,19 @@ function heldStaff(it: WorldItem, sink: WorldSink & Pick<PictureSink, 'part'>,
   const px = x + u*Math.cos(rot)-v*Math.sin(rot)+k*(bend?.dx ?? 0);
   const py = y + u*Math.sin(rot)+v*Math.cos(rot)+k*(bend?.dy ?? 0);
   const height = .89*h, width = height*58/300;
+  if (it.chimeRecall) {
+    // Six ticks of empty-hand strike carry before the staff-bearing idle.
+    // The shaft is only paint now: no pulse, thread or breakable target.
+    const start = it.stateSince ?? 0;
+    const t = it.flags & FLAG.reduceMotion ? 1 : Math.max(0, Math.min(1, ((sink.now ?? start)-start)/5));
+    const cut = frameInfo('field-la8/chime_staff');
+    if (!cut) return;
+    const u = 1-t;
+    sink.picture('field-la8/chime_staff', u*it.chimeRecall.x+t*px,
+      u*(it.chimeRecall.y-.48*cut.hL)+t*py-.8*h*t*u,
+      u*cut.wL+t*width, u*cut.hL+t*height, t*(rot-.19*Math.sign(w)), 0xffffff, 1, .5, .52);
+    return;
+  }
   if (it.card === cadence) {
     sink.picture('field-la8/chime_staff', px, py, width, height, rot-.19*Math.sign(w),
       0xffffff, 1, .5, .52);
@@ -170,7 +183,8 @@ function heldStaff(it: WorldItem, sink: WorldSink & Pick<PictureSink, 'part'>,
  * Veteran follow-ups keep the heading but start a fresh act clock. */
 export function eliteLA8(it: WorldItem, sink: WorldSink, key: string,
   x: number, y: number, w: number, h: number, rot: number, bend?: PictureBend): void {
-  if (chimeReforming(it) && key.endsWith('/enemy_la8_chime_caller_strike'))
+  if ((chimeReforming(it) || it.chimeRecall) && it.deadAt === undefined &&
+      !(it.flags & FLAG.leaving) && key.endsWith('/enemy_la8_chime_caller_strike'))
     return heldStaff(it, sink, x, y, w, h, rot, bend);
   // The veteran already carries its second bell. Include the plain
   // strike carry into recovery until the staff-bearing idle takes over.

@@ -59,8 +59,8 @@ it('plants the Bell-Arc at the staff and releases the crossing on cancellation',
   const line = bodyLines().find(l => l.look === look && l.form === 'part')!;
   hold(pack);
   try {
-    for (const outcome of ['kill', 'break', 'pulse']) {
-      const bed = makeBed(undefined, VIEW_OF_ONE, 'LA8.2');
+    for (const outcome of ['kill', 'break', 'pulse', 'echo']) {
+      const bed = makeBed(undefined, VIEW_OF_ONE, outcome === 'echo' ? 'LA8.10' : 'LA8.2');
       const { state, ctx } = bed;
       rider.init(state, ctx);
       const caller = bed.put(look, 'namedElite', { x: 4, y: 0 });
@@ -88,7 +88,7 @@ it('plants the Bell-Arc at the staff and releases the crossing on cancellation',
       if (outcome === 'kill') enemies.kill(state, ctx, caller.id, null);
       if (outcome === 'break') enemies.damage(state, ctx, { enemyId: staff.id, amount: staff.maxHp,
         weapon: state.meta.start.loadout.starter, crit: false });
-      if (outcome !== 'pulse') {
+      if (outcome === 'kill' || outcome === 'break') {
         expect(draw().staff).toBeUndefined();
         expect(arc.phase).toBe('spent');
       }
@@ -98,7 +98,7 @@ it('plants the Bell-Arc at the staff and releases the crossing on cancellation',
       state.rider.prev = { x: staff.pos.x - .4, y: staff.pos.y };
       state.rider.pos = { x: staff.pos.x + .4, y: staff.pos.y };
       rider.takeHits(state, ctx);
-      if (outcome === 'pulse') {
+      if (outcome === 'pulse' || outcome === 'echo') {
         expect(release.rings[0]!.sx).toBeGreaterThan(tell.rings[0]!.sx);
         expect(release.keys).toContain('field-la8/' + look + '_strike');
         expect(state.rider.hp).toBeLessThan(hp);
@@ -112,6 +112,27 @@ it('plants the Bell-Arc at the staff and releases the crossing on cancellation',
         bed.step(caller.act!.until - state.clock.tick);
         expect(draw().keys).toContain('field-la8/' + look);
       } else bed.step(arc.endAt - state.clock.tick);
+      if (outcome === 'echo') {
+        expect(draw().staff!.slice(1, 3)).toEqual([staff.pos.x, staff.pos.y]);
+        const echo = state.hazards.find(h => h.ownerId === caller.id && h.phase === 'tell')!;
+        bed.step(echo.endAt - state.clock.tick);
+      }
+      if (outcome === 'pulse' || outcome === 'echo') {
+        expect(caller.act?.state).toBe('recover');
+        expect(state.enemies.some(e => e.parent === caller.id && !e.gone && e.targetable)).toBe(false);
+        const recall = draw();
+        expect(recall.rings).toEqual([]);
+        expect(recall.staff![1]).toBeCloseTo(staff.pos.x);
+        bed.step(3);
+        const halfway = draw().staff![1];
+        bed.step(2);
+        const caught = draw();
+        expect(halfway).toBeGreaterThan(staff.pos.x);
+        expect(halfway).toBeLessThan(caught.staff![1]);
+        expect(caught.keys.filter(k => k.includes(look))).toEqual(['field-la8/' + look + '_strike']);
+        bed.step();
+        expect(draw().keys).toContain((outcome === 'echo' ? 'field-la8-veteran/' : 'field-la8/') + look);
+      }
       expect(draw().staff).toBeUndefined();
       expect(state.hazards.filter(h => h.ownerId === caller.id && h.phase !== 'spent')).toEqual([]);
       unregister('enemy', look, 'part');

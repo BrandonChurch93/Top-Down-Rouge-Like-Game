@@ -4802,6 +4802,7 @@ export class SceneModel {
     it.raiseRise = undefined;
     it.digProgress = undefined;
     it.chimeBroken = undefined;
+    it.chimeRecall = undefined;
     it.lobThrown = undefined;
     it.breathFlank = undefined;
     it.orbIndex = undefined;
@@ -6607,8 +6608,17 @@ export class SceneModel {
         }
         // Only a break clears the Bell-Arc id during recovery. A freeze
         // can stretch an intact recall past the usual shatter duration.
-        if (act.card === 'Resonant Chime-Staff, Chime Caller' && act.state === 'recover' && e.ai['hz'] === -1)
-          it.chimeBroken = true;
+        if (act.card === 'Resonant Chime-Staff, Chime Caller' && act.state === 'recover') {
+          if (e.ai['hz'] === -1) it.chimeBroken = true;
+          else {
+            // The part is gone. Use the original lock, not the pushed body or a new rider bearing.
+            const lock = (e.ai['elite'] as { lock?: { ox: number; oy: number } } | undefined)?.lock;
+            if (lock) {
+              const reach = eliteNumber(act.card, 'plant_L');
+              it.chimeRecall = { x: lock.ox + act.dir.x*reach, y: lock.oy + act.dir.y*reach };
+            }
+          }
+        }
         // The aim of its act, in `angle` (asked by the giants' painter on Dec 5, 2026, 4:14 AM MT, on the
         // lead's word to it of 4:02 AM MT, "the scene hands a boss's aim": the Quarrelmaster's crossbow is a
         // layer its painter turns at his shoulder). The rules' own way, Enemy.act.dir, and nothing of a

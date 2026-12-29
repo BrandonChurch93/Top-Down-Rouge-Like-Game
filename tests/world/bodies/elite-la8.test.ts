@@ -28,9 +28,12 @@ function draw(name: string, prefix: string, state = 'tell', t = .5, face = 1, fl
   const beat = card.acts[act]!;
   const duration = state === 'tell' ? beat.tell : beat.strike;
   const { parts, sink } = recorder(0, 20 + t*duration);
+  const pictures: string[] = [];
+  sink.picture = key => { pictures.push(key); };
   const body = item('enemy', { state, stateSince: 20, until: 20 + duration, flags, angle, card: card.heading });
   const key = 'field-la8/' + name + (state === 'tell' ? '_tell' : '_strike');
   eliteLA8(body, sink, key, 0, 0, face, 1, 0);
+  expect(pictures).toEqual(prefix === 'Harmonic Cadence' ? ['field-la8/chime_staff'] : []);
   return parts;
 }
 
