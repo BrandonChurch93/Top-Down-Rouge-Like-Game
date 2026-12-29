@@ -9,6 +9,62 @@ import { HATCHETS } from '../../../src/world/effects/hatchets';
 import pack from '../../../public/assets/common/pack.json';
 import type { InputBody } from '../../../src/sim/index';
 
+it('keeps the Wildfire release at the drawing Longbow glove even if the launch frame is skipped', () => {
+  const start = firstRideStart(), look = 'cinder_hatchets', facts = factsOf(look)!;
+  const sim = createSim({ ...start, firstRun: false, poolUnlocks: [look],
+    loadout: { ...start.loadout, starter: 'longbow' } }, 1, 'computer', buildModules());
+  const { state, ctx, data, modules } = sim;
+  for (let i = 0; i < data.number('rank_cap'); i++) modules.cards.grant(state, ctx, look);
+  modules.cards.grant(state, ctx, facts.relic);
+  modules.weapons.applyRecipe(state, ctx, modules.weapons.readyRecipes(state, ctx).find(r => r.into === facts.evolvedId)!);
+  const foe = modules.enemies.spawn(state, ctx, { body: 'enemy_la1_boar_raider', form: 'regular',
+    pos: { x: -3, y: 0 }, hpMult: 1, hp: 500, slot: -1 });
+  foe.spawnTick = foe.onScreenTick = -100;
+  foe.stunUntil = ctx.ticks(2);
+  const every = new SceneModel(), skipped = new SceneModel();
+  const paint = weaponLines(k => pack.frames[k as keyof typeof pack.frames]).find(l => l.look === look)!.painter;
+  const fan = (scene: SceneModel) => scene.list(state, 1).filter(r => r.look === look && r.shape === 'capsule');
+  const painted = (scene: SceneModel) => fan(scene).map(blade => {
+    const positions: number[] = [];
+    paint(blade, { now: state.clock.tick + 1, add() {}, picture(key, x, y) {
+      if (key === 'fx-hatchet/flight') positions.push(x, y);
+    } });
+    expect(positions.length).toBeGreaterThan(0);
+    return positions;
+  });
+  const release = ctx.ticks(data.number('w_hatchets_windup_s'));
+  let compared = false;
+  for (let i = 0; i < ctx.ticks(1); i++) {
+    const side = i === release ? -1 : 1;
+    const { events } = sim.step([{ type: 'steer', x: 1000, y: 0 }, { type: 'face', side, x: side * 1000, y: 0 }]);
+    every.tick(state, events);
+    skipped.tick(state, events);
+    if (i === release) {
+      const blades = fan(every);
+      expect(blades).toHaveLength(6 + state.build.derived.extraCount);
+      expect(blades.every(b => b.x2 < b.x)).toBe(true);
+    }
+    if (i === release + 1) {
+      expect(painted(skipped)).toEqual(painted(every));
+      compared = true;
+    }
+    const hit = events.find(e => e.type === 'enemyHit' && e.id === foe.id && e.weapon === 'longbow');
+    if (hit?.type === 'enemyHit') {
+      expect(compared).toBe(true);
+      const arrow = skipped.list(state, 1).find(r => r.look === 'longbow' && r.shape === 'capsule')!;
+      const bow = weaponLines(k => pack.frames[k as keyof typeof pack.frames]).find(l => l.look === 'longbow')!.painter;
+      const angles: number[] = [];
+      bow(arrow, { now: state.clock.tick, add() {}, picture(key, _x, _y, _w, _h, rot) {
+        if (key === 'fx-longbow/arrow') angles.push(rot);
+      } });
+      expect(Math.cos(angles[0]!)).toBeCloseTo(-1);
+      expect(Math.cos(angles[0]! - hit.arrowWay!)).toBeCloseTo(1);
+      return;
+    }
+  }
+  throw Error('Missing Longbow hit');
+});
+
 it('keeps the old fan out of Big Hits when the rider turns after Wildfire Collect', () => {
   const id = 'cinder_hatchets', facts = factsOf(id)!;
   const run = made('LA1.5', { id, rank: settingNumber('rank_cap'), form: 'base' }, { poolUnlocks: [id] });
