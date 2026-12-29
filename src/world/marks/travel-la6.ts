@@ -1,7 +1,7 @@
 import type { WorldSink } from '../../contracts/world';
 import type { PictureSink } from '../../scenes/level/table';
 import { frameInfo } from '../sheets/pack';
-import { cutting } from './hole';
+import { cutting, cuttingCrop } from './hole';
 
 type TravelSink = WorldSink & Pick<PictureSink, 'part'>;
 
@@ -9,19 +9,24 @@ type TravelSink = WorldSink & Pick<PictureSink, 'part'>;
 // and the hanging foreclaws point down in the sheet, forward on the lane.
 function strike(sink: TravelSink, x: number, y: number, angle: number, depth: number, width: number,
   actor: 'ember_wyrm' | 'ashen_tithe_rider') {
-  if (!sink.part || depth < .3 * width || cutting(sink, x, y, Math.hypot(depth, width) / 2)) return;
+  if (!sink.part || depth < .3 * width) return;
+  if (actor === 'ember_wyrm' && cutting(sink, x, y, Math.hypot(depth, width) / 2)) return;
   const normal = 'field-la6/enemy_la6_' + actor + '_strike';
   const key = frameInfo(normal) ? normal : 'field-la6-dread/enemy_la6_' + actor + '_strike';
   const art = frameInfo(key);
   if (!art || art.w !== 320 || art.h !== (actor === 'ember_wyrm' ? 213 : 273)) return;
   const c = Math.cos(angle), s = Math.sin(angle);
   return (tip: number, side: number, length: number, breadth: number,
-    left: number, top: number, w: number, h: number): void => {
+    left: number, top: number, w: number, h: number): boolean => {
     const u = tip - length / 2;
     const cx = x + c*u - s*side, cy = y + s*u + c*side;
+    // The Hound grazes the ring tangentially. Only the outside fang
+    // needs a cuttable substitute when its partner still fits on basalt.
+    if (actor === 'ashen_tithe_rider' && cuttingCrop(sink, cx, cy, breadth / 2, length / 2, angle - Math.PI / 2)) return false;
     sink.part!(key, cx, cy, art.w * breadth / w, art.h * length / h, angle - Math.PI / 2,
       0xffffff, 1, (left + w / 2) / art.w, (top + h / 2) / art.h, false,
       cx - breadth / 2, cy - length / 2, cx + breadth / 2, cy + length / 2);
+    return true;
   };
 }
 
@@ -69,11 +74,7 @@ export function goreLA6(sink: TravelSink, x: number, y: number, angle: number, d
   const fang = strike(sink, x, y, angle, depth, width, 'ashen_tithe_rider');
   for (const side of [-1, 1]) {
     const v = side * width * (.385 - .072 * bite);
-    if (fang) {
-      if (side < 0) fang(tip, v, length, .19 * width, 278, 135, 10, 22);
-      else fang(tip, v, length, .19 * width, 294, 135, 10, 30);
-      continue;
-    }
+    if (fang?.(tip, v, length, .19 * width, side < 0 ? 278 : 294, 135, 10, side < 0 ? 22 : 30)) continue;
     point(tip, v, length, .19 * width, 0x000000);
     point(tip - .11 * length, v, .82 * length, .119 * width, 0xef741b);
     point(tip - .15 * length, v, .57 * length, .069 * width, 0xfff0cc);

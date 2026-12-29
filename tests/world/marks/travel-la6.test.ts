@@ -5,8 +5,51 @@ import { cutSink, lessOf } from '../../../src/world/marks/hole';
 import { rush } from '../../../src/world/marks/rush';
 import { drop, hold, type PackJson } from '../../../src/world/sheets/pack';
 import { item, recorder } from './raster';
+import { asWorldItem } from '../../../src/scenes/level/kinds';
+import { SceneModel } from '../../../src/scenes/level/model';
+import { runnerOwn } from '../../../src/sim/boss/runner';
+import { bossFixture, enter, rideTo, until } from '../../sim/boss/helpers';
+import { at, fightOf } from '../../sim/boss/role-helpers';
+import { hazard } from '../../../src/world/marks/paint';
 
 const pack = JSON.parse(readFileSync('public/assets/la6/pack.json', 'utf8')) as PackJson;
+
+it('retains the inside Hound Gore fang as the Tithe-Rider grazes the north gate', () => {
+  const where = fightOf('Runner', false, 6);
+  const f = bossFixture({ level: where.level });
+  const body = enter(f, where.fight);
+  const o = runnerOwn(f.state.boss!);
+  until(f, () => {
+    if (o.attack === 'gore') return true;
+    rideTo(f, at(body.pos, o.head + Math.PI, 1.5));
+    return false;
+  }, 'Hound Gore lock');
+  until(f, () => o.phase === 'strike' && f.state.clock.tick === o.until - 1, 'last bite');
+  const model = new SceneModel();
+  model.tick(f.state, []);
+  const row = model.list(f.state, 1).find(i => i.kind === 'hazard' && i.id === o.hazards[0] && !i.line && !i.edges)!;
+  const ring = row.paintCut!.ring!, box = row.liveBox!;
+  const half = Math.hypot(box.hx, box.hy);
+  const key = 'field-la6/enemy_la6_ashen_tithe_rider_strike';
+  const sheet = { ...pack, frames: { [key]: pack.frames[key]! } };
+  const teeth: number[] = [];
+  const draw: PictureSink = { ...recorder(.008, f.state.clock.tick).sink,
+    part(name, x, y, sx, _sy, rot, _tint, _alpha, ax, _ay, _add, l, t, r, b) {
+      expect(name).toBe(key);
+      teeth.push(Math.round(pack.frames[key]!.w * (ax! + (l-x)/sx)));
+      for (const u of [l-x, r-x]) for (const v of [t-y, b-y]) {
+        const px = x + u*Math.cos(rot) - v*Math.sin(rot);
+        const py = y + u*Math.sin(rot) + v*Math.cos(rot);
+        expect(Math.hypot(px - ring.x, py - ring.y)).toBeLessThan(ring.r);
+        const dx = px - box.x, dy = py - box.y;
+        expect(Math.abs(dx*box.hx + dy*box.hy) / half).toBeLessThan(half);
+        expect(Math.abs(dy*box.hx - dx*box.hy) / half).toBeLessThan(box.w);
+      }
+    } };
+  hold(sheet);
+  try { hazard(asWorldItem(row), draw); } finally { drop(sheet); }
+  expect(teeth).toEqual([294]);
+});
 
 it.each(['R3', 'S1', 'S4'] as const)('keeps the painted %s bite or rake inside its moving front and cuts the fallback at walls', card => {
   const gore = card === 'R3';
@@ -50,8 +93,11 @@ it.each(['R3', 'S1', 'S4'] as const)('keeps the painted %s bite or rake inside i
     crops.length = 0;
     rush(attack, { ...draw, now: 90 });
     expect(parts).toHaveLength(0);
-    rush(attack, cutSink(draw, lessOf([[1, 0, liveBox.x]]), .001));
+    // Cut through the outside fang, not the empty gap between the two.
+    rush(attack, cutSink(draw, lessOf([[1, 0, liveBox.x - (gore ? .25 : 0)]]), .001));
     expect(parts.length).toBeGreaterThan(0);
+    expect(crops).toEqual(gore ? [[294, 135, 10, 30]] : []);
+    crops.length = 0;
     parts.length = 0;
     rush({ ...attack, liveBox: { ...liveBox, hx: .05, hy: 0 } }, draw);
     expect(parts.some(p => p.shape === 'tri')).toBe(true);
