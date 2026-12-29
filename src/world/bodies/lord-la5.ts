@@ -50,9 +50,18 @@ export function lordBendLA5(item: WorldItem, sink: WorldSink, key: string,
     // II: slant the high staff onto its planted heel. Leave the level
     // diamonds (rows 190–220 of 272) below the hinge throughout.
     if (phase === 2) return carry(.31, .81, .117*change - .082*brace, -.14 + .065*change + .095*brace);
-    // III already carries separate blades. Lift them clear at the split,
-    // then bow the brow forward without moving the braced grip (row 158).
-    if (phase === 3) return carry(.44, .87, -.042 + .042*change + .076*brace, -.045 - .085*change + .145*brace);
+    if (phase === 3) {
+      const bow = carry(.44, .87, -.042 + .042*change + .076*brace, -.045 - .085*change + .145*brace);
+      // The gate replaces the flying diamonds with the five painted crown
+      // blades. Split them over the brow, then settle to the painted fan.
+      // Stop above the face and short of the staff crystal on the right.
+      const split = -.45 + .61*change - .16*brace;
+      const columns = [0, .45, .63, .78, .81, 1];
+      const points = [0, .20, .27, .56, 1].flatMap(v => columns.map(u => ({
+        u, v, du: v <= .20 && u >= .45 && u <= .78 ? (u - .63)*split : 0, dv: 0,
+      })));
+      return { ...bow, pins: { columns: columns.length, points } };
+    }
     return;
   }
   if ((!tell && state !== 'strike') || key !== standing + '_' + state) return;
