@@ -879,6 +879,12 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
       // THE PAGE IS READ HERE, in this telling's own turn (`ScreenTeller`): what the page before left held goes below, before any of this page's is fetched.
       if (pages !== null) pageTold = pages();
       const held = new Set(heldIn(register, word === RIDE && asked === undefined ? OVER_RIDE : word, mine, here, pageTold).filter((address) => !shortened || rides.has(address) || textures.has(address) || coming.has(address)));
+      // Victory → Loadout must not join an unfinished Stable download from
+      // the ride's byte prefetch. The next menu gets a fresh hold (pagedNow).
+      if (import.meta.env.LOCAL_PLAY && word === MENUS && pageTold === 'loadout' && mine !== null) {
+        const stall = register.parts[`art.stall.${mine}`];
+        if (stall) held.delete(addressOf(stall.file));
+      }
       // A ride told with its list: the single pictures follow the list, those of it loaded with the rest below.
       if (word === RIDE && asked !== undefined) {
         const list = new Set(asked);
