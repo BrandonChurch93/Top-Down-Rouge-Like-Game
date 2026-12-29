@@ -6381,6 +6381,9 @@ export class SceneModel {
       // ct48 of Dec 10, 2026, 2:57 AM MT), so that a body turned to its heading falls the way it flew and a
       // fight's body keeps the aim it had at the blow. To undo: this line.
       it.angle = d.didAim;
+      // forgePose faces the locked lane even after the rider crosses Hammer's back.
+      if (look === 'enemy_la6_twin_forge_wardens' && d.form === 'part' && d.didCard === 'Bo2' && d.diedIn === 'strike')
+        it.facing = Math.cos(d.didAim) < 0 ? -1 : 1;
       // And the way it moved on its last step alive (bodies.ts, DeadBody.didWay: the lead's sc192 of Dec 10,
       // 2026, 7:20 PM MT), none where it stood, so that a body that leaned by its way holds that lean through
       // the freeze of its death. `speed` stays 0: the body moves no more. To undo: this line.

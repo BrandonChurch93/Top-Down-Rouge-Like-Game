@@ -9,7 +9,7 @@ import * as iceModule from '../../../../src/world/bodies/ice';
 import { edgeAndShadow, reducedHitTint } from '../../../../src/world/bodies/plan';
 import { SHADOW_FRAME } from '../../../../src/world/bodies/regular';
 import type { FrameBook } from '../../../../src/world/bodies/regular';
-import { BODIES, GIANT_BOAR_PART, LINES, WAITING, bigPainter, giantBody, installBig } from '../../../../src/world/bodies/big/index';
+import { BODIES, GIANT_BOAR_PART, GIANT_DRAUGR_PART, LINES, WAITING, bigPainter, giantBody, installBig } from '../../../../src/world/bodies/big/index';
 import { bigPoseAt } from '../../../../src/world/bodies/big/big';
 import { codeMotionOfBig, hitPulseRgb } from '../../../../src/world/bodies/big/plan';
 
@@ -35,6 +35,24 @@ function worded(now: number): { laid: Laid[]; sink: WorldSink } {
 }
 
 describe('the painter of a big painted body', () => {
+  it('keeps the Frost Draugr’s lead boot planted through the Hook follow-through', () => {
+    const pack = JSON.parse(readFileSync('public/assets/la5/pack.json', 'utf8'));
+    const draugr = giantBody(GIANT_DRAUGR_PART);
+    const draw = bigPainter(draugr, name => pack.frames[name] ?? null);
+    for (const facing of [-1, 1] as const) {
+      // Lead sole centres measured in the three trimmed cuts, in sheet pixels.
+      const boots = [127, 124, 119].map((column, i) => {
+        const s = sink([379, 380, 390][i]!);
+        draw(item({ look: draugr.id, facing, angle: facing < 0 ? Math.PI : 0,
+          card: 'hook', state: i ? 'recovery' : 'strike', until: i ? 410 : 380 }), s.sink);
+        const key = s.laid.find(p => p.frame.startsWith(GIANT_DRAUGR_PART + '/hook-'))!;
+        const f = pack.frames[key.frame];
+        return key.x + (column / f.w - f.ax) * key.sx * Math.cos(key.rot);
+      });
+      expect(Math.max(...boots) - Math.min(...boots)).toBeLessThan(.1);
+    }
+  });
+
   it('drops the Boar cleaver for the last resting snort before the Hook winds up', () => {
     const rest = body.clips.rest;
     const draw = (now: number, book: FrameBook = every) => {

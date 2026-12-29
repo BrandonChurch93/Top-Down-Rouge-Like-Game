@@ -145,13 +145,24 @@ export function codePanel(action: Action, dismissed: () => void) {
     field.setSelectionRange(0, field.value.length);
     selection();
   };
+  const selectForCopy = () => {
+    if (closed) return;
+    selectAll();
+    // Touch browsers can finish placing a caret after the tap's click.
+    requestAnimationFrame(() => {
+      if (!closed && document.activeElement === field && (field.selectionStart !== 0 || field.selectionEnd !== field.value.length))
+        selectAll();
+    });
+  };
   if (exporting) {
     fileAction.textContent = words('menu.save.export_download');
     fileAction.onclick = () => {
       if (closed) return;
       const filename = downloadCampaign(action.copy, panel);
-      message.textContent = filename ? words('menu.save.export_requested', { filename }) : words('menu.save.export_unavailable');
+      message.textContent = filename ? words('menu.save.export_requested', { filename })
+        : words(copied ? 'menu.save.export_unavailable' : 'menu.save.export_select_copy');
       note.scrollTop = 0;
+      if (!filename && !copied) selectForCopy();
     };
   }
   if (exporting && !copied) {
@@ -159,14 +170,7 @@ export function codePanel(action: Action, dismissed: () => void) {
     primary.textContent = words('menu.save.export_select');
     for (const event of ['select', 'focus', 'blur', 'keyup', 'pointerup', 'selectionchange'])
       field.addEventListener(event, selection);
-    primary.onclick = () => {
-      selectAll();
-      // Touch browsers can finish placing a caret after the tap's click.
-      requestAnimationFrame(() => {
-        if (document.activeElement === field && (field.selectionStart !== 0 || field.selectionEnd !== field.value.length))
-          selectAll();
-      });
-    };
+    primary.onclick = selectForCopy;
   } else if (!exporting) {
     // Keep a native paste in the field until Continue. The page listener
     // must not also fill the canvas box when the player chooses Cancel.

@@ -198,9 +198,9 @@ function laySealStar(elements: LayoutElement[], count: LayoutElement): void {
   if (star === undefined || stars.some((other) => JSON.stringify(other) !== JSON.stringify(star))) return;
   list.splice(list.indexOf(count), 0, structuredClone(star));
 }
-// Diamond art reaches both sides of its box. Fit overlapping weapon
+// Diamond art reaches both sides of its box. Fit overlapping HUD
 // ranks to the original row span, independent of how many are filled.
-function fitWeaponPips(slot: LayoutElement): void {
+function fitHudPips(slot: LayoutElement): void {
   const pips = rankPlaces(slot);
   const first = pips[0]?.box, last = pips.at(-1)?.box;
   if (!first || !last || pips.length < 2 || !pips.every(p => p.part === 'pips' && p.state?.startsWith('diamond ')
@@ -246,7 +246,7 @@ export function bindHud(elements: LayoutElement[], state: State): void {
       // parts of a slot the file filled (its picture and its rank pips, in the slot's own box: every slot of a
       // file has one size), of its own kind where the file filled one.
       laySlot(el, slot, filled.find((f) => f.name.startsWith(word)) ?? filled[0]);
-      if (word === 'weapon') fitWeaponPips(el);
+      fitHudPips(el);
     }
   }
   layReady(elements, state);

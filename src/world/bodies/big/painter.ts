@@ -227,6 +227,12 @@ export function bigPainter(body: BigBody, frames: FrameBook, moment: (item: Worl
     let rot = jaw !== undefined
       ? item.angle - (item.facing < 0 ? Math.PI : 0) : pose.tilt * item.facing;
     let x = item.x, y = item.y;
+    if (body.id === 'enemy_la5_giant_frost_draugr' && pose.frame === 'hook-recovery-1') {
+      // The planted boot centres on column 124 of this 244 px cut,
+      // but the sheet pivot is under the blade. Keep the boot 52 px
+      // ahead of centre as in the strike (127 - 75) and next stride.
+      x += (f.ax - (124 - 52) / 244) * f.wL * scale * side;
+    }
     if (lancer && pose.clip === 'ram-strike' && Math.abs(Math.sin(item.angle)) < 1e-6) {
       // The three horizontal cuts pivot at different boots. Pin the bronze
       // point (rows in the trimmed keys) to the advancing capsule, including
