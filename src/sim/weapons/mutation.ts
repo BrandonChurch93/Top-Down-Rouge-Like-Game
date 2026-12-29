@@ -17,7 +17,7 @@ import {
   freeze, guardFacts, inCapsule, inCircle, inSector, isBig, killsForHalo, killsNoted, mutationId, nearestFirst, num,
   noteSmite, nums, ownList, ownNumber, push, pushEnd, show, smites,
 } from './frame';
-import type { Books, Control, Fire, HitOptions, Kill } from './frame';
+import type { Books, Control, Fire, HitOptions } from './frame';
 import { ARC, GLORY, JUMP, PUFF, PUSHED, SPREAD } from './shape_hits';
 
 /** The stage names of each line in stage order: the settings are mutation_<line>_<name> (BLD l.146 to l.163). */
@@ -90,7 +90,6 @@ interface M {
   state: State; ctx: Ctx; now: number; pw: Power;
   /** The ledger of the whole build. */
   all: JsonObject;
-  kills: Kill[];
   /** True on a tick after a hit removed rider health. */
   hurt: boolean;
   /** The walls that stand, taken once a tick by the first effect that asks (`wallsOf`). */
@@ -616,7 +615,9 @@ function blight(m: M, stage: number, own: JsonObject): void {
   }
   if (stage >= 3) {
     const [range, spread, most, rearm] = tuple('blight', 3);
-    for (const k of m.kills) {
+    // Blight runs last: include real deaths from this tick's mount strikes.
+    // Snapshot once; applying Rot is not itself a hit or a new kill.
+    for (const [index, k] of killsNoted().entries()) {
       // A true death alone (BALANCE-build.md l.163, "On death of a truly Rotted enemy", "No direct burst or
       // kill-equivalent proc"; the manager's BUILD-53 point 9): a health step a boss or a giant lives through
       // is a kill effect and no death, and spreads nothing; its own death spreads as any body's.
@@ -627,7 +628,7 @@ function blight(m: M, stage: number, own: JsonObject): void {
       const cast = targets.map(castTarget);
       for (const e of targets) mark(e);
       // For the scene (contract 3, W1): the spread's circle about the fallen body, on its one tick.
-      flash(f, `${SPREAD}${m.kills.indexOf(k)}@${m.now}`, { kind: 'circle', x: k.x, y: k.y, r: spread! * m.pw.G }, cast);
+      flash(f, `${SPREAD}${index}@${m.now}`, { kind: 'circle', x: k.x, y: k.y, r: spread! * m.pw.G }, cast);
     }
   }
 }
@@ -635,10 +636,8 @@ function blight(m: M, stage: number, own: JsonObject): void {
 const EFFECTS: Record<string, (m: M, stage: number, own: JsonObject) => void> = { steel, fire, storm, frost, holy, blight };
 
 /**
- * Step 7, after the weapons: every shown line's effect, in the order of the lines. The kills the lines read
- * are the weapons' and the statuses' of this tick, as they stand when the lines begin: Halo is paid for those
- * of them it was not paid for yet, before any line acts (a kill by a line's own strike of this tick is in
- * neither count, as before).
+ * Step 7, after the weapons: every shown line's effect, in the order of the lines.
+ * Halo settles before the lines act. Blightborn reads deaths after the other lines.
  */
 export function tickMutations(state: State, ctx: Ctx): void {
   if (state.build.weapons.length === 0) return;
@@ -648,7 +647,7 @@ export function tickMutations(state: State, ctx: Ctx): void {
   // way to read the event riderHit, so the count is read.
   const lastHits = ownNumber(all, 'riderHits', state.stats.hitsTaken);
   all['riderHits'] = state.stats.hitsTaken;
-  const m: M = { state, ctx, now: state.clock.tick, pw: power(state), all, kills: killsNoted(), hurt: state.stats.hitsTaken > lastHits };
+  const m: M = { state, ctx, now: state.clock.tick, pw: power(state), all, hurt: state.stats.hitsTaken > lastHits };
   if (m.pw.f === 0) return;
   if (stageOf(state, 'holy') > 0) halo(state, ctx, m.pw, keeper(state, 'mutation_holy'));
   for (const line of Object.keys(LINES)) {
