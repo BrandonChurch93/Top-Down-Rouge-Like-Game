@@ -5,11 +5,13 @@ import { rocDowndraft } from '../../../src/world/roc-downdraft';
 import { at, rideTo, roleFixture, tick, until } from '../../sim/boss/role-helpers';
 import { item, recorder } from './raster';
 
-it('streams along the locked Roc sector and points back to stall range only after the rider clears the Cry', () => {
+it.each([false, true])('streams along the locked Roc sector and points back to stall range after clearing the Cry (already outside: %s)', outside => {
   const sign = buckTheDowndraft();
   const f = roleFixture(frame => skylord(frame, [sign]), 'Skylord', false, sign.land);
   f.answer = () => true;
   const bag = skylordOwn(f.fight);
+  until(f, () => bag.attack === 'call' && bag.phase === 'strike', 'the Cry starts');
+  rideTo(f, at(f.body.pos, bag.aim, f.kit.call.radiusL + (outside ? .1 : -.1)));
   until(f, () => bag.attack === BUCK_THE_DOWNDRAFT, 'the Cry ends');
   const gust = downdraftOwn(f.fight);
   const cone = bag.inter?.neutral[0];
@@ -20,7 +22,7 @@ it('streams along the locked Roc sector and points back to stall range only afte
       angle: cone.dir, arc: cone.halfAngle, value: gust.outside ? 1 : 0, t, flags }), sink);
     return parts;
   };
-  expect(draw(0).some(p => p.colour === 0xfff4ce)).toBe(false);
+  expect(draw(0).some(p => p.colour === 0xfff4ce)).toBe(outside);
   rideTo(f, at(f.body.pos, gust.dir, f.kit.call.radiusL + 0.1));
   tick(f);
   expect(gust.outside).toBe(true);
