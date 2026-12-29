@@ -29,6 +29,17 @@ export function hexerRoots(sink: WorldSink, x: number, y: number, r: number, t: 
 // pale ends curl down into the spot. The caller owns the broken spawn rim.
 export function callLA2(sink: WorldSink, x: number, y: number, r: number, t: number): void {
   if (!(r > 0)) return;
+  // Unlike the Hexer's spinning pair, each fork hinges at its mossy foot.
+  // Follow the contracting birth rim; leave wall cuts to the clipped lines.
+  const radius = r * (1 - (1 - SPOT.close) * t);
+  if (frameInfo('arena-la2/rim_1') && frameInfo('arena-la2/rim_4') && !cutting(sink, x, y, radius)) {
+    for (const side of [-1, 1]) {
+      const angle = -side * Math.PI / 2 - .92 * (1 - t);
+      sink.picture(side < 0 ? 'arena-la2/rim_1' : 'arena-la2/rim_4',
+        x + side * .68 * radius, y, .54 * radius, .72 * radius, angle, 0xffe2b4, 1, .5, 1);
+    }
+    return;
+  }
   const ink = 0x24190f;
   for (const side of [-1, 1]) {
     const turn = side < 0 ? Math.PI : 0;
