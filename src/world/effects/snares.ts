@@ -155,9 +155,9 @@ export function ironSnare(book: FrameBook, settings: SettingsOf, facts: SnareFac
       name = 'fx-flail/chain';
       frame = book(name);
     }
-    // Stormward can resume before either jaw arrives, with no Flail in
+    // Any snare can resume before either jaw arrives, with no Flail in
     // the loadout to supply the chain. Use resident steel for both rails.
-    if (!frame && item.look === 'stormward_snares') {
+    if (!frame) {
       name = 'fx-knife/knife';
       frame = book(name);
     }
