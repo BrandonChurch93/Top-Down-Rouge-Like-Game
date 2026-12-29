@@ -64,7 +64,7 @@ export function finishGust(f: Fire): boolean {
     if (taken.includes(e.id) || !inSector(e, at.x, at.y, length, facing - half, facing + half)) continue;
     taken.push(e.id);
     // For a guard: a gust made from the knight's place, direct, no pierce.
-    hit(f, e, damage, { from: at, gain });
+    hit(f, e, damage, { from: at, gain, castForm: gust.form });
     // After the damage, on the survivor (BALANCE-build.md l.45): the frame's statuses refuse a dead body.
     if (outright) freeze(f, e);
     else if (stacks > 0) addChill(f, e, stacks);
