@@ -7,7 +7,8 @@ import { bossShadowShare } from './big/plan';
 import { edgeAndShadow } from './plan';
 import { SHADOW_FRAME } from './regular';
 
-const prefix = 'command-la1/' + BATTLEMENT.part + '/';
+const prefix = 'command-la1/' + part.part + '/';
+const first = 'first-la1/' + part.part + '/';
 const carried: Record<string, readonly number[]> = part.block.carried;
 const stood: Record<string, readonly number[]> = part.block.stood;
 let dedicated: WorldPainter | undefined;
@@ -44,7 +45,11 @@ const paint: WorldPainter = (item, sink) => {
     strength * (item.deadAt === undefined ? 1 : p.alpha));
   if (p.alpha <= 0) return;
 
-  const key = cut(p.frame), name = prefix + key;
+  // A hard Resume can draw before either optional sheet arrives. Keep
+  // the native climb and landing clock even on the two required cuts.
+  const key = cut(p.frame), command = prefix + key;
+  const name = frameInfo(command) ? command :
+    first + (key === 'swoop-tell-2' ? key : 'move-1');
   const f = frameInfo(name);
   if (!f) return;
   const side = item.facing, turn = side * p.tilt, y = item.y - p.lift * scale;
@@ -52,7 +57,7 @@ const paint: WorldPainter = (item, sink) => {
   // it belongs to the substitute claws, not the frame we skipped.
   const held = carried[p.frame] && carried[key];
   const grip = held ?? (stood[p.frame] && stood[key]);
-  if (p.block && grip) {
+  if (name === command && p.block && grip) {
     const unit = part.sizeL / part.sizePx * scale;
     const dx = grip[0]! * unit * side, dy = grip[1]! * unit, a = held ? turn : 0;
     lay(sink, prefix + 'block', item.x + dx*Math.cos(a) - dy*Math.sin(a),
@@ -65,5 +70,5 @@ const paint: WorldPainter = (item, sink) => {
 export function keepBattlementFallback(look: string, form: string): WorldPainter | null {
   if (look !== BATTLEMENT.id || form !== BATTLEMENT.form) return null;
   if (frameInfo(BATTLEMENT.part + '/move-1')) return dedicated ??= battlementPainter(frameInfo);
-  return frameInfo(prefix + 'move-1') ? paint : null;
+  return frameInfo(prefix + 'move-1') || frameInfo(first + 'move-1') ? paint : null;
 }
