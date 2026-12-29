@@ -1,9 +1,41 @@
 import { expect, it } from 'vitest';
+import { SceneModel } from '../../src/scenes/level/model';
 import { bombardier } from '../../src/sim/boss/bombardier';
 import { trampleOwn, trampleTheBuds } from '../../src/sim/boss/bombardier-la7';
 import { paintSporeBud, sporeBuds, SPORE_BUD } from '../../src/world/spore-buds';
 import { rideTo, roleFixture, tick, until } from '../sim/boss/role-helpers';
 import { inPart, item, recorder } from './marks/raster';
+
+it('trampling the missed volley trades its dots for harmless puffs, then clears on defeat', () => {
+  const f = roleFixture(frame => bombardier(frame, [trampleTheBuds(frame)]), 'Bombardier', false, 7);
+  const scene = new SceneModel(), own = trampleOwn(f.fight), ring = f.fight.ring!;
+  until(f, () => {
+    const count = f.state.hazards.filter(h => h.ownerId === f.body.id).length;
+    rideTo(f, { x: ring.x, y: ring.y + (count - 1.5) * ring.r * .35 });
+    return own.buds.length === 3;
+  }, 'three misses');
+  const puffs = () => scene.list(f.state, 0).filter(q => q.look === SPORE_BUD && q.state === 'crushed');
+  const hp = f.state.rider.hp;
+  for (const b of [...own.buds]) {
+    const start = f.ctx.events.length;
+    rideTo(f, { x: b.x + .8 * b.r, y: b.y });
+    tick(f);
+    scene.tick(f.state, f.ctx.events.slice(start));
+    const puff = puffs().find(q => q.x === b.x && q.y === b.y)!;
+    expect(puff.size).toBe(b.r);
+    const { sink, parts } = recorder();
+    paintSporeBud(puff, sink);
+    expect(parts.some(p => p.colour === 0xdea340)).toBe(true);
+    expect(parts.some(p => p.colour === 0xc1aabd)).toBe(false);
+    expect(f.state.hazards.some(h => h.phase !== 'spent')).toBe(false);
+  }
+  expect(f.state.rider.hp).toBe(hp);
+  expect(puffs()).toHaveLength(3);
+  expect(own.buds).toHaveLength(0);
+  f.fight.stage = 'dying';
+  scene.tick(f.state, []);
+  expect(puffs()).toHaveLength(0);
+});
 
 it('missed Cap Lob buds grow in three steps inside a fixed dotted rim and vanish on crush or hatch', () => {
   const f = roleFixture(frame => bombardier(frame, [trampleTheBuds(frame)]), 'Bombardier', false, 7);
