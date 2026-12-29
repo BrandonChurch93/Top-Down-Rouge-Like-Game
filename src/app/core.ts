@@ -678,8 +678,8 @@ export interface Core {
    * a fresh launch's: nothing of the thrown page's state is carried into it". The core opens no screen itself.
    */
   onRelaunch: (() => void) | null;
-  /** Called with the account's export code where a banner's Export code is pressed: the page hands it to the player. */
-  onExport: ((code: string) => void) | null;
+  /** The page answers true only after copying or displaying this code. A passive observer makes no such promise. */
+  onExport: ((code: string) => Promise<boolean>) | ((code: string) => void) | null;
 }
 
 // An observer can recognize the precise completed read, never a dropped tap.

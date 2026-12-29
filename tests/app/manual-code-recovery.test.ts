@@ -40,13 +40,16 @@ it.each(['denied', 'stalled'])('allows a manual round trip without storage, clip
     },
   });
   const output = exportCodeHand(first.core);
-  first.core.onExport = output.give;
+  const give = vi.spyOn(output, 'give');
+  first.core.onExport = give;
   first.core.act(SETTINGS);
   first.core.act('menu.settings.group_save');
   expect(first.core.act('menu.settings.export')).toBe('screen');
   await vi.advanceTimersByTimeAsync(wait);
   expect(output.active()).toBe(true);
+  expect(await give.mock.results[0]!.value).toBe(true);
   const code = fields[0]!.value;
+  expect(await output.give(code)).toBe(false);
   expect(code).toBe(first.saves.exportCode());
   if (failure === 'stalled') {
     finishWrite();
@@ -99,6 +102,7 @@ it('does not open a late manual panel after leaving either screen', async () => 
   core.act('back');
   output.destroy();
   await vi.advanceTimersByTimeAsync(2000);
-  await Promise.all([write, read]);
+  expect(await write).toBe(false);
+  await read;
   expect(input.active() || output.active()).toBe(false);
 });
