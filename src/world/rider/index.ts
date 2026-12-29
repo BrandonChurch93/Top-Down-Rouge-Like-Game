@@ -1381,7 +1381,8 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
           const dx = head.x - hand.x, dy = head.y - hand.y;
           const scale = head.size / settingNumber(comet ? 'f_comet_comet_radius_L' : 'w_flail_ball_radius_L');
           drawLinks(sink, chain, hand.x, hand.y, dx, dy, Math.hypot(dx, dy), Math.atan2(dy, dx),
-            scale, 0, head.size * (comet ? 1 : FLAIL_SOCKET), 'inner');
+            scale, 0, head.size * (comet ? 1 : FLAIL_SOCKET), 'inner',
+            comet ? Math.atan2(head.y - item.y, head.x - item.x) : undefined);
         }
       }
       if (share !== undefined) { one(`${part}/${key}`, at, rot, share); return; }

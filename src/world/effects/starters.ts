@@ -191,7 +191,8 @@ export function flailLinks(item: WorldItem, sink: WorldSink, book: FrameBook, ch
   const near = grip && item.flailRider?.flailNear;
   drawLinks(sink, chain, x, y, dx, dy, grip ? Math.hypot(dx, dy) : reach, grip ? Math.atan2(dy, dx) : angle,
     k, grip ? 0 : reach * FLAIL.chainFrom, item.size * socket,
-    near && near.x === item.x && near.y === item.y ? 'outer' : 'whole');
+    near && near.x === item.x && near.y === item.y ? 'outer' : 'whole',
+    grip && item.look === 'comet_flail' ? angle : undefined);
 }
 
 /**
