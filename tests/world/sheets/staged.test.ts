@@ -259,6 +259,32 @@ describe('fresh Keep opening', () => {
     expect(sheetsOf(door.tend!(level, start))).toEqual(filesOf([captain]));
   });
 
+  it('recovers the first flail orbit after an offline preload and live miss', async () => {
+    const common = commonPack();
+    page(common);
+    const door = install(BASE, [SHARED, PACK]);
+    expect(poolOf(start)).toContain('spiked_flail');
+    const file = BASE + 'common/' + common.sheets.find(s => s.group === 'fx-flail')!.file;
+    let attempts = 0;
+    beforeSheet = async src => {
+      if (src.startsWith(file) && ++attempts <= 2) throw new Error('offline');
+    };
+    expect(await door.enter(level, undefined, null, true)).toBe(true);
+    expect(await door.enter(level, undefined, start)).toBe(true);
+    expect(attempts).toBe(1);
+    const step = (tick: number) => door.tend!(level, { ...start, clock: { ...start.clock, tick } });
+    step(1);
+    await settle();
+    expect(attempts).toBe(2);
+    step(1 + ticksOf(2));
+    await settle();
+    const frames: string[] = [];
+    const orbit = Object.assign(blankItem(), { kind: 'shape' as const, look: 'spiked_flail', shape: 'circle', size: 1, x: 4 });
+    layItem(orbit, { add: () => {}, picture: key => { frames.push(key); } });
+    expect(frames).toContain('fx-flail/ball');
+    expect(frames).toContain('fx-flail/chain');
+  });
+
   it('recovers two failed loads off screen and paints the first director-spawned Captain on first sight', async () => {
     page();
     const door = install(BASE, [SHARED, PACK]);

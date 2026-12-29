@@ -204,7 +204,7 @@ function depart(pack: string, here: Standing, group: string): void {
 }
 
 /** Ask for a group that waits; where it does not come, the wait doubles. */
-function ask(o: Owed): Promise<void> | void {
+function ask(o: Owed, liveFx?: Opening): Promise<void> | void {
   const here = standing.get(o.pack);
   if (!here || o.coming) return;
   o.coming = true;
@@ -212,14 +212,18 @@ function ask(o: Owed): Promise<void> | void {
   return here.loaded.add(o.group).then((stood) => {
     o.coming = false;
     here.opening?.retries.delete(o);
-    if (stood && standing.get(o.pack) === here) arrive(here, o.group);
+    if (stood && standing.get(o.pack) === here) {
+      arrive(here, o.group);
+      if (liveFx && standing.get('la1')?.opening === liveFx)
+        for (const sheet of here.loaded.of(o.group)) liveFx.fresh.add(sheet);
+    }
   }, (e: unknown) => {
     o.coming = false;
     o.wait = o.wait === 0 ? ASK_AGAIN_AFTER : o.wait * 2;
     // Visibility is a bad retry clock for off-screen arrivals. Retry on
     // the live field, even if the next enemy hasn't been drawn once.
-    const opening = here.opening;
-    if (opening && LATER_KEEP.includes(o.group)) {
+    const opening = liveFx ?? here.opening;
+    if (opening && (liveFx || LATER_KEEP.includes(o.group))) {
       o.wait = Math.min(o.wait, ASK_AGAIN_AFTER * 8);
       opening.retries.set(o, opening.tick + ticksOf(o.wait / ASK_AGAIN_AFTER));
     }
@@ -233,11 +237,22 @@ function tendOpening(here: Standing, opening: Opening, tick: number): void {
   opening.tick = tick;
   // The first actual step, not the end of the land load (still on
   // Title) or next-level prefetch (which can wait behind the menus).
-  if (first) void streamOpening(here, opening);
+  if (first) {
+    void streamOpening(here, opening);
+    // Starter effects have painters but no body look to trigger sight().
+    // Retry only actual preload failures, never the deferred weapon pool.
+    for (const failure of standing.get(SHARED)?.loaded.failed ?? []) {
+      const group = failure.split(':', 1)[0]!;
+      if (group.startsWith('fx-') && !LATER_FX.has(group))
+        opening.retries.set({ pack: SHARED, group, seen: 0, wait: 0, coming: false }, tick);
+    }
+  }
   for (const [line, due] of opening.retries) {
     if (tick < due || line.coming) continue;
     opening.retries.delete(line);
-    if (!here.loaded.has(line.group)) void ask(line);
+    const common = line.pack === SHARED;
+    if (!(common ? standing.get(SHARED) : here)?.loaded.has(line.group))
+      void ask(line, common ? opening : undefined);
     break;
   }
 }
