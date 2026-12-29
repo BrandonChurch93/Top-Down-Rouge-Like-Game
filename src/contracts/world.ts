@@ -23,6 +23,8 @@ import type { LateFoot, SplitSource } from '../world/split-source';
 export interface BossCues {
   /** A locked Lure Bolt waiting at the string between M2 flights. */
   lureNocked?: true | undefined;
+  /** Courtier's nocked arrows, in locked world bearings, excluding empty slots. */
+  courtierFan?: readonly number[] | undefined;
   /** An independently moving ambusher or called guard, not a scripted crossing or offspring. */
   fieldRecruit?: boolean | undefined;
   /** Free field movement at the last living tick. Zero includes a hover; dead speed stays zero. */

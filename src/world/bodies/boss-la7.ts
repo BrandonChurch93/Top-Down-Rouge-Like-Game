@@ -16,7 +16,8 @@ const ease = (v: number): number => {
 export function nockLure(item: WorldItem, sink: WorldSink, key: string, x: number, y: number,
   w: number, h: number, rot: number, alpha: number, bend?: PictureBend): void {
   const rearm = item.state === 'strike' && item.lureNocked;
-  if (item.card !== 'M2' || (item.state !== 'tell' && !rearm) || item.run === undefined ||
+  const fan = item.courtierFan;
+  if ((!fan && (item.card !== 'M2' || item.run === undefined)) || (item.state !== 'tell' && !rearm) ||
       !key.endsWith(rearm ? '/enemy_la7_lantern_courtier_strike' : '/enemy_la7_lantern_courtier_tell') ||
       item.flags & (FLAG.open | FLAG.stunned)) return;
   // The grip drops as she flicks the bow in the 193 × 320 release cut.
@@ -24,6 +25,20 @@ export function nockLure(item: WorldItem, sink: WorldSink, key: string, x: numbe
   const weight = bend && bend.to !== bend.from ? Math.max(0, Math.min(1, (v - bend.from) / (bend.to - bend.from))) : 0;
   const gx = x + u * Math.cos(rot) - v * Math.sin(rot) + (bend?.dx ?? 0) * weight;
   const gy = y + u * Math.sin(rot) + v * Math.cos(rot) + (bend?.dy ?? 0) * weight;
+  if (fan) {
+    // Keep the wisp heads separated at the fan's closest spacing (10 degrees).
+    // They stay on the bow, never on the floor where the live arrows travel.
+    for (const angle of fan) {
+      const dx = h * Math.cos(angle), dy = h * Math.sin(angle);
+      sink.add('box', gx + .14 * dx, gy + .14 * dy, .28 * h, .023 * h, angle, 0x271727, alpha);
+      sink.add('box', gx + .14 * dx, gy + .14 * dy, .28 * h, .009 * h, angle, 0xffe3ab, alpha);
+      const tx = gx + .29 * dx, ty = gy + .29 * dy;
+      sink.add('diamond', tx, ty, .084 * h, .049 * h, angle, 0x47222b, alpha);
+      sink.add('diamond', tx, ty, .064 * h, .037 * h, angle, 0xffb339, alpha);
+      sink.add('diamond', tx, ty, .038 * h, .019 * h, angle, 0xffffd6, alpha);
+    }
+    return;
+  }
   // Only the grip follows the mirrored cut. The tip points down the
   // locked first chord, even when the rider crosses behind her.
   const angle = item.angle;
