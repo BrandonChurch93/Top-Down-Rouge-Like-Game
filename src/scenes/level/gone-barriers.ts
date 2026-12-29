@@ -205,7 +205,9 @@ export class GoneBarriers {
     }
     this.ridgeTips.clear();
     if (state.meta.level.land === 4) for (const h of state.hazards) {
-      if (h.liveAt !== now + 1 || h.phase !== 'tell' || h.effect !== 'solid' || h.own['hand'] !== RIDGE) continue;
+      if (h.liveAt !== now + 1 || h.phase !== 'tell' || h.effect !== 'solid') continue;
+      // The Scarab-Guard keeps its attack card and tags the same bracket by form.
+      if (h.own['hand'] !== RIDGE && !(h.own['elite'] === true && h.own['form'] === 'ridge')) continue;
       const shape = ridgeSolid(h);
       if (shape.kind === 'capsule') this.ridgeTips.set(h.id, shape);
     }

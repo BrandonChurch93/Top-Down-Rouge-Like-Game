@@ -3,7 +3,7 @@ import { expect, it } from 'vitest';
 import type { WorldSink } from '../../src/contracts/world';
 import { SceneModel } from '../../src/scenes/level/model';
 import { buildData, buildModules, createSim, firstRideStart, STEER_GRID } from '../../src/sim/index';
-import { firstHit, makeFixture, solidsOf, stubModules } from '../../src/sim/contract/index';
+import { firstHit, makeFixture, solidGap, solidsOf, stubModules } from '../../src/sim/contract/index';
 import { bodyId, enemies, hostOf } from '../../src/sim/enemies/index';
 import { RIDGE_CARRIERS, ridgeSolid, ridges } from '../../src/sim/enemies/ridges';
 import { barriersStep, lowerBarrier, raiseBarrier } from '../../src/sim/field/barriers';
@@ -13,33 +13,38 @@ import { inPart, recorder } from './marks/raster';
 import { lookFor, register, unregister } from '../../src/world/index';
 import { drop, hold, type PackJson } from '../../src/world/sheets/pack';
 
-it('crumbles instead of packing a Dune Scorpion ridge under the galloping rider', () => {
+it.each([
+  { name: 'Dune Scorpion', level: 'LA4.1', form: 'regular', distance: 4 },
+  { name: 'Obsidian Scarab-Guard', level: 'LA4.4', form: 'namedElite', distance: 3 },
+] as const)('crumbles instead of packing a $name ridge under the galloping rider', ({ name, level, form, distance }) => {
   const pack: PackJson = JSON.parse(readFileSync('public/assets/la4/pack.json', 'utf8'));
   hold(pack);
   register('solid', 'barrier', 'ridge', sandRidge);
   try {
     const data = buildData();
-    const sim = createSim({ ...firstRideStart(data), level: 'LA4.1', firstRun: false }, 20261202, 'computer', buildModules());
+    const sim = createSim({ ...firstRideStart(data), level, firstRun: false }, 20261202, 'computer', buildModules());
     const { state, ctx } = sim;
     const scene = new SceneModel();
-    const scorpion = enemies.spawn(state, ctx, { body: bodyId(data, 'LA4', 'Dune Scorpion'), form: 'regular',
-      pos: { x: state.rider.pos.x - 4, y: state.rider.pos.y }, hpMult: 1, hp: null, slot: -1 });
+    const carrier = enemies.spawn(state, ctx, { body: bodyId(data, 'LA4', name), form,
+      pos: { x: state.rider.pos.x - distance, y: state.rider.pos.y }, hpMult: 1, hp: null, slot: -1 });
     const step = (x = 0) => {
-      const result = sim.step([{ type: 'steer', x, y: 0 }]);
+      // Dodge the lance, then gallop over the near tip rather than through the beetle.
+      const dodge = form === 'namedElite' && carrier.act?.state === 'strike' && state.rider.pos.y < .71;
+      const result = sim.step([{ type: 'steer', x, y: dodge ? STEER_GRID : 0 }]);
       scene.tick(state, result.events);
     };
-    const preview = () => state.hazards.find(h => h.ownerId === scorpion.id && h.effect === 'solid');
+    const preview = () => state.hazards.find(h => h.ownerId === carrier.id && h.effect === 'solid');
     for (let i = 0; i < ctx.ticks(5) && !preview(); i++) step();
     const ridge = preview()!;
     const shape = ridgeSolid(ridge);
-    if (shape.kind !== 'capsule') throw Error('Expected the Ram follow-up');
+    if (shape.kind !== 'capsule') throw Error('Expected a ridge after the rush');
     const stride = state.build.derived.mountSpeed / data.stepHz;
     for (let left = ridge.liveAt - state.clock.tick; left > 0; left--) {
       expect(state.field.barriers?.some(b => b.what === 'ridge')).not.toBe(true);
       if (left === 1) expect(scene.list(state, 0).some(i => i.look === 'solid' && i.form === 'tell')).toBe(true);
       step(left <= Math.ceil(shape.x / stride) ? STEER_GRID : 0);
     }
-    expect(Math.abs(state.rider.pos.x - shape.x)).toBeLessThan(shape.r);
+    expect(solidGap(shape, state.rider.pos.x, state.rider.pos.y, data.number('rider_body_radius_L'))).toBeLessThan(0);
     expect(state.field.barriers?.some(b => b.what === 'ridge')).not.toBe(true);
     const rows = scene.list(state, 0);
     expect(rows.some(i => i.look === 'solid' && i.form === 'live')).toBe(false);
@@ -93,7 +98,9 @@ it('closes only the real Cut-in ridge, reopening on the first frame of the flat 
       const items = scene.list(state, 0);
       const mark = items.find(v => v.kind === 'warning' && v.id === h.id);
       const { sink, parts } = recorder(0, tick);
-      if (mark) warning(mark, sink);
+      const preview: string[] = [];
+      if (mark) warning(mark, { ...sink, picture(key) { preview.push(key); } });
+      if (tick < h.liveAt) expect(preview).toContain('floor-la4/grit_0');
       // The hollow preview may not survive as a gap through a blocking crest.
       for (const d of [-.99, 0, .99, 1.02]) {
         const along = d * extent / half;
