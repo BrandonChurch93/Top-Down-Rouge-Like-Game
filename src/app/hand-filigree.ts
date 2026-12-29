@@ -158,7 +158,7 @@ const openingPair = new WeakSet<object>();
 
 // Keep the submitted first deal's seats through reversible tools. A
 // redraw changes the deal, but a reserved item stays in its own seat.
-const toolSeats = new WeakMap<LayoutFile, { hand: object; source: LayoutFile }>();
+const toolSeats = new WeakMap<LayoutFile, { hand: object; source: LayoutFile; rest: LayoutFile }>();
 export function seatedTools(core: Parameters<typeof tablet>[1]['core'], prior: LayoutFile, current: LayoutFile) {
   const ui = core.ui(), hand = core.state()?.run.overlay;
   const mode = ui.handMode, moment = ui.handMoment;
@@ -169,6 +169,25 @@ export function seatedTools(core: Parameters<typeof tablet>[1]['core'], prior: L
   const ref = referenceSize('ipad'), win = core.window();
   if (win.width !== ref.width || win.height !== ref.height || !win.touch) return current;
   const saved = toolSeats.get(prior);
+  // Project the normal pulse, fall and flight from the submitted seats,
+  // not from the stock held-card template that replaces them at pick time.
+  if (saved?.hand === hand && hand.op === 2 && moment.name === 'choice' && moment.by === 'pick'
+      && moment.chosen !== null && moment.before?.[moment.chosen]?.held) {
+    const rows = handCards(saved.rest.elements);
+    const strip = current.elements.find(e => e.name === 'build strip panel');
+    if (!strip || rows.length !== 3 || rows.some((r, i) => r.name !== 'card ' + moment.before?.[i]?.item)) return current;
+    const body = [...rows, ...saved.rest.elements.filter(e => e.kind === 'tool'), strip];
+    const end = ticksOf(settingNumber('level_up_choice_fly_from_s') + settingNumber('level_up_choice_fly_s'));
+    const landed = !moment.parts.slotLit && moment.step !== null && moment.step >= end && !core.options().reduceMotion;
+    const pose = landed ? { ...moment, parts: { ...moment.parts, flight: 1 } } : moment;
+    const painted = boundHandFrame(body, pose, { steady: core.flashing() !== 'on' });
+    const elements = current.elements.filter(e => !e.name.endsWith(' in flight') && !e.name.endsWith(' slot lit'))
+      .map(e => painted.find(p => p.name === e.name && p.name !== strip.name) ?? e);
+    elements.push(...painted.slice(body.length));
+    const result = { ...current, elements };
+    toolSeats.set(result, saved);
+    return result;
+  }
   const redraw = hand.op === 2 && mode === 'pick' && hand.cards.some(c => c.held)
     && (moment.name === 'rest' || moment.name === 'settle' || (moment.name === 'swap' && moment.by === 'reroll'));
   if (!redraw && (hand.op !== 1 || moment.name !== 'rest')) return current;
@@ -209,7 +228,7 @@ export function seatedTools(core: Parameters<typeof tablet>[1]['core'], prior: L
     changes.set(tool, { ...tool, box });
   }
   const result = { ...current, elements: current.elements.map(e => changes.get(e) ?? e) };
-  toolSeats.set(result, { hand, source });
+  toolSeats.set(result, { hand, source, rest: result });
   return result;
 }
 
