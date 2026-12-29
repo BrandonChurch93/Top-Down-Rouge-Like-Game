@@ -499,6 +499,70 @@ it.each(['field', 'title'] as const)('one mouse move on the %s before riding lef
   }
 });
 
+it('keyboard Ride Out after Defeat aims the equipped Lance at the parked mouse on first impact', async () => {
+  const { game, c, saves, win, width, frame, send, close } = await desktop();
+  try {
+    const { tileControl, RIDE_OUT } = await import('../../src/ui/binders/loadout');
+    const click = async (id: string) => {
+      await game.draw();
+      for (let i = 0; i < 180; i++) {
+        const b = game.controls().find(k => k.id === id && k.enabled);
+        if (b) {
+          const x = b.x + b.width / 2, y = b.y + b.height / 2;
+          send('move', 1, x, y, false);
+          send('down', 1, x, y); send('up', 1, x, y);
+          return;
+        }
+        frame();
+      }
+      throw Error('No ' + id + ' on ' + c.screen().id);
+    };
+    const key = (code: string) => {
+      for (const type of ['keydown', 'keyup']) win.dispatchEvent(Object.assign(new Event(type, { cancelable: true }),
+        { code, repeat: false, shiftKey: false }));
+      frame();
+    };
+    await saves.retry();
+    game.seedNextRun(SEED);
+    await game.draw(); frame();
+    await click('menu.title.ride');
+    for (let n = 0; n < handLimit() && (c.state()?.clock.tick ?? 0) < 6; n++) {
+      if (c.asking() || game.world().entering) await game.draw();
+      frame();
+    }
+    const old = c.state()!;
+    send('move', 1, 1050, 420, false); frame();
+    expect(old.rider.faceTold).toBe(1);
+    toDefeat(c);
+    await saves.retry();
+    await saves.changeAccount(a => { a.unlocks.weapons.push('knight_lance'); });
+    await click('run.result.retry');
+    await click(tileControl('starter', 'knight_lance'));
+    await saves.retry();
+    await game.draw(); frame();
+    const parked = { x: 155, y: 130 };
+    send('move', 1, parked.x, parked.y, false); frame();
+    for (let i = 0; i < 40 && game.focus() !== RIDE_OUT; i++) key('Tab');
+    expect(game.focus()).toBe(RIDE_OUT);
+    key('Enter');
+    for (let i = 0; i < handLimit(); i++) {
+      if (c.asking() || game.world().entering) await game.draw();
+      frame();
+      const s = c.state();
+      if (!s || s === old) continue;
+      expect(s.meta.start.loadout).toMatchObject({ starter: 'knight_lance', mount: 'mount_destrier' });
+      const lane = s.shapes.find(k => k.weapon === 'knight_lance' && k.phase === 'live')?.shape;
+      if (lane?.kind !== 'capsule') continue;
+      const { view, rider } = s;
+      const dx = view.x + view.w * (parked.x / width - .5) - rider.pos.x;
+      const dy = view.y + view.h * (parked.y / win.innerHeight - .5) - rider.pos.y;
+      expect(Math.atan2(lane.y1 - lane.y0, lane.x1 - lane.x0)).toBeCloseTo(Math.atan2(dy, dx), 2);
+      return;
+    }
+    throw Error('Missing first Lance impact on Retry');
+  } finally { close(); }
+});
+
 it('keyboard Restart aims the first Lance at the parked mouse without another move', async () => {
   const { game, c, saves, win, width, frame, send, close } = await desktop();
   try {

@@ -31,6 +31,8 @@
  * This file reads no clock and keeps no memory.
  */
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
+import { settingNumber } from '../../data/index';
+import { CENSER_FRAME, CENSER_PART_SETTING } from './open';
 import { ringLeft } from './pyre';
 import { RAY } from './ray';
 import type { FrameBook, SettingsOf } from './steel';
@@ -82,19 +84,22 @@ const WHITE = 0xffffff;
  * plan's most opacity of a ground effect.
  */
 export function cathedralSmoke(book: FrameBook, settings: SettingsOf, partRadiusL: number, turnTicks: number, mostAlpha: number): WorldPainter {
+  const censerRadiusL = settingNumber(CENSER_PART_SETTING);
   return (item: WorldItem, sink: WorldSink): void => {
     if (!(item.size > 0) || !(partRadiusL > 0)) return;
-    const smoke = book(CATHEDRAL_SMOKE);
+    // The same curls are resident at the Censer's scale. Check each draw for the gold cut.
+    const gold = book(CATHEDRAL_SMOKE);
+    const smoke = gold ?? book(CENSER_FRAME);
     if (!smoke) return;
     const { brightness } = settings(sink);
     const most = mostAlpha < 0 ? 0 : mostAlpha > 1 ? 1 : mostAlpha;
     const alpha = most * CATHEDRAL.under * (brightness > 1 ? 1 : brightness);
     if (!(alpha > 0)) return;
-    const k = item.size / partRadiusL;
+    const k = item.size / (gold ? partRadiusL : censerRadiusL);
     const turn = turnTicks > 0 ? ((sink.now ?? 0) / turnTicks) * TURN : 0;
     // The smoke always belongs to the rider. Circle x2/y2 carry the displayed
     // mount even on first sight, before shape history can interpolate x/y.
-    sink.picture(CATHEDRAL_SMOKE, item.x2, item.y2, smoke.wL * k, smoke.hL * k, turn, WHITE, alpha, smoke.ax, smoke.ay, false);
+    sink.picture(gold ? CATHEDRAL_SMOKE : CENSER_FRAME, item.x2, item.y2, smoke.wL * k, smoke.hL * k, turn, WHITE, alpha, smoke.ax, smoke.ay, false);
   };
 }
 
@@ -105,7 +110,7 @@ export function cathedralSmoke(book: FrameBook, settings: SettingsOf, partRadius
 export function cathedralStar(book: FrameBook, settings: SettingsOf): WorldPainter {
   return (item: WorldItem, sink: WorldSink): void => {
     if (item.x2 === undefined || item.y2 === undefined) return;
-    if (!book(CATHEDRAL_SMOKE)) return;
+    if (!book(CATHEDRAL_SMOKE) && !book(CENSER_FRAME)) return;
     const half = item.size ?? 0;
     // the knight's end of the box, and the box's whole length along its way
     const rx = 2 * item.x - item.x2, ry = 2 * item.y - item.y2;

@@ -30,7 +30,7 @@ import { screens as BUY_SCREENS } from '../ui/binders/buy_confirm';
 import { hasRule, ruleKey, ruleMoment, stayTicks as ruleStayTicks } from '../ui/binders/land_rules';
 import type { MainView } from '../ui/binders/main_menu';
 import type { ResumeView } from '../ui/binders/resume_panel';
-import { viewOf as loadoutView, type LoadoutView } from '../ui/binders/loadout';
+import { RIDE_OUT, viewOf as loadoutView, type LoadoutView } from '../ui/binders/loadout';
 import type { StableView } from '../ui/binders/stable';
 import { BODY, PORTRAIT } from '../ui/binders/g2/portraits';
 import { screens as REVIVE_SCREENS } from '../ui/binders/revive_prompt';
@@ -1206,6 +1206,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   let edgeCuesNow: { cued: number[]; markers: string[] } = { cued: [], markers: [] };
   let taken: {
     mark: PressTaken; on: LayoutFile; family: Family; level: string;
+    keyboardRideOut?: boolean;
     meter: ReturnType<typeof rideMeter>;
     failedFit?: { shape: string; address: string };
     /** As for pickOrigin, null means a first-ever move. Discarded with this launch. */
@@ -1495,6 +1496,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // The press is marked where its control is one of the marked and the screen it stood on is laid and holds it.
     taken = control !== null && MARKED.includes(control) && laidNow !== null && !stale && takenView(laidNow.laid, control, 0) !== null
       ? { mark: pressTaken(control), on: laidNow.laid, family: laidNow.family, level, meter: rideMeter(kit, list, config.ridePictureBytes) } : null;
+    if (taken && control === RIDE_OUT && lastDevice === 'keys') taken.keyboardRideOut = true;
     // Each asking answers its own press alone (`landAsk`, THE WAY BACK OUT OF THE WAIT below): the press is
     // counted here, in the press, so an answer to an asking before it is none to this one though this one's
     // own asking is still owed.
@@ -1563,8 +1565,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   core.onRun = () => {
     retireTurn();
     const run = core.state()!.run;
-    // A keyboard Restart keeps an active mouse, never the previous view's bearing.
-    voice.begin(keepRestartAim);
+    // Keyboard Retry via Loadout, like Restart, can keep an active pointer.
+    // A mouse click on Ride Out is menu input, not a target in the field.
+    const parked = taken?.keyboardRideOut && lastDevice === 'keys'
+      && facePoint != null && !mouse.out && !mouse.held && !loadingThumbs.size && !touchLanded && !padUsed
+      && core.store.setting(FACE_MODE) === MOUSE_FACE;
+    voice.begin(keepRestartAim || parked);
     pauseAim = undefined;
     resumeMouse = null;
     if (taken && !run.pause && !run.overlay && !run.frozen && !run.end) {
