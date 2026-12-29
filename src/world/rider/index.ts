@@ -669,6 +669,12 @@ export function muzzleOf(key: string): readonly number[] | null {
 // Front edge of the nose or beak on each ride-* key, before atlas trimming.
 // mount_pack.py: 192 px/L about (192,320). Gallop 1–6, halt 1–2, rear 1–2.
 const muzzleKeys = [...RIG.gallop, ...RIG.halt, ...RIG.rear];
+// MU9-2: front shoulder strap on each trimmed Drake cut, in muzzleKeys order.
+// The Destrier's raised wing starts behind the Drake rider's boot.
+const drakeShoulders: readonly (readonly [number, number])[] = [
+  [100, 26], [96, 28], [98, 28], [96, 28], [95, 29], [94, 30],
+  [90, 32], [90, 30], [83, 41], [67, 44],
+];
 // Midpoint between the outer antler tips on the trimmed White Hart cuts.
 // The horse's halo socket crosses the brow behind the rider's sword.
 const hartCrown: Record<string, number> = {
@@ -1433,7 +1439,16 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
       const beat = proof.sweep ?? high;
       const at = high.at[pose.state], stop = high.stop[name], sweep = beat.sweep[pose.state], more = beat.sweepStop[name];
       if (!at || !at[name] || !stop || !sweep || !sweep[name] || !more) return null;
-      const [x, y, rot] = at[name] as [number, number, number];
+      let [x, y, rot] = at[name] as [number, number, number];
+      if (species === 'ride-mount_wingless_drake' && name !== high.ring) {
+        const shoulder = drakeShoulders[muzzleKeys.indexOf(baseKey)];
+        const near = at[high.near];
+        if (shoulder && near) {
+          // Translate both roots together before the sweep and facing flip.
+          x += shoulder[0] / 98.534446 - baseFrame.ax * baseFrame.wL - near[0]!;
+          y += shoulder[1] / 98.534446 - baseFrame.ay * baseFrame.hL - near[1]!;
+        }
+      }
       const [sx, sy, srot] = sweep[name] as [number, number, number];
       const beatX = (sx + more[0]! * lifted) * open, beatY = (sy + more[1]! * lifted) * open, beatRot = (srot + more[2]! * lifted) * open;
       const hart = species === 'ride-mount_ninth';
