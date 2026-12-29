@@ -80,7 +80,7 @@ import { acidLip, hydraRelease, watchFlare } from './boss-la3';
 import { rangedLA4 } from './ranged-la4';
 import { rangedLA5 } from './ranged-la5';
 import { rimeDraw } from './bolt-la5';
-import { rangedLA6 } from './ranged-la6';
+import { citadelSignal, rangedLA6, ruinSupport } from './ranged-la6';
 import { rangedLA7 } from './ranged-la7';
 import { rangedLA8 } from './ranged-la8';
 import { iceTint, noteBody } from './ice';
@@ -447,7 +447,8 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink, a
     // feet instead of flattening and rotating it a second time.
     const landing = 0.35;
     const cut = lord ? finaleCut(baseKey, dead ? 6 : 1 + Math.min(5, Math.floor(Math.max(0, elapsed) / s.finaleStep))) : undefined;
-    const down = !cut && fall >= landing ? frameInfo(baseKey + '_fall') : undefined;
+    // The pennants and pending births snap off on the lethal tick.
+    const down = !cut && (fall >= landing || ruinSupport(item)) ? frameInfo(baseKey + '_fall') : undefined;
     if (cut) {
       // The keys carry the action. No added shake, hit or squash,
       // including under Reduce Motion. The dead item may no longer say phase 3.
@@ -1059,6 +1060,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink, a
       chariotCues(item, sink, x, y, w, h, rot, bend, hitAge / s.flinch);
     if (item.astrolabe || item.card === 'W4') hostRings(item, sink, key, x, y, w, h, rot, bend);
     if (active && item.card === 'W3') hostMace(item, sink, key, x, y, w, h, rot, bend);
+    if (targetable && ruinSupport(item)) citadelSignal(item, sink, key, x, y, w, h, rot, bend);
     // The field painter admits enemy_laN_* only. Use its signed width so the
     // drawn weapon and the attacking hand flip together on a left-facing cut.
     if (regular || reinforcement) {
