@@ -134,6 +134,46 @@ async function sideways(held: boolean) {
   return { c, game, saves, frame, send, point, win, now: () => time };
 }
 
+it('dodges and aims on the first step after touch Resume from a hidden fight', async () => {
+  const { c, game, saves, frame, send, point } = await sideways(false);
+  await saves.retry();
+  await game.draw(); frame();
+  const ride = point('menu.title.ride');
+  send('down', 9, ride); send('up', 9, ride);
+  for (let i = 0; i < handLimit() && (c.state()?.clock.tick ?? 0) < 504; i++) {
+    if (c.asking() || game.world().entering) await game.draw();
+    frame();
+  }
+  const s = c.state()!, rider = s.rider;
+  send('down', 10, [180, 360]); send('move', 10, [258, 360]);
+  send('down', 11, [750, 360]); send('move', 11, [678, 360]);
+  frame();
+  expect([Math.sign(rider.steer.x), rider.faceTold]).toEqual([1, -1]);
+  const before = s.clock.tick;
+  function hide(hidden: boolean) {
+    Object.assign(document, { hidden, visibilityState: hidden ? 'hidden' : 'visible' });
+    document.dispatchEvent(new Event('visibilitychange'));
+  }
+  hide(true);
+  expect(s.run.pause?.stage).toBe('menu');
+  hide(false);
+  await game.draw(); frame();
+  const resume = point('run.pause.resume');
+  const x = rider.pos.x;
+  send('down', 12, resume); send('up', 12, resume);
+  send('down', 10, [180, 360]); send('move', 10, [102, 360]);
+  send('down', 11, [678, 360]); send('move', 11, [750, 360]);
+  for (let i = 0; i < 3; i++) {
+    frame();
+    expect([s.clock.tick, s.run.pause]).toEqual([before + i + 1, null]);
+    expect([Math.sign(rider.steer.x), rider.faceTold]).toEqual([-1, 1]);
+  }
+  expect(rider.pos.x).toBeLessThan(x);
+  send('up', 10, [102, 360]); send('up', 11, [750, 360]);
+  frame();
+  expect([rider.steer.x, rider.faceTold]).toEqual([0, undefined]);
+});
+
 it('aims the first revived Lance from a new drag after Rise, with the riding thumb still down', async () => {
   const { c, game, saves, frame, send, point } = await sideways(true);
   const { firstRideStart } = await import('../../src/sim/index');

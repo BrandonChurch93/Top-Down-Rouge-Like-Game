@@ -1235,6 +1235,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   // Not under a stop and not behind a laying of the window that asks the Pause (`FirstLiveStep`, the bounds).
   // Ahead of it the telling this step used is remembered (rows O4502, O4495; `tellingUsed`).
   core.onStep = (state, events) => {
+    escapeTouch = null; // A Resume that lost its step to another stop cannot arm a later one.
     if (state.run.overlay?.kind !== 'chest') chestAim = null;
     else if (events.some(e => e.type === 'chestOpened'))
       chestAim = aimBeforeLoss === undefined ? facePoint : aimBeforeLoss;
@@ -3166,6 +3167,26 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     return core.state()?.run.pause?.stage === 'menu' && core.screen().id === 'pause';
   }
 
+  // The Resume press and both old thumbs are spent. Only contacts that
+  // began after the press on this very pause may dodge on its closing step.
+  let escapeTouch: { pause: object; ids: Set<number> } | null = null;
+  core.onResumeTouch = () => {
+    const state = core.state();
+    if (!state || !escapeTouch || escapeTouch.pause !== state.run.pause || lastDevice !== 'pointer' || !fingerLast) return;
+    const { ids } = escapeTouch;
+    if (stick.pointer !== null && ids.has(stick.pointer)) {
+      const lean = stick.steer();
+      steerTo(lean.x, lean.y);
+    }
+    const id = thumbs.aims(), thumb = thumbs.aim();
+    if (id !== null && ids.has(id) && thumb) {
+      const facts = { thumb, facing: state.rider.facing, mount: state.rider.pos,
+        stickOn: false, aim: null, mouseOn: false, pointer: null };
+      const way = faceBearing(facts);
+      core.face(faceTold(facts), way?.x, way?.y);
+    }
+  };
+
   // Inputs queue before the step. Check where they actually took us, not just which
   // key was pressed. Motion under Pause belongs to the baseline, never to the drag.
   function watchThumbReturn(held: ThumbReturn): void {
@@ -3984,6 +4005,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       // Where the press caught the slider's knob, read before the press acts (the lead's rule sa99: "a drag moves the value by the knobs travel from where it was caught").
       const caught = grooveAt === null ? 0 : caughtOn(grooveAt, p.x);
       const usedHit = core.act(hit.id, along);
+      if (usedHit === 'input' && hit.id === 'run.pause.resume' && e.pointerType === 'touch') {
+        const run = core.state()?.run;
+        if (run?.pause && !run.overlay && inPauseMenu()) escapeTouch = { pause: run.pause, ids: new Set() };
+      }
       // Collect closes on press. Spend its approach and lift, not the last
       // field aim; the first free move can still turn the very next strike.
       if (usedHit === 'input' && hit.id === 'run.chest.collect' && byMouse && chestAim
@@ -4028,6 +4053,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const win = core.window();
     // A press of the mouse's left button on the field (no control and no list was under it, above) is held to steer.
     if (byMouse && e.button === MOUSE_LEFT) mouse.held = true;
+    if (e.pointerType === 'touch' && under === null && escapeTouch && escapeTouch.pause === core.state()?.run.pause &&
+        inPauseMenu() && !core.ui().controllerLost && !core.steerWaits() && !core.state()?.run.frozen) {
+      escapeTouch.ids.add(e.pointerId);
+      thumbWire.landed(e.pointerId, p.x, p.y, win.height);
+      return;
+    }
     // Collect and Rise can resume combat and fire in the same step.
     // Accept a new aim anchor before that step, never the button contact
     // itself or a replacement for the riding thumb.
@@ -4412,6 +4443,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   });
   /** No key, finger or stick is held any more ("always clear stale input", game-plan/GAME-PLAN-exact-rules.md l.195, I6): no keyup or lift will come for it. */
   const letGo = (): void => {
+    escapeTouch = null;
     pickOrigin = undefined;
     rideContact = null;
     preview = null;
