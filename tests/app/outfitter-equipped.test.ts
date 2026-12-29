@@ -12,6 +12,33 @@ import { MAIN_MENU } from '../../src/ui/binders/title';
 import { ENTER } from '../../src/ui/binders/world_map';
 import { composed, layoutFile, makeCore } from './helpers';
 
+it('keeps the tapped helm ready to equip while the rider equips a second achievement reward', () => {
+  const helm = 'armour_winged_helm', dye = 'dye_galaxy';
+  const account = emptyKept();
+  const rewards = [helm, 'armour_dragonslayer', dye];
+  account.unlocks = { ...account.unlocks, cosmetics: rewards };
+  account.fresh = rewards;
+  const core = makeCore('wide', undefined, undefined, account);
+  core.openScreen('title', 'returning_main');
+  const press = (...ids: string[]) => {
+    for (const id of ids) {
+      expect(composed(core).controls.some(c => c.enabled && c.id === id), id).toBe(true);
+      expect(core.act(id), id).not.toBe('none');
+    }
+  };
+  press(MAIN_MENU, LEVEL_SELECT, ENTER, START, OUTFITTER);
+  expect(core.view()).toMatchObject({ picked: dye });
+  press(tabControl('armour'));
+  expect(core.view()).toMatchObject({ picked: 'armour_dragonslayer' });
+  press(lookControl(helm), tabControl('dyes'));
+  expect(core.view()).toMatchObject({ picked: dye });
+  expect(core.view()).toHaveProperty('worn', {});
+  press(EQUIP, tabControl('armour'));
+  expect(core.view()).toMatchObject({ picked: helm, worn: { dyes: dye } });
+  press(EQUIP, 'back');
+  expect(core.view()).toMatchObject({ look: { Armour: helm, Dyes: dye } });
+});
+
 function plinth(core: ReturnType<typeof makeCore>) {
   const file = (moment: string) => layoutFile('outfitter', moment, core.layout().family);
   const elements = bound('outfitter', file(core.screen().moment!), null, core.ui(), true, file, core.view()).elements;
