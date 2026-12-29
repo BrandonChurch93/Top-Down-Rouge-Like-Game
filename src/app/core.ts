@@ -1374,7 +1374,12 @@ export function createCore(options: CoreOptions): Core {
    * other page's notice composes Take over alone): that offer is this same Export, and it hands the temporary
    * progress, which the save keeps as a code (OWED O2531).
    */
-  const exportOf = (): string | null => (saves === null ? null : readsOnly() ? saves.temporaryExport() : saves.exportCode());
+  const exportOf = (): string | null => {
+    if (saves === null) return null;
+    // A failed takeover read can leave a blank account under the storage
+    // banner. The displaced campaign still belongs to both Export buttons.
+    return saves.temporaryExport() ?? (readsOnly() ? null : saves.exportCode());
+  };
   /**
    * The view of a save this build cannot read is the way still: it stands, or the Delete it opened does. It
    * says its trouble itself and carries no banner; neither does the prompt over it (SCREENS-menus.md l.550:

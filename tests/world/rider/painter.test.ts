@@ -508,7 +508,7 @@ describe('the painter of the knight on the Destrier', () => {
     expect(laid.slice(-5)).toEqual([`flash-${rig.tail[1]}`, `flash-horse-${rig.gallop[0]}`, `flash-${rig.mane[0]}`, `flash-${rig.cape[0]}`, 'flash-knight']);
   });
 
-  it('keeps the white shape whole in the flash as the game lays it (FLASH_LINE), and lays each layer\'s dark edge over its white shape where the painter is made with the line `edge` and the outline stands', () => {
+  it('keeps the seated hit translucent inside the ink and the edge proof opaque', () => {
     expect(FLASH_LINE).toBe('pale');
     const names = (now: number): string[] => {
       const pose = poseAt(item(), now);
@@ -521,8 +521,9 @@ describe('the painter of the knight on the Destrier', () => {
       return s.laid.map((l) => part(l.frame));
     };
     const lit = names(300);
-    // the game's own: the five white shapes last, nothing over them, with the outline or without
-    expect(paint({ flags: FLAG.flash, hitAt: 300 }, 300).map((l) => part(l.frame)).slice(-5)).toEqual(lit);
+    const hit = paint({ flags: FLAG.flash, hitAt: 300 }, 300).slice(-15);
+    expect(hit.map((l) => part(l.frame))).toEqual(lit.flatMap((f) => [f.slice(6), f, edgeOf(f)]));
+    for (const l of hit.filter((l) => part(l.frame).startsWith('flash-'))) expect(l.alpha).toBe(.62);
     // the line `edge`: every white shape with its own edge next over it, in the rig's order
     expect(made({ flags: FLAG.flash, hitAt: 300 }, 300).slice(-10)).toEqual(lit.flatMap((f) => [f, edgeOf(f)]));
     // at the same place, size and turn as the white shape under it

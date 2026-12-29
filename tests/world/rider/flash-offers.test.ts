@@ -96,11 +96,16 @@ describe('two offers of the flash at a hit, a proof page\'s alone', () => {
     }
   });
 
-  it('lays without an offer what it lays with today\'s said as an offer, on every step, under on, reduced and off: the game is as it was', () => {
+  it('retains the original pulse timing, reduced and off, but lets paint through the full hit', () => {
     for (const flags of [FLAG.flash, FLAG.hitTint, 0]) for (const k of [...steps, flash]) {
-      expect(paint(k, k < flash ? flags : 0, { flash: today }), `${flags} ${k}`).toEqual(paint(k, k < flash ? flags : 0));
+      const old = paint(k, k < flash ? flags : 0, { flash: today });
+      const live = paint(k, k < flash ? flags : 0);
+      if (flags === FLAG.flash && k < flash) {
+        expect(shapes(live)).toEqual(shapes(old).map(l => ({ ...l, alpha: .62 })));
+        expect(edges(live)).toEqual(edges(old));
+      } else expect(live).toEqual(old);
     }
-    expect(shapes(paint(0, FLAG.flash)).every((l) => l.alpha === 1)).toBe(true);
+    expect(shapes(paint(0, FLAG.flash)).length).toBeGreaterThan(0);
     expect(shapes(paint(0, FLAG.hitTint)).every((l) => l.alpha === cap)).toBe(true);
   });
 
