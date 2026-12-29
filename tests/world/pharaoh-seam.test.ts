@@ -1,6 +1,8 @@
 import { expect, it } from 'vitest';
 import type { WorldItem, WorldSink } from '../../src/contracts/world';
 import { SceneModel } from '../../src/scenes/level/model';
+import { asWorldItem } from '../../src/scenes/level/kinds';
+import { strikesNow } from '../../src/world/marks/paint';
 import { paintPharaohSeam } from '../../src/world/bodies/pharaoh-seam';
 import { FLAG } from '../../src/world/sheets/words';
 import { enter, lordFixture, tick, toPhase } from '../sim/boss/lords/helpers';
@@ -23,6 +25,7 @@ it('keeps the D3 crown on the moving seam until the first live column, not the s
     scene.tick(state, ctx.takeEvents());
     const list = scene.list(state, .5);
     const row = list.find(x => x.kind === 'enemy' && x.id === body.id)!;
+    const mouth = list.find(x => x.kind === 'hazard' && x.id === ring.id && !x.edges && !x.line);
     const key = 'field-la4/' + row.look + '_phase2_' + row.state;
     const pictures: Parameters<WorldSink['picture']>[] = [];
     const sink: WorldSink = {
@@ -36,6 +39,10 @@ it('keeps the D3 crown on the moving seam until the first live column, not the s
       break;
     }
     if (ring.phase === 'live') {
+      if (!live) {
+        expect(mouth!.liveAt).toBe(now);
+        expect(strikesNow(asWorldItem(mouth!), sink)).toBe(true);
+      }
       expect(paint(row)).toBe(false);
       expect(pictures).toHaveLength(0);
       expect(row.x).toBeCloseTo(ring.shape.x);
@@ -56,6 +63,7 @@ it('keeps the D3 crown on the moving seam until the first live column, not the s
         trail = true;
       }
       if (row.state === 'strike') {
+        expect(mouth!.t).toBeLessThan(1);
         expect(cut).toBeGreaterThan(.6);
         if (!buried) {
           const lip = pictures.find(p => p[0] === 'floor-la4/wind_0')!;
