@@ -3,6 +3,8 @@ import { controlId } from '../ui/compose';
 import type { Bindings } from '../ui/binders/remap_keys';
 import { START, sealControl } from '../ui/binders/land_view';
 import { RIDE_OUT } from '../ui/binders/loadout';
+import { BUY as FORGE_BUY } from '../ui/binders/upgrades';
+import { CANCEL } from '../ui/binders/buy_confirm';
 import { fixedPlaces, ownButtons, padCap } from './inputs/gamepad';
 import { ROW, TURN_WAYS } from './inputs/keyboard';
 
@@ -14,13 +16,32 @@ export function rideCaps(file: LayoutFile, screen: string, keys: Bindings, focus
   const enter = padCap(confirm, family), leave = padCap(back, family);
   const finale = screen === 'campaign_ending' || screen === 'credits';
   const loot = screen === 'chest' || screen === 'evolve_fuse_choice' || screen === 'evolution' || screen === 'fusion';
-  const result = screen === 'victory' || screen === 'defeat' || finale || loot;
+  const forge = screen === 'upgrades' || screen === 'buy_confirm';
+  const result = screen === 'victory' || screen === 'defeat' || finale || loot || forge;
   // The Results rivets and action lettering stay the same size at every text scale.
   const side = result ? 36 : 36 * file.text_scale;
   const face = (text: string, x: number, y: number): LayoutElement => ({
     name: 'cap ' + text, box: [x, y, side, side], part: 'key.square', style: 'small_bold', text, size: 26, scales: !result,
   });
   if (result) {
+    if (forge) {
+      // Confirm on the selected rank invokes the detail pane's Buy, not another row selection.
+      const prompt = screen === 'buy_confirm';
+      const selected = !prompt && file.elements.some(el => el.role === 'row' && el.state === 'selected' && el.control === focus);
+      const action = selected ? FORGE_BUY : focus;
+      const elements = file.elements.map(el => {
+        if (!el.box || el.hidden || el.off || el.state === 'disabled') return el;
+        const id = controlId(el, 0);
+        const back = prompt ? id === CANCEL : id === 'back';
+        const active = id === action && (el.role === 'primary' || el.role === 'secondary' || back);
+        if (!back && !active) return el;
+        const children = [...(el.children ?? [])];
+        if (active && enter) children.push(face(enter, -3, -3));
+        if (back && leave) children.push(face(leave, el.box[2]! - side + 3, el.box[3]! - side + 3));
+        return { ...el, children };
+      });
+      return { ...file, elements };
+    }
     if (loot) {
       // Confirm follows the selection, not the gold plate. Redraw also has a direct shortcut.
       const redraw = (keys.controller?.[ROW.reroll] ?? ownButtons(family)[ROW.reroll])?.[0];
