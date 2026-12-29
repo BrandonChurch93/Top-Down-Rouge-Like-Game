@@ -244,9 +244,9 @@ function interior(file: LayoutFile, state: State, card: HandCard, row: Part, pan
       below(el);
     }
   }
-  const partner = partnerLine(kind, item);
+  const partner = partnerLine(kind, item, state.build);
   if (partner) {
-    const ids = partnerItems(kind, item);
+    const ids = partnerItems(kind, item, state.build);
     if (!portrait || !ids.length) return null;
     const evo = label(file, note, 'bay evo', key('run.card.partner_evo'), inner, true);
     if (!evo) return null;

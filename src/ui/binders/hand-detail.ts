@@ -322,7 +322,7 @@ function saysOf(p: Patterns, text: LayoutElement, name: string, c: HandCard, tol
   const element = c.kind === 'weapon' && c.item !== null ? factsOf(c.item)?.element : undefined;
   // The stage's id is the door's to tell (`MountTold.id`, "the id its card's text keys hold"): none is worked out here.
   const stage = told.mount === null || !hasWords(stageName(told.mount.id)) ? undefined : told.mount.id;
-  const partner = partnerLine(c.kind, c.item);
+  const partner = partnerLine(c.kind, c.item, state.build);
   const rank = p.rank ?? (whole ? undefined : text);
   const kind = p.kind ?? (whole ? undefined : text);
   return [

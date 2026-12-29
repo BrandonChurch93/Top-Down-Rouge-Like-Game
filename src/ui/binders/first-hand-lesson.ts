@@ -460,7 +460,7 @@ function holdsBodies(rows: LayoutElement[], offers: readonly HandCard[], file: L
         || !kids.some(k => k.name.endsWith(' art') && k.picture) || !kids.some(k => k.name.startsWith('badge '))
         || !kids.some(k => k.name.endsWith(' rank words')) || !kids.some(k => k.name.endsWith(' rank') && k.children?.length)) return false;
     const lines = bodyLines(offer.kind, offer.item, offer.rank, state.meta.level.land);
-    const last = partnerLine(offer.kind, offer.item);
+    const last = partnerLine(offer.kind, offer.item, state.build);
     if (!lines.length || !last) return false;
     const mount = cardTold(state, offer).mount;
     const first = lower.includes(stage) ? stage : foot;

@@ -45,7 +45,7 @@ function offer(state: State, card: HandCard) {
   };
   return {
     card: { ...card }, land, loan, told, badges, kindKey, effect, mount,
-    partners: partnerItems(kind, item), partner: partnerLine(kind, item),
+    partners: partnerItems(kind, item, state.build), partner: partnerLine(kind, item, state.build),
     rankWord: item === null ? null : isNew ? line('run.card.rank_new') : line('run.card.rank_change', { from: rank - 1, to: rank }),
     element: element === undefined ? null : line('card.element.' + element.toLowerCase()),
     body,

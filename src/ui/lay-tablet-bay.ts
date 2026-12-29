@@ -65,7 +65,7 @@ function bayStrip(source: LayoutFile, state: State, ui: RunUiFacts, x: number, y
     if (element !== undefined) head.push(key('card.element.' + element.toLowerCase()));
     body.push(...bodyLines(kind, item, rank, state.meta.level.land, state.build.derived.goldMult, state.gold.collected));
     if (!body.length) return null;
-    const partner = partnerLine(kind, item), mount = cardTold(state, card).mount;
+    const partner = partnerLine(kind, item, state.build), mount = cardTold(state, card).mount;
     if (mount) {
       // Two rows between lesson and tags, starting beyond the last HUD
       // slot. The stage word stands directly above its name. Give all

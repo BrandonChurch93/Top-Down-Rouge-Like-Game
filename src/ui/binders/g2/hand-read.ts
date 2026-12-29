@@ -53,7 +53,7 @@ function offer(state: State, card: HandCard): Group[] {
     key('card.mutation.' + mount.id + '.name', true),
     key('card.mutation.' + mount.id + '.line'),
   ]);
-  const partner = partnerLine(kind, item);
+  const partner = partnerLine(kind, item, state.build);
   if (partner) fields.push([{ text_key: partner.key, vars: partner.vars, accent: true }]);
   return fields;
 }
