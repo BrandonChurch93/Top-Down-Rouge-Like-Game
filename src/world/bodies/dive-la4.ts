@@ -33,6 +33,14 @@ function smooth(t: number): number {
 
 export function diveBendLA4(item: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
+  if (key === 'field-la4/enemy_la4_dune_wyrmling' && item.form === 'regular' &&
+      item.card === 'Erupt, Burrower' && item.state === 'strike' && item.deadAt === undefined &&
+      !(item.flags & (FLAG.untargetable | FLAG.stunned | FLAG.leaving)) && Math.abs(Math.sin(item.angle)) > .99) {
+    // On the standing cut, hold the nose (178,45) over the vertical
+    // fissure as the body stretches up. Leave the foreclaws planted.
+    const brow = h * (1 - 45/192);
+    return { from: -.24*h, to: -brow, dx: -brow*Math.sin(rot) - w*20/186, dy: 0 };
+  }
   if (key === 'field-la4/enemy_la4_dune_scorpion' && item.form === 'regular' &&
       item.card === 'Ram, Telegraphed Charger' && (item.state === 'tell' || item.state === 'strike') &&
       Math.abs(Math.sin(item.angle)) > .99) {
