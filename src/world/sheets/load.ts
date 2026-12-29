@@ -455,9 +455,30 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
   };
   const handoff = handoffs.get(source);
   handoffs.delete(source);
+  // A silent starter effect must not hold Ride for Pixi's two-minute
+  // backstop. Watch actual stream progress; a failed group is retried
+  // on the first live step via the normal loader at a fresh URL.
+  const watchEffects = starter && pack === 'common' && import.meta.env?.LOCAL_PLAY &&
+    !onLoopback() && typeof createImageBitmap === 'function';
   const sheetOf = (i: number): Promise<Texture> => {
     const url = urls[i]!;
     const attempt = retries.get(url) ?? 0;
+    const group = json.sheets[i]!.group;
+    if (watchEffects && !attempt && group?.startsWith('fx-') && first.includes(group)) {
+      return download(url, answer => {
+        if (!answer.ok) throw new Error(`The sheet ${url} did not load (${answer.status}).`);
+        return answer.blob();
+      }).then(bytes => {
+        const pending = decode(i, bytes);
+        const until = performance.now() + QUIET_MS;
+        return bounded(pending, () => {
+          void pending.then(sheet => unload(i, sheet), () => {});
+        }, () => until);
+      }).catch(error => {
+        if (!retries.has(url)) retries.set(url, 1);
+        throw error;
+      });
+    }
     const warm = handoff?.get(url);
     if (warm && !attempt) {
       handoff?.delete(url);
