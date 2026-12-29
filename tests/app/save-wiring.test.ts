@@ -55,6 +55,27 @@ function endByPause(core: Core): State {
 }
 
 describe('a ride of the profile', () => {
+  it('captures live play before the next step even while the checkpoint write is queued', async () => {
+    const map = new Map<string, string>();
+    const { core, saves } = await page(map, true);
+    core.act('menu.title.ride');
+    await settled(saves);
+    const state = core.state()!;
+    const limit = core.data.number('run_checkpoint_s') * core.data.stepHz * 2;
+    for (let i = 0; i < limit && state.log.checkpoints.at(-1)?.why !== 'livePlay'; i++) core.step();
+    expect(state.log.checkpoints.at(-1)?.why).toBe('livePlay');
+    const atSave = JSON.stringify(state);
+    core.step();
+    expect(JSON.stringify(state)).not.toBe(atSave);
+    await settled(saves);
+    const { run } = await createSaves({ door: memoryDoor(new Map(map)) }).open();
+    expect(run.kind).toBe('ready');
+    if (run.kind === 'ready') {
+      expect(run.why).toBe('livePlay');
+      expect(JSON.stringify(run.state) === atSave).toBe(true);
+    }
+  });
+
   it('begun at the Title, it is counted and kept; a page opened on the store mid-ride finds it; the checkpoints of the rules move it on', async () => {
     const map = new Map<string, string>();
     const { saves, core } = await page(map);

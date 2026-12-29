@@ -268,7 +268,7 @@ export interface Saves {
    * begun, settled or discarded holds no count; a ride read from the store holds its record's until told another.
    */
   counted(tallies: RideTallies, revealedLoan?: boolean): void;
-  /** Keep the rules' state of a checkpoint (the rules' Sim.saved()), with the reason the rules gave. */
+  /** Capture the checkpoint synchronously; the caller may advance the state before the write completes. */
   checkpoint(state: State, why: string): Promise<Saved>;
   /**
    * The checkpoint of a page that goes out of sight or away (kit/addenda/015-the-save-at-the-hiding.md,
