@@ -54,7 +54,7 @@ import { CLOCKWISE, firstHit, leftOf, rightOf, solidGap } from '../contract/inde
 import { sayBeat, sayMoment } from './beats';
 import { angleTo, dist, entryKeyBegins, footingOf, laySignOwn, namedOrNull, noRound, roundSolids, signOwn, unitOf } from './role';
 import type { Ring, Signature } from './role';
-import { runnerOwn } from './runner';
+import { runnerKit, runnerOwn } from './runner';
 import type { RunnerSeams } from './runner';
 
 /** The key of fight.own this signature keeps its state under. */
@@ -93,6 +93,8 @@ export type RailsOwn = {
   leg: Leg | null;
   /** The branch the glint shows: the leg it will take at the junction ahead; null until it is lit (l.198). */
   glint: Leg | null;
+  /** Distance to the junction when the branch locked, for the travelling highlight. */
+  glintReach?: number;
   /** The strides it has ridden on the inner rail in this visit (l.199); nought on every other rail and off them. */
   visit: number;
   /** True from the tick the role was told it tips in this visit until the visit's end. */
@@ -364,11 +366,26 @@ function onLeg(ring: Ring, rails: { outer: number; inner: number }, leg: Leg, p:
   return Math.abs(out - r) <= SAME && r >= rails.inner - SAME && r <= rails.outer + SAME;
 }
 
+/** Distance in the next warning window. Today's stride has already consumed a burst tick.
+ * Use the leg just entered, not the pace that carried the wheels into the junction. */
+function glintDistance(ctx: Ctx, fight: BossFight, leg: Leg, land: number, ticks: number): number {
+  if (leg.rail === 'inner') {
+    return ctx.data.number('speed_walk') * ctx.data.number('knight_ride_speed_L_s') * ticks / ctx.data.stepHz;
+  }
+  const kit = runnerKit(ctx.data, land);
+  const run = runnerOwn(fight);
+  const until = ctx.ticks(kit.burstEveryS) - run.sinceBurst;
+  const sprint = Math.min(ticks, Math.max(0, run.burstLeft - 1)) +
+    Math.min(ctx.ticks(kit.burstS), Math.max(0, ticks - until + 1));
+  return (kit.runLs * (ticks - sprint) + kit.sprintLs * sprint) / ctx.data.stepHz;
+}
+
 /** It is off the rails: it holds no leg and no glint, and its visit to the inner rail is over. */
 function leave(own: RailsOwn): void {
   own.on = false;
   own.leg = null;
   own.glint = null;
+  delete own.glintReach;
   own.visit = 0;
   own.up = false;
 }
@@ -438,7 +455,7 @@ export function rails(): Signature<RunnerSeams> {
        * glint showed, and rides the rest of the stride along it.
        * PICK (l.198 "One second before each junction" with a pace that a burst or a slow changes): the glint
        * is lit on the first tick the way left to the junction is no more than it rides in
-       * `chariot.glint_s` at that tick's stride; a leg shorter than that is lit as it is entered. The branch
+       * `chariot.glint_s` including scheduled bursts at the current slow; a shorter leg lights on entry. The branch
        * is chosen then, against where the knight is then, and never again ("the glint never lies").
        */
       stride(state, ctx, fight, body, from, stride) {
@@ -503,12 +520,15 @@ export function rails(): Signature<RunnerSeams> {
           left = Math.max(0, left - way);
           leg = next;
           own.glint = null;
+          delete own.glintReach;
         }
         own.leg = leg;
         if (leg.rail === 'inner') own.visit += 1;
         // The glint (l.198).
-        if (own.glint === null && leftOn(ring, numbers, leg, p) <= stride * ctx.ticks(numbers.glintS)) {
+        if (own.glint === null && leftOn(ring, numbers, leg, p) <=
+            glintDistance(ctx, fight, leg, state.meta.level.land, ctx.ticks(numbers.glintS)) * body.slowMult + SAME) {
           const end = endOf(ring, numbers, leg);
+          own.glintReach = dist(p, end);
           own.glint = away(end, rider, branchesAt(leg, end.point, open));
           // "junction_glint; warning (tell) of Rails" (the cue B404): the tick the glint is lit. The glint is
           // no hazard, so the tell is said here, with no hazard and no class (it hurts nothing), at the
