@@ -1792,6 +1792,9 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
         return;
       }
       bt.stand(state, ctx, fight, mine, struck.openS, null, bt.cut(state, ctx, fight, mine), true);
+      // The slab grounds the Wyrm only for this stand. A cancelled Swoop
+      // skips the perch, so the stand itself must lift it before pursuit.
+      if (own.inter) own.inter.ground = true;
     },
 
     /**
