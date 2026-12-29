@@ -2,11 +2,37 @@ import { expect, it } from 'vitest';
 import { ticksOf } from '../../../src/sim/contract/ticks';
 import { bendWeight } from '../../../src/scenes/level/bend';
 import { SceneModel } from '../../../src/scenes/level/model';
-import { archonAttack, firstLightBend } from '../../../src/world/bodies/archon-attack';
+import { archonAttack, firstLightBend, terraceWings } from '../../../src/world/bodies/archon-attack';
 import { lordHitLA8 } from '../../../src/world/bodies/lord-hit-la8';
 import { FLAG } from '../../../src/world/sheets/words';
 import { at, enter, events, hazards, lordFixture, rideTo, tick, toPhase, until, untilStep } from '../../sim/boss/lords/helpers';
 import { item, recorder } from '../marks/raster';
+
+it('lands both Terrace wings on a first-tick rim hit without advertising a spent wing in recovery', () => {
+  const f = lordFixture({ land: 8, rider: true }), scene = new SceneModel();
+  const actor = enter(f), ring = f.state.boss!.ring!;
+  rideTo(f, at(ring, 0, 7.5));
+  toPhase(f, 3);
+  untilStep(f, 'tell', 'R8');
+  const mark = hazards(f).find(h => h.card === 'R8' && h.own['dotted'])!;
+  if (mark.shape.kind !== 'sector') throw Error('Expected the dotted sector');
+  rideTo(f, at(ring, mark.shape.dir, 7.5));
+  untilStep(f, 'strike', 'R8');
+  expect(events(f, 'riderHit')).toContainEqual(expect.objectContaining({ attack: 'A Terrace Apart', tick: mark.liveAt }));
+  const base = 'field-la8/enemy_la8_the_dawn_archon_phase3';
+  function cuts() {
+    scene.tick(f.state, []);
+    const body = scene.list(f.state, 1).find(o => o.kind === 'enemy' && o.id === actor.id)!;
+    const sink = recorder(0, f.state.clock.tick).sink;
+    const names: string[] = [];
+    terraceWings(body, { ...sink, part: key => { names.push(key); } },
+      body.state === 'strike' ? base+'_strike' : base, 0, 0, 397/261, 1, 0, 0xffffff, 1);
+    return names;
+  }
+  expect(cuts()).toEqual([base, base+'_strike', base+'_strike']);
+  untilStep(f, 'recovery', 'R8');
+  expect(cuts()).toEqual([]);
+});
 
 it('ends both First Light stamps when the first pair consumes the one hit', () => {
   const f = lordFixture({ land: 8, rider: true }), scene = new SceneModel();

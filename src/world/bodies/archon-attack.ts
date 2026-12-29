@@ -57,11 +57,17 @@ export function terraceWings(it: WorldItem, sink: WorldSink & Pick<PictureSink, 
   const base = 'field-la8/enemy_la8_the_dawn_archon_phase3';
   const lift = it.state === 'recovery', axis = it.terraceBearing;
   const strike = base + '_strike';
-  if (!sink.part || axis === undefined || it.deadAt !== undefined || it.flags & (FLAG.stunned | FLAG.leaving) ||
+  if (!sink.part || it.deadAt !== undefined || it.flags & (FLAG.stunned | FLAG.leaving) ||
       (!lift && it.state !== 'strike') || (key !== strike && !(lift && key === base))) return false;
-  const across = Math.cos(axis);
-  const held = Math.abs(across) < .001 ? -Math.sign(Math.sin(axis)) : Math.sign(w)*Math.sign(across);
-  const raiseLeft = lift && held > 0;
+  // A hit can spend both sectors before the first strike picture. Both
+  // tips still land; only the asymmetric recovery needs a surviving side.
+  let raiseLeft = false;
+  if (lift) {
+    if (axis === undefined) return false;
+    const across = Math.cos(axis);
+    const held = Math.abs(across) < .001 ? -Math.sign(Math.sin(axis)) : Math.sign(w)*Math.sign(across);
+    raiseLeft = held > 0;
+  }
   // Mirror about the breastplate. Use the same row bend on both
   // flights so the spear lean cannot pull one tip through the floor.
   const mx = x - 8/397*w*Math.cos(rot), my = y - 8/397*w*Math.sin(rot);
