@@ -1,5 +1,6 @@
 import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
 import { FLAG } from '../sheets/words';
+import { frameInfo } from '../sheets/pack';
 
 const knight = 'field-la7/enemy_la7_blackthorn_knight';
 const chalk = 'field-la7-tough/enemy_la7_blackthorn_knight';
@@ -27,6 +28,10 @@ function giantSlab(item: WorldItem, p: number, w: number, h: number, rot: number
     lift = slam ? -.025 * (1 - rise) : -.035 * Math.sin(Math.PI * p);
   } else return;
 
+  return standingSlab(item, reach, lift, w, h, rot);
+}
+
+function standingSlab(item: WorldItem, reach: number, lift: number, w: number, h: number, rot: number): PictureBend {
   // Remove the generic field lean at the lower spiral (125,94) of
   // the 192 × 175 painting. The front stays locked, even at a vertical
   // aim where the rider can cross behind during the rear-only opening.
@@ -38,7 +43,7 @@ function giantSlab(item: WorldItem, p: number, w: number, h: number, rot: number
   for (const py of [0, 24, 65, 94, 110, 145, 175]) {
     for (const px of [0, 44, 76, 104, 125, 141, 192]) {
       const slab = ease((px - 44)/60);
-      const weight = slab * (1 - ease((py - 110)/35));
+      const weight = slab * (item.form === 'regular' ? 1 - ease((py - 94)/65) : 1 - ease((py - 110)/35));
       points.push({ u: px/192, v: py/175,
         du: weight * (dx*c + dy*s)/w, dv: weight * (dy*c - dx*s)/h });
     }
@@ -56,6 +61,17 @@ export function shoveBendLA7(item: WorldItem, sink: WorldSink, key: string,
     return giantSlab(item, p, w, h, rot);
   if (item.form !== 'regular' && !(item.form === 'helper' && item.fieldRecruit)) return;
   if (item.card !== 'Shield Shove, Heavy Shieldbearer') return;
+  if (item.form === 'regular' && key === knight && w && h) {
+    if (item.state === 'tell')
+      return standingSlab(item, -.09 * ease(p/.66), -.05 * Math.sin(Math.PI * ease(p/.66)), w, h, rot);
+    if (item.state === 'strike')
+      return standingSlab(item, .12 + .04 * Math.sin(Math.PI*p), 0, w, h, rot);
+    if (item.state === 'recover' && !frameInfo(knight + '_strike')) {
+      // Guard is already gone: hang the rim below the strike before drawing it back.
+      const out = 1 - ease((p-.4)/.6);
+      return standingSlab(item, .07*out, -.125*out, w, h, rot);
+    }
+  }
   const base = key.startsWith(chalk) ? chalk : knight;
   let reach: number, drop: number, lowerRim = 0, tilt = 0, lag = 0;
   if (item.state === 'tell' && key === base + '_tell') {
