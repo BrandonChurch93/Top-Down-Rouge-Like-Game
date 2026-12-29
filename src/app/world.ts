@@ -65,6 +65,7 @@ export interface WorldDoor {
    * (src/app/rest-word.ts). Absent on a door without stages: nothing is called then.
    */
   tend?(level: string, state: State, atRest?: boolean): readonly Texture[];
+  cancelPending?(level: string): void;
   leave(level: string): void;
   /** One line a failed load; empty where all stands. */
   faults(): readonly string[];
@@ -696,7 +697,7 @@ export class WorldBoot {
   }
 
   /**
-   * Escape leaves the load running. RIDE again can join either enter. Only the owner of that exact
+   * Unless explicitly detached, RIDE again can join either enter. Only the owner of that exact
    * enter may read the missing packs or leave them: even the same level may have been entered anew.
    */
   private checkLand(level: string, opening: boolean, start?: RunStart) {
@@ -761,6 +762,15 @@ export class WorldBoot {
     } finally {
       this.asks -= 1;
     }
+  }
+
+  /** Back during entry: don't join an abandoned land or earned-mount wait.
+   * The entry identity checks in enter/checkLand reject a late answer from the old press. */
+  cancelPending(level: string): void {
+    if (!this.door.cancelPending || this.level !== level || this.entered || !this.checking) return;
+    this.waiting = null;
+    this.checking = null;
+    this.door.cancelPending(level);
   }
 
   /** The level ended and no other stands: its pictures are freed. Safe where nothing was entered, and nothing while a land is asked for. */

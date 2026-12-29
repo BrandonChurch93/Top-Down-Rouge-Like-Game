@@ -1547,7 +1547,14 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     };
     if (driven) ask(); else landOwed = { ask, after: painted };
   };
-  if (dev.standIns !== true) core.onLandAsk = asksLand;
+  if (dev.standIns !== true) {
+    core.onLandAsk = asksLand;
+    if (!driven) core.onLandCancel = level => {
+      landAsk++;
+      landOwed = null;
+      world.cancelPending(level);
+    };
+  }
   // THE PLATE OF A SCREEN WHOSE FILES DID NOT COME, ITS TRY AGAIN (row O1494 (C); src/app/core.ts `formAnswer`):
   // a press of the player, so the clocks of the failed files are not waited for (src/app/forms.ts `again`); the
   // screen's next laying asks for them at once, and raises the plate again where they fail again.
