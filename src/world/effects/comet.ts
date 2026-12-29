@@ -41,6 +41,7 @@
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { settingNumber } from '../../data/index';
 import { ticksOf } from '../../sim/contract/ticks';
+import { flailHand } from '../rider';
 import { FIREBALL, FIREBALL_PART, FIREBALL_PART_SETTING, fireballBlast } from './open';
 import { flailLinks, FLAIL_PART } from './starters';
 import type { FrameBook, SettingsOf } from './steel';
@@ -106,6 +107,27 @@ export function isCometBall(item: WorldItem, facts: CometFacts): boolean {
   return item.shape === 'circle' && item.size < facts.blastRadiusL;
 }
 
+// Without the Flail sheet the rider cannot draw the inner pass either.
+// Bridge the whole distance with the resident metal links, including when
+// the Comet's own socket returns before its chain.
+function residentLinks(item: WorldItem, sink: WorldSink, book: FrameBook, angle: number, socket: boolean): void {
+  const link = 'fx-chime/chime';
+  if (!book(link)) return;
+  const carry = item.flailRider && book('rider/knight-spiked_flail');
+  const hand = item.flailRider && carry && flailHand(item.flailRider, sink, carry);
+  const x = hand?.x ?? item.x2, y = hand?.y ?? item.y2, r = item.size;
+  const dx = item.x - x - (socket ? r * Math.cos(angle) : 0);
+  const dy = item.y - y - (socket ? r * Math.sin(angle) : 0);
+  const length = Math.hypot(dx, dy) - (socket ? 0 : .8 * r);
+  if (!(length > 0)) return;
+  const turn = Math.atan2(dy, dx), count = Math.ceil(length / (.75 * r)), step = length / count;
+  for (let i = 0; i < count; i++) {
+    const at = (i + .5) * step;
+    sink.picture(link, x + at * Math.cos(turn), y + at * Math.sin(turn), step, (i % 2 ? .24 : .34) * r,
+      turn, 0xd9edff, 1, .5, .5, false);
+  }
+}
+
 /**
  * The painter of the look: the ball's circle to the comet, every other circle to `blast` (the Fireball's own
  * painters, as the look `fireball` is laid: weapons.ts).
@@ -138,6 +160,7 @@ export function cometFlail(book: FrameBook, settings: SettingsOf, facts: CometFa
       const fire = book(key);
       if (!fire || !(fire.hL > 0)) return;
       if (chain && reach > 0) flailLinks(item, sink, book, chain, reach, angle, item.size / facts.ballRadiusL, 1);
+      else if (reach > 0) residentLinks(item, sink, book, angle, false);
       const diameter = 2 * item.size;
       sink.picture(key, item.x, item.y, diameter * fire.wL / fire.hL, diameter,
         angle + TURN / 4, WHITE, 1, fire.ax, fire.ay, false);
@@ -171,7 +194,7 @@ export function cometFlail(book: FrameBook, settings: SettingsOf, facts: CometFa
     }
     if (chain && reach > 0) {
       flailLinks(item, sink, book, chain, reach, angle, item.size / facts.ballRadiusL, 1);
-    }
+    } else if (reach > 0) residentLinks(item, sink, book, angle, true);
     if (brightness > 0) sink.picture(COMET_WREATH, item.x, item.y, wreath.wL * k, wreath.hL * k, angle, WHITE, brightness, wreath.ax, wreath.ay, false);
     sink.picture(COMET_BALL, item.x, item.y, ball.wL * k, ball.hL * k, angle, WHITE, 1, ball.ax, ball.ay, false);
   };
