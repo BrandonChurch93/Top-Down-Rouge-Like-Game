@@ -4,6 +4,7 @@ import { ticksOf } from '../../sim/contract/ticks';
 import { REDUCE_MOTION_BIT, type PaintNumbers } from './numbers';
 import type { Widths } from './paint';
 import type { Card } from './shapes';
+import { litanyRim } from './tell-a5';
 
 const litany = 'A5. Ember Litany, The Ashen Monarch';
 const ink = 0x181315, iron = 0x554741, brass = 0xad8056, coal = 0xe99448;
@@ -17,6 +18,11 @@ export function cindersStrike(it: WorldItem, card: Card, sink: WorldSink, n: Pai
   if (!(censer || it.card === 'A5') || !(it.strikeBeat === 1 || (!censer && it.strikeBeat === 2))) return;
   const delay = it.strikeBeat === 2 ? ticksOf(lordNumber(litany, 'secondOn_s')) : 0;
   const age = sink.now - it.liveAt - delay;
+  // The short spray ends independently of the one disk carried into A4.
+  if (!censer && it.strikeBeat === 2 && it.lingeringSector && age >= 0 &&
+      it.endAt !== undefined && sink.now < it.endAt) {
+    litanyRim(sink, card.x, card.y, card.r + n.outsetL - w.dark - w.pale, n, w);
+  }
   const span = ticksOf(censer ? lordNumber('A6. Hung Chain, The Ashen Monarch', 'diskOff_s')
     : lordNumber(litany, 'firstOff_s'));
   if (!(age >= 0 && age < span)) return;
