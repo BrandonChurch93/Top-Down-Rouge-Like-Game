@@ -5,7 +5,7 @@ import '../ui/fit/limit-loop';
 import { expect, it, vi } from 'vitest';
 import { createSaves, memoryDoor } from '../../src/app/save/index';
 import type { Composed, Item } from '../../src/ui/compose';
-import { MOUSE_MODE } from '../../src/app/inputs/mouse';
+import { MOUSE_HOLD, MOUSE_MODE, MOUSE_STEER } from '../../src/app/inputs/mouse';
 import { COMMITTED_FAULTS } from '../../src/ui/kit-register';
 import { handLimit, SEED } from './helpers';
 import { FIRST_CARD, CARD_TOOLS } from '../../src/ui/binders/teach_captions';
@@ -75,6 +75,9 @@ it('takes the first free move after Enter on Rise Again with A held', () => ride
 
 it('takes the first free mouse move after Collect on the closing tick with A held', () => ride('collect'));
 it('takes the first free mouse move after keyboard Collect without a click', () => ride('claim'));
+it('steers on a fresh drag from the closing Collect button', () => ride('steerCollect'));
+it('steers on a fresh drag from the closing Rise Again button', () => ride('steerRise'));
+it('steers on a fresh drag from the chosen card before its flight', () => ride('steerPick'));
 
 it('lifts the painted Hold icon and lowers it on cancel without moving the target', () => ride('tool'));
 
@@ -86,7 +89,7 @@ it('previews a mouse move during Reroll when the new hand unlocks without pickin
 
 it('cancels a drag off Reroll and leaves the held card playable after a fresh redraw', () => ride('drag'));
 
-async function ride(bare: boolean | 'resume' | 'escape' | 'confirm' | 'rise' | 'raise' | 'collect' | 'claim' | 'tool' | 'redraw' | 'banish' | 'hover' | 'drag') {
+async function ride(bare: boolean | 'resume' | 'escape' | 'confirm' | 'rise' | 'raise' | 'collect' | 'claim' | 'tool' | 'redraw' | 'banish' | 'hover' | 'drag' | 'steerCollect' | 'steerRise' | 'steerPick') {
   const [width, height, pct] = typeof bare === 'string' ? [1440, 810, 100] as const : [960, 540, 150] as const;
   expect(COMMITTED_FAULTS).toEqual([]);
   vi.stubGlobal('navigator', { userAgent: '' });
@@ -106,7 +109,7 @@ async function ride(bare: boolean | 'resume' | 'escape' | 'confirm' | 'rise' | '
   vi.stubGlobal('cancelAnimationFrame', () => {});
   const saves = createSaves({ door: memoryDoor(new Map()) });
   await saves.open();
-  if (bare === 'rise' || bare === 'raise') await saves.changeAccount(a => { a.purchases.push(reviveSingle()); });
+  if (bare === 'rise' || bare === 'raise' || bare === 'steerRise') await saves.changeAccount(a => { a.purchases.push(reviveSingle()); });
   const game = createAppGame({ canvas: canvas as unknown as HTMLCanvasElement, drive: 'clock' }, saves);
   await game.ready;
   const c = game.core;
@@ -128,24 +131,53 @@ async function ride(bare: boolean | 'resume' | 'escape' | 'confirm' | 'rise' | '
     expect(c.halted()).toBe(false);
     return e.defaultPrevented;
   };
+  const freshDrag = (x: number, y: number) => {
+    const s = c.state()!, before = s.clock.tick;
+    pointer('down', x, y);
+    pointer('move', 1169, 340, true);
+    for (let n = 0; n < handLimit() && s.clock.tick === before; n++) frame();
+    expect([s.run.overlay, s.clock.tick]).toEqual([null, before + 1]);
+    expect(s.rider.steer.x).toBeGreaterThan(0);
+    expect(s.rider.steer.y).toBeLessThan(0);
+    const moved = s.rider.pos.x;
+    frame();
+    expect(s.rider.pos.x).toBeGreaterThan(moved);
+    pointer('up', 1169, 340); frame();
+    expect(s.rider.steer).toMatchObject({ x: 0, y: 0 });
+  };
   try {
     game.setTextSize(pct);
     await saves.retry();
     await game.draw();
     frame();
     expect(c.store.setting(MOUSE_MODE)).toBe('face');
-    if (bare === 'collect' || bare === 'claim' || bare === 'tool' || bare === 'redraw' || bare === 'banish' || bare === 'hover' || bare === 'drag') {
+    if (bare === 'steerCollect' || bare === 'steerRise' || bare === 'steerPick') {
+      c.store.setSetting(MOUSE_MODE, MOUSE_STEER);
+      c.store.setSetting(MOUSE_HOLD, 'on');
+    }
+    const handCase = bare === 'tool' || bare === 'redraw' || bare === 'banish' || bare === 'hover' || bare === 'drag' || bare === 'steerPick';
+    if (bare === 'collect' || bare === 'claim' || bare === 'steerCollect' || handCase) {
       const { firstRideStart } = await import('../../src/sim/index');
       const start = firstRideStart();
       game.startRun({ ...start, firstRun: false, loadout: { ...start.loadout, starter: 'knight_lance' } }, SEED, 'computer');
       await game.draw();
       const s = c.state()!;
       for (let n = 0; n < handLimit() && s.clock.tick < 27; n++) frame();
-      if (bare === 'tool' || bare === 'redraw' || bare === 'banish' || bare === 'hover' || bare === 'drag') {
+      if (handCase) {
         const { xpNeed } = await import('../../src/sim/cards/xp');
         s.field.gems.push({ id: 1, xp: xpNeed(s.xp.level), tier: 1, pos: { ...s.rider.pos } });
         const button = () => sink.rendered?.controls.find(k => k.id === 'run.card.tool_hold' && k.enabled);
         for (let i = 0; i < handLimit() && (!button() || c.ui().handMoment?.name !== 'rest'); i++) frame();
+        if (bare === 'steerPick') {
+          const card = sink.rendered!.controls.find(k => k.id === 'card:0' && k.enabled)!.hit;
+          const x = cx(card), y = cy(card);
+          pointer('move', x, y); frame();
+          pointer('down', x, y); pointer('up', x, y);
+          expect(c.pickOwed()).toBe(true);
+          freshDrag(x, y);
+          expect(s.stats.cards).toBe(1);
+          return;
+        }
         if (bare === 'drag') {
           const at = (id: string) => sink.rendered!.controls.find(k => k.id === id && k.enabled)!.hit;
           const click = (id: string, release = id) => {
@@ -258,8 +290,10 @@ async function ride(bare: boolean | 'resume' | 'escape' | 'confirm' | 'rise' | '
         expect(new Set([...toggle(), ...toggle()])).toEqual(new Set([base]));
         return;
       }
-      key('KeyA'); frame();
-      expect(s.rider.steer.x).toBeLessThan(0);
+      if (bare !== 'steerCollect') {
+        key('KeyA'); frame();
+        expect(s.rider.steer.x).toBeLessThan(0);
+      }
       s.field.chests.push({ id: 1, pos: { ...s.rider.pos }, source: 'elite', baseGold: 60, opened: false, touched: false });
       const collect = () => sink.rendered!.controls.find(k => k.id === 'run.chest.collect' && k.enabled);
       for (let n = 0; n < 500 && !collect(); n++) frame();
@@ -273,6 +307,11 @@ async function ride(bare: boolean | 'resume' | 'escape' | 'confirm' | 'rise' | '
       if (bare === 'claim') { key('Enter'); key('Enter', 'keyup'); }
       else { pointer('down', x, y); pointer('up', x, y); }
       expect(c.closeOwed()).toBe(true);
+      if (bare === 'steerCollect') {
+        freshDrag(x, y);
+        expect(c.replay()!.inputs.filter(i => i.type === 'prompt' && i.prompt === 'chestCollect')).toHaveLength(1);
+        return;
+      }
       pointer('move', 1169, 340); frame();
       expect([s.run.overlay, s.clock.tick]).toEqual([null, before + 1]);
       expect(s.rider.faceTold).toBe(1);
@@ -297,7 +336,7 @@ async function ride(bare: boolean | 'resume' | 'escape' | 'confirm' | 'rise' | '
         frame();
       }
       const state = c.state()!;
-      if (bare === 'rise' || bare === 'raise') {
+      if (bare === 'rise' || bare === 'raise' || bare === 'steerRise') {
         if (bare === 'raise') key('KeyA');
         state.rider.hp = 1; // One pool hit from Fallen, before an unrelated level-up can open.
         addHazard(state, { owner: 'enemies', ownerId: -1, attack: 'pool', class: 'Hit', phase: 'live',
@@ -311,6 +350,12 @@ async function ride(bare: boolean | 'resume' | 'escape' | 'confirm' | 'rise' | '
         const begin = c.replay()!.inputs.length;
         if (bare === 'raise') { key('Enter'); key('Enter', 'keyup'); }
         else { pointer('down', x, y); pointer('up', x, y); }
+        if (bare === 'steerRise') {
+          expect(c.riseOwed()).toBe(true);
+          freshDrag(x, y);
+          expect(state.stats.rises).toBe(1);
+          return;
+        }
         pointer('move', 1169, 340); frame();
         const inputs = c.replay()!.inputs.slice(begin);
         expect(state.stats.rises).toBe(1);

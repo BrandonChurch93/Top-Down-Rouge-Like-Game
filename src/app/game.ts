@@ -3408,6 +3408,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   /** Whether the mouse steers by the player's setting, and whether its left button must be held for it (GAME-PLAN-settings.md l.49, l.50). */
   const mouseSteers = (): boolean => String(core.store.setting(MOUSE_MODE)) === MOUSE_STEER;
   const mouseHolds = (): boolean => String(core.store.setting(MOUSE_HOLD)) === flagWords()[0];
+  const leavingPrompt = () => closingChest() || closingRise() || closingPick();
   /**
    * The mouse that steers (game-plan/BALANCE-feel.md l.282): with Mouse control set to Steer the knight rides
    * toward the pointer, by the pointer's place on the ground at this step and his own (rider.pos); with Hold
@@ -3428,7 +3429,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // it was told at rest outright and ended the wait. A button held counts for nothing there: it is forgotten
     // while the core waits (`holdForgot`) and steers from a press made after the wait. No device is read for it.
     const waits = core.steerWaits();
-    const leans = state !== null && (ground() === 'ride' || waits) && (!hold || mouse.held);
+    const leans = state !== null && (!hold || mouse.held)
+      && (ground() === 'ride' || waits || (hold && leavingPrompt()));
     const s = leans ? mouseSteer(groundOf(mouse.at, inputSize(), state.view), state.rider.pos, mouseRamp(core.data)) : { x: 0, y: 0 };
     if (!waits) steerTo(s.x, s.y);
     return s.x !== 0 || s.y !== 0;
@@ -4106,6 +4108,14 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // where the cog stood is the one thing of the marked screen that takes a press, and only while its land is
     // asked for. The keys' focus is given nothing there, so a second Enter in the wait still takes nothing.
     if (waitBackAt(p)) { core.act(BACK); e.preventDefault(); return; }
+    // The press that accepted a reward or Rise was consumed by the UI.
+    // A new drag belongs to the ride even if the old button is still drawn.
+    if (byMouse && e.isPrimary && e.button === MOUSE_LEFT && e.buttons === 1
+        && mouseSteers() && mouseHolds() && !core.steerWaits() && leavingPrompt()) {
+      mouse.held = true;
+      e.preventDefault();
+      return;
+    }
     const list = scrollUnder(p);
     // With a mouse the bar itself is dragged, whatever control reaches under it; on touch it shows the place only
     // and the list is dragged (LEAD-RULINGS.md l.391, LR304).
