@@ -427,6 +427,8 @@ export function rails(): Signature<RunnerSeams> {
        */
       halt(state, ctx, fight) {
         const own = railsOwn(fight);
+        // LR32: the gate replaces the promised junction before the first exit stride.
+        if (runnerOwn(fight).phase === 'gate') return leave(own);
         const numbers = railsOf(ctx);
         const ring = fight.ring;
         const body = state.enemies.find((e) => e.id === fight.enemyId);
@@ -441,6 +443,8 @@ export function rails(): Signature<RunnerSeams> {
        * Runner stands by the gate it came in at): it rolls to the nearest rail at Walk then as well.
        */
       pace(_state, ctx, fight, body) {
+        // The gate run keeps the Runner's bursts, not the Walk back to a rail after R3.
+        if (runnerOwn(fight).phase === 'gate') return null;
         const own = railsOwn(fight);
         const numbers = railsOf(ctx);
         const ring = fight.ring;
