@@ -12,13 +12,15 @@ const ease = (v: number): number => {
 };
 
 // Only the lock the rider can already see gets a wisp. The real shot
-// painter owns the arrow once the string lets go, even between flights.
+// painter owns the arrow once the string lets go.
 export function nockLure(item: WorldItem, sink: WorldSink, key: string, x: number, y: number,
   w: number, h: number, rot: number, alpha: number, bend?: PictureBend): void {
-  if (item.card !== 'M2' || item.state !== 'tell' || item.run === undefined ||
-      !key.endsWith('/enemy_la7_lantern_courtier_tell') || item.flags & (FLAG.open | FLAG.stunned)) return;
-  // The silver grip is at (152, 164) in both 193 × 320 tell cuts.
-  const u = (152 / 193 - .5) * w, v = (164 / 320 - 1) * h;
+  const rearm = item.state === 'strike' && item.lureNocked;
+  if (item.card !== 'M2' || (item.state !== 'tell' && !rearm) || item.run === undefined ||
+      !key.endsWith(rearm ? '/enemy_la7_lantern_courtier_strike' : '/enemy_la7_lantern_courtier_tell') ||
+      item.flags & (FLAG.open | FLAG.stunned)) return;
+  // The grip drops as she flicks the bow in the 193 × 320 release cut.
+  const u = ((rearm ? 141 : 152) / 193 - .5) * w, v = ((rearm ? 171 : 164) / 320 - 1) * h;
   const weight = bend && bend.to !== bend.from ? Math.max(0, Math.min(1, (v - bend.from) / (bend.to - bend.from))) : 0;
   const gx = x + u * Math.cos(rot) - v * Math.sin(rot) + (bend?.dx ?? 0) * weight;
   const gy = y + u * Math.sin(rot) + v * Math.cos(rot) + (bend?.dy ?? 0) * weight;
