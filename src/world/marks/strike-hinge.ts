@@ -3,6 +3,13 @@ import type { PaintNumbers } from './numbers';
 import type { Widths } from './paint';
 import type { Card } from './shapes';
 
+// At full interpolation (including a held frame) the render clock reads the
+// next tick. The lit front must stay on the same collision box as the split.
+export function hingeFront(box: NonNullable<WorldItem['liveBox']>): Extract<Card, { kind: 'lane' }> {
+  const { x, y, hx, hy, w } = box;
+  return { kind: 'lane', x, y, x2: x, y2: y, r: w, square: true, reach: Math.hypot(hx, hy), way: Math.atan2(hy, hx) };
+}
+
 /** R7. The split in the inlay travels with the live stone, not the locked lane. */
 export function hingeStrike(it: WorldItem, card: Card, sink: WorldSink, n: PaintNumbers, w: Widths): void {
   if (!it.lordMark || it.kind !== 'hazard' || it.card !== 'R7' || it.form !== 'live' ||

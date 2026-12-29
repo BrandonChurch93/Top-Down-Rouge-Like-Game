@@ -24,7 +24,7 @@ import { trollBileTell } from './troll-bile';
 import { shatterShards } from './shatter-shards';
 import { hailTell } from './hail-tell';
 import { attackCards, settingNumber, type AttackMarkShape } from '../../data/index';
-import { enemyCardNumber } from '../../data/enemy-card-measures';
+import { hingeFront } from './strike-hinge';
 import { ACCENT_TICKS, ARENA_TICKS, AURA, AURA_CHIME, AURA_HOWL, AURA_SUN, BOLT_ONE, BRACKET, CHEVRON, COMING, CUE, DIVE, SHOCK_TICKS, EDGE_FADE, FUSE, GLOW_STEPS, GOING, ENTRY_BROAD, FADE, GUST, NEUTRAL, PATCH, REDUCE_MOTION_BIT, SOLID, SPARK, SPENT, SPOT, STRIP, TRACK, TRAIL, trackGhost, trackSurroundL, chevronStep, coneShare, diskShare, diveDescentTicks, flashes, fuseCard, paintNumbers, ringShare, shockShare, sweepLiveOver, eliteRadiusL, type PaintNumbers, TOLL_SIGNS } from './numbers';
 import { markFamilyOf } from '../../sim/contract/marks';
 import { ELITE_CLASS, drawnLengthL, eliteRim } from '../bodies/plan';
@@ -1548,16 +1548,8 @@ function hingeLine(it: WorldItem): boolean {
 // Keep the locked lane visible, but light only the advancing box. The
 // Archon moves it one step on the very first live tick (archon.ts, hingeLine).
 function hingeStrike(it: WorldItem, lane: Extract<Card, { kind: 'lane' }>, sink: WorldSink, n: PaintNumbers, w: Widths): boolean {
-  const { liveAt, endAt } = it;
-  if (sink.now === undefined || liveAt === undefined || endAt === undefined || endAt <= liveAt) return false;
-  const ticks = endAt - liveAt;
-  const step = Math.min(ticks, Math.max(1, Math.floor(sink.now - liveAt) + 1));
-  const tip = 2 * it.size2 * step / ticks;
-  const depth = Math.min(tip, enemyCardNumber('R7. Hinge Line, The Dawn Archon', 'Strike', 'deep_L'));
-  const offset = tip - depth / 2 - it.size2;
-  const x = (lane.x + lane.x2) / 2 + Math.cos(it.angle) * offset;
-  const y = (lane.y + lane.y2) / 2 + Math.sin(it.angle) * offset;
-  const head = { ...lane, x, y, x2: x, y2: y, reach: depth / 2 };
+  if (!it.liveBox) return false;
+  const head = hingeFront(it.liveBox);
   const under = n.outsetL - darkWide(w);
   fill(washLayer(sink, n.palette.fill, n.washFrom + n.washClimb), lane, under);
   fill(layer(sink, n.palette.core, n.coreStrength), head, under);
