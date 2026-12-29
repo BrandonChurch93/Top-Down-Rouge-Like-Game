@@ -1,5 +1,6 @@
 import type { WorldItem, WorldSink } from '../../contracts/world';
 import { FLAG } from '../sheets/words';
+import { callLA2 } from '../marks/call-la2';
 
 // EN12-4's tell has a horizontal arrow baked in. Its lean and the
 // moving nock would reveal two tips even on a horizontal lock.
@@ -11,6 +12,14 @@ export function bareThornBow(item: WorldItem): boolean {
 export function rangedLA2(item: WorldItem, sink: WorldSink, key: string, x: number, y: number,
   w: number, h: number, rot: number): void {
   const { stateSince, until, card, look } = item;
+  // A raised Thrall pursues before it can touch. Carry the pale tips
+  // from its call, not the stationary spawn ring, until its feet are live.
+  if (look === 'enemy_la2_briar_thrall' && item.form === 'regular' &&
+      item.raiseRise !== undefined && item.raiseRise < 1 && item.deadAt === undefined) {
+    const uncurl = item.flags & FLAG.reduceMotion ? 0 : 1 - item.raiseRise;
+    callLA2(sink, item.x, item.y, .42, uncurl);
+    return;
+  }
   if ((item.form !== 'regular' && item.form !== 'event' && item.form !== 'helper') ||
     item.state !== 'tell' || item.deadAt !== undefined ||
     item.flags & (FLAG.stunned | FLAG.leaving) || stateSince === undefined || until === undefined) return;
