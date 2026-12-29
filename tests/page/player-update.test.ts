@@ -3,12 +3,13 @@ import { playerUpdate } from '../../tools/local-play/player-update.mjs';
 import { screenRequests } from '../../tools/local-play/screen-requests.mjs';
 
 function setup() {
-  type Box = { children: Box[]; click?: () => void; textContent: string };
+  type Box = { children: Box[]; click?: () => void; textContent: string; hidden: boolean };
   const nodes: Box[] = [];
   const reload = vi.fn();
   const fetch = vi.fn(async () => new Response(`<div data-list='{"first":{"assets/game-new.js":42}}'></div>`));
   vi.stubGlobal('fetch', fetch);
-  vi.stubGlobal('window', { location: { reload } });
+  const confirm = vi.fn(() => false);
+  vi.stubGlobal('window', { location: { reload }, confirm });
   vi.stubGlobal('document', {
     body: { append: (node: Box) => nodes.push(node) },
     createElement: () => ({
@@ -18,11 +19,31 @@ function setup() {
     }),
   });
   const idle = vi.fn(() => true);
-  const check = playerUpdate('{"first":{"assets/game-old.js":33}}', idle);
-  return { fetch, reload, nodes, idle, check };
+  const unsaved = vi.fn((): string | null => null), give = vi.fn();
+  const check = playerUpdate('{"first":{"assets/game-old.js":33}}', idle, unsaved, give);
+  return { fetch, reload, nodes, idle, check, confirm, unsaved, give };
 }
 
 afterEach(() => vi.unstubAllGlobals());
+
+it('warns a cleared player at title and offers the latest campaign export before discard', async () => {
+  const { nodes, reload, check, confirm, unsaved, give } = setup();
+  unsaved.mockReturnValue('cleared');
+  await check();
+  const [message, button, , backup] = nodes[0].children;
+  expect(message.textContent).toContain('lose unsaved progress');
+  expect(backup.hidden).toBe(false);
+  button.click!();
+  expect(confirm).toHaveBeenCalledOnce();
+  expect(reload).not.toHaveBeenCalled();
+  unsaved.mockReturnValue('latest');
+  backup.click!();
+  expect(give).toHaveBeenCalledWith('latest');
+  expect(reload).not.toHaveBeenCalled();
+  confirm.mockReturnValue(true);
+  button.click!();
+  expect(reload).toHaveBeenCalledOnce();
+});
 
 it('offers a same-page reload after an old Ride import fails, never automatically or over a live ride', async () => {
   const { fetch, nodes, reload, idle, check } = setup();

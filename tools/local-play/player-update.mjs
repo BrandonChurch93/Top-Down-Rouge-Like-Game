@@ -2,7 +2,7 @@
 // an in-place replacement on the same web origin changes the script too.
 const gameFile = text => text?.match(/"assets\/game-[\w-]+\.js":/)?.[0];
 
-export function playerUpdate(list, canReload) {
+export function playerUpdate(list, canReload, unsaved, exportProgress) {
   const original = gameFile(list);
   let checking = false, showing = false;
   return async function checkUpdate(event) {
@@ -29,16 +29,30 @@ export function playerUpdate(list, canReload) {
         el.addEventListener('click', click);
         return el;
       };
-      // The player may have entered a ride since the notice appeared.
+      // A cleared campaign can be entirely in memory even at the title.
+      // Read it again on each action: storage or the active ride may have changed.
+      const backup = button('Export progress', () => {
+        const code = unsaved();
+        if (code !== null) exportProgress(code);
+      });
       const guard = () => {
+        backup.hidden = unsaved() === null;
+        if (!backup.hidden) {
+          advice.textContent = 'Reloading will lose unsaved progress. Export your campaign and keep the code before reloading. The code does not include a ride.';
+          return false;
+        }
         if (canReload()) return true;
         advice.textContent = 'Dusk Knight has changed. Save and Leave your active ride before reloading. Close duplicate game tabs, reload here, then choose Resume.';
         return false;
       };
       guard();
-      const reload = button('Reload game', () => { if (guard()) window.location.reload(); });
+      const reload = button('Reload game', () => {
+        if (guard()) window.location.reload();
+        else if (!backup.hidden && canReload() &&
+          window.confirm('Reload and discard unsaved progress? Cancel to export your campaign first.')) window.location.reload();
+      });
       const dismiss = button('Dismiss', () => { notice.remove(); showing = false; });
-      notice.append(advice, reload, dismiss);
+      notice.append(advice, reload, dismiss, backup);
       document.body.append(notice);
       showing = true;
     } catch {

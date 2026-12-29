@@ -4,8 +4,10 @@ import { bootPage, watchBoot } from '../../src/app/boot-mark';
 import { screenRequests } from './screen-requests.mjs';
 import { playerUpdate } from './player-update.mjs';
 
-let game;
-const checkUpdate = playerUpdate(document.getElementById('boot')?.dataset.list, () => game?.core.state() === null);
+let game, saves;
+const checkUpdate = playerUpdate(document.getElementById('boot')?.dataset.list, () => game?.core.state() === null,
+  () => saves?.temporaryExport() ?? (saves?.status() === 'cannotSave' ? saves.exportCode() : null),
+  code => game.core.onExport?.(code));
 window.__duskScreen = screenRequests(checkUpdate);
 const boot = watchBoot(bootPage());
 document.documentElement.dataset.mode = 'live';
@@ -16,7 +18,7 @@ async function play() {
   const { createAppGame } = await import('../../src/app/game');
   const { createSaves, pageStore, pageTabs, webDoor } = await import('../../src/app/save/index');
   const tabs = pageTabs(config.slug);
-  const saves = createSaves({ door: webDoor(pageStore, config.slug + '.'), ...(tabs ? { tabs } : {}) });
+  saves = createSaves({ door: webDoor(pageStore, config.slug + '.'), ...(tabs ? { tabs } : {}) });
   await saves.open();
   game = createAppGame({ canvas: document.getElementById('stage'), drive: 'clock' }, saves);
   await game.ready;
