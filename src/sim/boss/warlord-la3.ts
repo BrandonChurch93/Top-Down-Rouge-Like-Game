@@ -52,7 +52,7 @@
 // - "if the clapper cannot be reached during the window from a clear route" (l.142): the contract measures
 //   no route. Held here by the straight line only (see `beat`); a route round live marks waits for a rule.
 import { hypot } from '../../core/math';
-import type { BossFight, Ctx, Json, Shape, Vec } from '../contract/index';
+import type { BossFight, Ctx, Json, Shape, State, Vec } from '../contract/index';
 import { sayBeat, sayMoment } from './beats';
 import { angleTo, laySignOwn, signOwn, tellSeconds } from './role';
 import type { BeatEnd, Signature } from './role';
@@ -78,6 +78,10 @@ export type ClapperOwn = {
 
 export function clapperOwn(fight: BossFight): ClapperOwn {
   return signOwn<ClapperOwn>(fight, EMPTY_BANK_CLAPPER_KEY);
+}
+
+function hasGuard(state: State, fight: BossFight): boolean {
+  return warlordOwn(fight).guards.some(g => state.enemies.some(e => e.id === g.id && !e.gone && e.hp > 0));
 }
 
 /**
@@ -137,7 +141,7 @@ export function emptyBankClapper(): Signature<WarlordSeams> {
         } else if (joint.last !== EMPTY_BANK_CLAPPER || own.loop !== bag.loop) return null;
         const banks = bankPlaces(ctx, fight);
         if (own.rung || own.tolls >= banks.length) return null;
-        if (!bag.guards.some((g) => state.enemies.some((e) => e.id === g.id && !e.gone && e.hp > 0))) return null;
+        if (!hasGuard(state, fight)) return null;
         const tellS = ctx.data.number('bellcaptain.bank.tell_s');
         const windowS = ctx.data.number('bellcaptain.clapper.window_s');
         const range = ctx.data.number('bellcaptain.clapper.range_L');
@@ -176,9 +180,14 @@ export function emptyBankClapper(): Signature<WarlordSeams> {
        * The clapper's window (l.141): the first toll's recovery. Can do (l.142): once the clapper is struck
        * the toll ends and the Captain stands open for `bellcaptain.clapper.open_s`; no coin, no skip.
        */
-      beatTick(_state, ctx, fight, _body, now) {
+      beatTick(state, ctx, fight, _body, now) {
         const own = clapperOwn(fight);
         if (now.name !== EMPTY_BANK_CLAPPER) return null;
+        // Only the first crossing owes the rider a clapper window. On the
+        // return, both bells fall idle with the last guard; no march remains.
+        if (own.tolls === 2 && !hasGuard(state, fight)) {
+          return { openS: 0, coins: 0, skip: 0, slowTo: null };
+        }
         if (own.rung) {
           own.window = -1;
           const end: BeatEnd = { openS: ctx.data.number('bellcaptain.clapper.open_s'), coins: 0, skip: 0, slowTo: null };
