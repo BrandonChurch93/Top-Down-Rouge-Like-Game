@@ -3085,6 +3085,13 @@ export class SceneModel {
         fx.form = e.form;
         // The victim may already be gone, or its final Burn tick paid at expiry.
         if (e.burning) fx.deathElement = 'fire';
+        else if (e.credit && e.weapon === MAELSTROM_LOOK) {
+          // The fusion has no single element. Only its live band names this
+          // kill, not a pending Pyre, the previous fading band or the tell.
+          const band = state.shapes.find(s => s.weapon === MAELSTROM_LOOK && s.phase === SHAPE_LIVE && s.shape.kind === 'ring');
+          if (band?.what === 'ice') fx.deathElement = 'frost';
+          else if (band?.what === 'fire') fx.deathElement = 'fire';
+        }
         else if (e.credit && e.weapon) {
           // Keep the killing element independent of any Blightborn spread on this corpse.
           // Cathedral's two parents are both Holy. Mixed fusions have no single weapon row.
