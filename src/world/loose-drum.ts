@@ -63,8 +63,10 @@ export function looseDrum(fight: BossFight, state?: State): LooseDrum | undefine
 export function paintDrumRelease(fight: BossFight, sink: WorldSink, state: State): void {
   const { phase, from, until } = fight.own;
   const now = sink.now;
+  // At full interpolation the last strike frame reads exactly "until".
+  // The solid (or harmless break) takes over only when struck disarms it.
   if (fight.stage !== 'fight' || phase !== 'strike' || !fight.own[LOOSE_DRUM_KEY] ||
-      typeof from !== 'number' || typeof until !== 'number' || now === undefined || now < from || now >= until) return;
+      typeof from !== 'number' || typeof until !== 'number' || now === undefined || now < from || now > until) return;
   const drum = looseDrumOwn(fight);
   if (!drum.armed) return;
   const key = 'props-la8/long';
