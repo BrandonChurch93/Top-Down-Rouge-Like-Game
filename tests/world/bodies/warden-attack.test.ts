@@ -6,9 +6,49 @@ import { hold, drop, type PackJson } from '../../../src/world/sheets/pack';
 import pack from '../../../public/assets/la2/pack.json';
 import { wardenAttack } from '../../../src/world/bodies/warden-attack';
 import { FLAG } from '../../../src/world/sheets/words';
-import { enter, hazards, lordFixture, tick, ticks, toGate, toPhase, untilStep } from '../../sim/boss/lords/helpers';
+import { enter, hazards, lordFixture, tick, ticks, toGate, toPhase, until, untilStep } from '../../sim/boss/lords/helpers';
 import { inRange, toTell } from '../../sim/boss/lords/lord-suite';
 import { item, recorder } from '../marks/raster';
+
+it('trades both live tines for harmless cloak roots, then sheds them before the next tell', ({ onTestFinished }) => {
+  const land = pack as unknown as PackJson;
+  hold(land);
+  onTestFinished(() => drop(land));
+  const f = lordFixture({ land: 2 }), lord = enter(f), model = new SceneModel();
+  const key = f.ctx.ticks(f.data.number('lord_gate_key_every_s'));
+  function paint() {
+    model.tick(f.state, []);
+    const rows = model.list(f.state, 0);
+    const row = rows.find(i => i.kind === 'enemy' && i.id === lord.id)!;
+    const { sink } = recorder(.02, f.state.clock.tick);
+    const roots: { x: number; y: number; length: number }[] = [], leaves: string[] = [];
+    sink.picture = (name, x, y, length) => {
+      if (name === 'props-la2/long') roots.push({ x, y, length });
+      if (name.startsWith('floor-la2/leaf_')) leaves.push(name);
+    };
+    layItem(row, sink);
+    return { roots, leaves, tips: rows.filter(i => i.kind === 'hazard' && i.card === 'W1' && !i.edges && !i.line).length };
+  }
+  until(f, () => hazards(f).filter(h => h.card === 'W1' && h.phase === 'live').length === 2, 'both fork tips');
+  expect(paint().tips).toBe(2);
+  toGate(f);
+  expect(paint().tips).toBe(0);
+  ticks(f, key);
+  const held = paint();
+  expect(held.roots).toHaveLength(2);
+  expect(held.roots.every(r => (r.x - lord.pos.x)*(held.roots[0]!.x - lord.pos.x) > 0)).toBe(true);
+  expect(hazards(f)).toHaveLength(0);
+  ticks(f, key);
+  expect(paint().leaves.length).toBeGreaterThan(0);
+  ticks(f, f.ctx.ticks(.15));
+  const loose = paint();
+  for (const [i, root] of held.roots.entries()) {
+    expect(loose.roots[i]).toMatchObject({ x: root.x, y: root.y });
+    expect(loose.roots[i]!.length).toBeLessThan(root.length);
+  }
+  untilStep(f, 'tell', 'W4');
+  expect(paint()).toEqual({ roots: [], leaves: [], tips: 0 });
+});
 
 it('stops a live rush at the gate but keeps the cloak until the roots catch it', ({ onTestFinished }) => {
   const land = pack as unknown as PackJson;

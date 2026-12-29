@@ -1,5 +1,7 @@
 import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
 import { lordNumber } from '../../data/views';
+import { settingNumber } from '../../data/settings';
+import { frameInfo } from '../sheets/pack';
 import { ticksOf } from '../../sim/contract/ticks';
 import { FLAG } from '../sheets/words';
 
@@ -7,12 +9,44 @@ const RUSH = 'W1. Antler Rush, The Horned Warden';
 const liftTicks = () => ticksOf(lordNumber(RUSH, 'fork_L') * lordNumber(RUSH, 'pace_s') / lordNumber(RUSH, 'pace_L'));
 const clamp = (v: number) => Math.max(0, Math.min(1, v));
 const ease = (v: number) => { const t = clamp(v); return t * t * (3 - 2 * t); };
+const gateKey = ticksOf(settingNumber('lord_gate_key_every_s'));
+
+// The phase-II cut carries the upper tangle. Pin the two loose ends to
+// the soil behind the trailing hoof, never along the cancelled rush.
+function releaseCloak(it: WorldItem, sink: WorldSink, x: number, y: number, w: number, h: number, rot: number) {
+  if (it.picture !== 2 || it.card || it.deadAt !== undefined || !(it.flags & FLAG.untargetable) ||
+      it.flags & FLAG.reduceMotion || it.stateSince === undefined || it.until === undefined) return;
+  const elapsed = (sink.now ?? it.stateSince) - it.stateSince;
+  const duration = it.until - it.stateSince;
+  if (elapsed < gateKey || elapsed >= duration) return;
+  const release = ease((elapsed - 2*gateKey) / Math.max(1, duration - 2*gateKey));
+  const c = Math.cos(rot), s = Math.sin(rot);
+  const wood = 'props-la2/long';
+  if (frameInfo(wood)) for (const side of [-1, 1]) {
+    const px = it.x - w*(.45 + .044*side), py = it.y;
+    // Mantle hem on the 320 x 234 cut, below the body's bend hinge.
+    const u = w*(-.30 + .04*side), v = h*(-.16 - .03*side);
+    const dx = (x + c*u - s*v - px)*(1-.68*release);
+    const dy = (y + s*u + c*v - py)*(1-release);
+    sink.picture(wood, px, py, Math.hypot(dx,dy), h*.061, Math.atan2(dy,dx),
+      0xc3ac86, 1-release, 0, .5);
+  }
+  if (elapsed < 2*gateKey) return;
+  for (const i of [-1, 0, 1]) {
+    const leaf = 'floor-la2/leaf_' + (4 + i), f = frameInfo(leaf);
+    if (!f) continue;
+    const u = w*(.214 + i*(.093 + .068*release)), v = h*(-.81 + .29*release + i*.045);
+    sink.picture(leaf, x+c*u-s*v, y+s*u+c*v, h*.073, h*.073*f.h/f.w,
+      rot + i + 2*release, 0xffffff, 1-release, .5, .5);
+  }
+}
 
 // Brow sockets in the approved 320 x 234 cuts, before facing and body lean.
 // Only the open cut turns the skull back over the planted axe.
 export function wardenAttack(it: WorldItem, sink: WorldSink, key: string, x: number, y: number,
   w: number, h: number, rot: number, bend?: PictureBend): void {
   const { state, card, stateSince, until } = it;
+  if (state === 'break') return releaseCloak(it, sink, x, y, w, h, rot);
   if (card !== 'W1' && card !== 'W6') return;
   if (it.deadAt !== undefined || it.flags & (FLAG.stunned | FLAG.leaving | FLAG.untargetable)) return;
   if (stateSince === undefined || until === undefined || !w || !h) return;
