@@ -155,7 +155,7 @@ function tick(f: Fire): void {
         // Steering can take the rider off the launch line. Both passes
         // strike along the blade's current stretch, not from the saddle.
         hit(f, e, g.damage, { local: g.share, gain: g.gain, from, pierces: true,
-          arrowWay: atan2(g.dy, g.dx) });
+          arrowWay: atan2(g.dy, g.dx), castForm: g.form });
         // Chill, one stack a hit (l.528): the frame's addChill lays one stack when no count is given.
         if (g.chill) addChill(f, e);
       }

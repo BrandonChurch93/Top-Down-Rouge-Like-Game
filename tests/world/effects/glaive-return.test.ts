@@ -2,7 +2,9 @@ import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { SceneModel } from '../../../src/scenes/level/model';
-import { solidCapsule } from '../../../src/sim/contract/index';
+import { solidCapsule, STEER_GRID, type InputBody } from '../../../src/sim/contract/index';
+import { buildModules, createSim, firstRideStart } from '../../../src/sim/index';
+import { factsOf } from '../../../src/sim/weapons/recipes';
 import { ridgeMeasures } from '../../../src/sim/enemies/ridges';
 import { WALLED_COURTYARD } from '../../../src/sim/field/maps';
 import { weapons } from '../../../src/sim/weapons/index';
@@ -15,6 +17,55 @@ import { fixtureOn, stand, stillAt, walledLevels } from '../../sim/weapons/wall_
 const rows = checkRows(GLAIVE_LOOK);
 const pack = JSON.parse(readFileSync('public/assets/common/pack.json', 'utf8'));
 const paint = weaponLines(key => pack.frames[key] ?? null).find(line => line.look === GLAIVE_LOOK)!.painter;
+
+it('returns the backward Rime throw to the moving hand through Winter Collect', () => {
+  const start = firstRideStart(), item = GLAIVE_LOOK;
+  const sim = createSim({ ...start, firstRun: false, poolUnlocks: [item] }, 1, 'computer', buildModules());
+  const { state, ctx } = sim;
+  const { modules } = ctx;
+  const facts = factsOf(item)!;
+  for (let i = 0; i < ctx.data.number('rank_cap'); i++) modules.cards.grant(state, ctx, item);
+  modules.cards.grant(state, ctx, facts.relic);
+  const foe = modules.enemies.spawn(state, ctx, { body: 'enemy_la1_boar_raider', form: 'regular',
+    hp: 500, hpMult: 1, slot: -1, pos: { x: -2.7, y: 0 } });
+  foe.stunUntil = ctx.ticks(3);
+  const scene = new SceneModel();
+  scene.setDamageNumbers('big_hits');
+  const ride: InputBody[] = [{ type: 'steer', x: STEER_GRID, y: 0 }, { type: 'face', side: -1, x: -STEER_GRID, y: 0 }];
+  const hits: number[] = [];
+  for (let n = 0; n < ctx.ticks(7); n++) {
+    const o = state.run.overlay;
+    const inputs: InputBody[] = o?.kind !== 'chest' ? ride : state.run.gateTick < o.inputFrom ? []
+      : o.stage === 'reveal' ? [{ type: 'skip' }]
+      : o.stage === 'choice' ? [{ type: 'prompt', prompt: 'chestChoice', choice: facts.evolvedId }]
+      : [{ type: 'prompt', prompt: 'chestCollect' }, ...ride];
+    const { events } = sim.step(inputs);
+    scene.tick(state, events);
+    const list = scene.list(state, 1);
+    for (const e of events) {
+      if (e.type === 'enemyHit' && e.id === foe.id && e.weapon === item) {
+        hits.push(e.amount);
+        expect(e.arrowWay).toBeCloseTo(hits.length === 1 ? Math.PI : 0);
+        expect(state.build.weapons.find(w => w.item === item)?.form).toBe(hits.length === 1 ? 'base' : 'evolved');
+        // A non-critical base throw on a regular foe is not a Big Hit on either leg.
+        expect(list.filter(i => i.kind === 'number' && i.value === e.amount)).toHaveLength(0);
+        if (hits.length === 1) modules.chests.drop(state, ctx, { ...state.rider.pos }, 'elite');
+      }
+      if (e.type === 'weaponFired' && e.weapon === item && e.beat === 'catch') {
+        expect(e.form).toBe('base');
+        expect(hits).toEqual([16, 16]);
+        const hand = list.find(q => q.look === item && q.state === 'catch')!;
+        expect(hand.x).toBeCloseTo(state.rider.pos.x);
+        expect(hand.x).toBeGreaterThan(4.2);
+        const rec = recorder();
+        paint(hand, { ...rec.sink, now: state.clock.tick + 1 });
+        expect(rec.pictures.some(p => p.frame === GLAIVE_FRAME && p.alpha > 0)).toBe(true);
+        return;
+      }
+    }
+  }
+  throw Error('missing catch');
+});
 
 it('keeps Winter’s Crescent continuous across the saddle while its twin stops at a ridge', () => {
   const fx = fixtureOn(GLAIVE_LOOK, rows.at(-1)!, 'LA5.3');

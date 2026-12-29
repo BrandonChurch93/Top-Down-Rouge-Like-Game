@@ -647,6 +647,7 @@ export function strikeProps(f: Fire, reaches: (b: Body) => boolean): void {
 export interface HitOptions {
   /** Impact spark bearing, independent of the rider and of the guard origin. */
   arrowWay?: number;
+  castForm?: Slot['form'];
   /** Attack-local factors, applied once (a charge, a Quiver share, a falloff). 1 when not given. */
   local?: number;
   /** True when the row marks this hit with Smite (it acts on elites, giants, bosses and lords only). */
@@ -859,6 +860,7 @@ export function hit(f: Fire, e: Enemy, rowHit: number, options: HitOptions = {})
   }
   const sent: EnemyHit = { enemyId: e.id, amount, weapon: f.id, crit, ...guardFacts(f.state, options) };
   if (options.arrowWay !== undefined) sent.arrowWay = options.arrowWay;
+  if (options.castForm !== undefined && options.castForm !== f.slot.form) sent.castForm = options.castForm;
   if (smote) {
     sent.smite = true;
     noteSmite(e);

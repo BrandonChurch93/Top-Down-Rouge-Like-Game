@@ -65,8 +65,9 @@ export function hitGuarded(state: State, hit: EnemyHit, body: Vec, fx: number, f
  * and no kind for a blow. Carry the Winter arrow's bearing on its own hit so that even overlapping
  * arrows in the same volley keep distinct directions for the scene.
  */
-export function hitKindTold(hit: Pick<EnemyHit, 'kind' | 'arrowWay'>): { kind?: 'status'; arrowWay?: number } {
+export function hitKindTold(hit: Pick<EnemyHit, 'kind' | 'arrowWay' | 'castForm'>): { kind?: 'status'; arrowWay?: number; castForm?: EnemyHit['castForm'] } {
   if (hit.kind === 'status') return { kind: 'status' };
+  if (hit.castForm !== undefined) return { castForm: hit.castForm, arrowWay: hit.arrowWay };
   return hit.arrowWay === undefined ? {} : { arrowWay: hit.arrowWay };
 }
 
