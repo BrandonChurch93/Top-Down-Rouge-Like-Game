@@ -1,4 +1,6 @@
 import { expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { hold, drop, type PackJson } from '../../../src/world/sheets/pack';
 import { skylord, skylordOwn } from '../../../src/sim/boss/skylord';
 import { buckTheDowndraft, BUCK_THE_DOWNDRAFT, downdraftOwn } from '../../../src/sim/boss/skylord-la4';
 import { rocApproach, rocDowndraft } from '../../../src/world/roc-downdraft';
@@ -13,8 +15,9 @@ it('cuts off the wall-side gust and keeps the infield stall vane on a tangential
   const cone = { x: ring.x - limit + .7, y: ring.y + .26, dir: 1.46,
     halfAngle: Math.PI / 6, rOuter: f.data.number('greatroc.gust_len_L') };
   const { parts, sink } = recorder();
-  rocDowndraft(item('warning', { look: 'roc-downdraft', x: cone.x, y: cone.y, size: cone.rOuter,
-    angle: cone.dir, arc: cone.halfAngle, value: 1, t: .1, rocReach: rocApproach(f.state, ring, cone) }), sink);
+  const fan = item('warning', { look: 'roc-downdraft', x: cone.x, y: cone.y, size: cone.rOuter,
+    angle: cone.dir, arc: cone.halfAngle, value: 1, t: .1, rocReach: rocApproach(f.state, ring, cone) });
+  rocDowndraft(fan, sink);
   const arrows = parts.filter(p => p.colour === 0xfff4ce);
   expect(arrows.length).toBeGreaterThan(0);
   expect(arrows.every(p => p.x > cone.x)).toBe(true);
@@ -22,6 +25,28 @@ it('cuts off the wall-side gust and keeps the infield stall vane on a tangential
     const x = p.x + p.sx * Math.cos(p.rot), y = p.y + p.sx * Math.sin(p.rot);
     expect(Math.hypot(x - ring.x, y - ring.y)).toBeLessThanOrEqual(limit);
   }
+  const common = JSON.parse(readFileSync('public/assets/common/pack.json', 'utf8')) as PackJson;
+  const dust = { ...common, frames: Object.fromEntries(Object.entries(common.frames).filter(([k]) => k.startsWith('fx-steel/dust-'))) };
+  const draw = (t: number, flags = 0) => {
+    const out = recorder();
+    const plumes: number[][] = [];
+    out.sink.picture = (key, x, y, w, h, rot) => {
+      expect(dust.frames[key]).toBeDefined();
+      plumes.push([x, y, w, h, rot]);
+    };
+    rocDowndraft({ ...fan, t, flags }, out.sink);
+    expect(out.parts).toEqual(parts.filter(p => p.colour === 0x714528 || p.colour === 0xfff4ce));
+    return plumes;
+  };
+  hold(dust);
+  try {
+    const streams = parts.filter(p => p.colour === 0xb18150 || p.colour === 0xffe5ac);
+    expect(streams.length).toBeGreaterThan(0);
+    expect(draw(.1)).toEqual(streams.map(p => [p.x, p.y, 2 * p.sx, 2 * p.sy, p.rot]));
+    expect(draw(.25)).not.toEqual(draw(0));
+    expect(draw(.75)).not.toEqual(draw(.5));
+    expect(draw(.75, 4096)).toEqual(draw(0));
+  } finally { drop(dust); }
 });
 
 it.each([false, true])('streams along the locked Roc sector and points back to stall range after clearing the Cry (already outside: %s)', outside => {
