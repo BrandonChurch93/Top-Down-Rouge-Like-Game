@@ -7,6 +7,7 @@ import { gustLA4 } from '../marks/gust-la4';
 import { mothDust as diveDust } from './dive-la7';
 import { drakeLanding } from './dive-la6';
 import { owlLanding } from './dive-la2';
+import { mosquitoLanding } from './dive-la3';
 import { duchessSpores, mothSearchEyes } from './vulnerable-la7';
 import { snagFace, staggerSeams } from './vulnerable-la8';
 import { mendFrostbow } from './vulnerable-la5';
@@ -779,6 +780,8 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     }
   }
   if (regular && item.look === 'enemy_la2_night_owlkin') owlLanding(item, sink, elapsed, duration);
+  if (item.look === 'enemy_la3_plague_mosquito' && (regular || reinforcement))
+    mosquitoLanding(item, sink, elapsed, duration);
   if (active && item.form === 'regular' && item.look === 'enemy_la6_ash_drake')
     drakeLanding(item, sink, elapsed, duration);
   // A hit can spend the landing disk before paint. Both fliers share the
