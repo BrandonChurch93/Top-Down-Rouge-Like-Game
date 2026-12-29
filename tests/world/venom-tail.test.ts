@@ -5,6 +5,59 @@ import { drop, hold, type PackJson } from '../../src/world/sheets/pack';
 import { sprayOwn, threatens } from '../../src/sim/boss/breaker-la4';
 import { venomTail } from '../../src/world/venom-tail';
 import { at, bossFixture, enter, rideTo, tick, untilPhase } from '../sim/boss/helpers';
+import { SceneModel } from '../../src/scenes/level/model';
+import { asWorldItem } from '../../src/scenes/level/kinds';
+import { hazard } from '../../src/world/marks/paint';
+import { recorder } from './marks/raster';
+
+it('fires all eight crimson points only on the locked live spokes after a close wrench', () => {
+  const f = bossFixture({ level: 'LA4.1' });
+  const boss = enter(f, 1), fight = f.state.boss!, ring = fight.ring!, spray = sprayOwn(fight);
+  untilPhase(f, 'rest', 'charge');
+  boss.pos = { x: ring.x, y: ring.y };
+  rideTo(f, at(boss.pos, .68, 3));
+  untilPhase(f, 'strike', 'smash');
+  const back = Math.atan2(boss.pos.y - spray.y, boss.pos.x - spray.x);
+  rideTo(f, at(spray, back, 4));
+  untilPhase(f, 'recovery', 'smash');
+  const scene = new SceneModel();
+  const ids = spray.lines.slice();
+  const pack = JSON.parse(readFileSync('public/assets/la4/pack.json', 'utf8')) as PackJson;
+  const draw = () => {
+    const now = f.state.clock.tick;
+    scene.tick(f.state, []);
+    const points: number[] = [];
+    for (const row of scene.list(f.state, .5)) {
+      if (row.kind !== 'hazard' || !ids.includes(row.id)) continue;
+      const sink: PictureSink = { ...recorder(.012, now).sink,
+        part(key, x, y, _w, _h, _turn, _tint, _alpha, _ax, _ay, _add, l, t, r, b) {
+          if (key !== 'field-la4/enemy_la4_giant_dune_scorpion') return;
+          const ray = f.state.hazards.find(h => h.id === row.id)!.shape;
+          if (ray.kind !== 'capsule') throw Error('missing ray');
+          const dx = ray.x1 - ray.x0, dy = ray.y1 - ray.y0;
+          const along = ((x-ray.x0)*dx + (y-ray.y0)*dy) / (dx*dx + dy*dy);
+          expect(along).toBeGreaterThan(0);
+          expect(along).toBeLessThan(1);
+          expect((x-ray.x0)*dy - (y-ray.y0)*dx).toBeCloseTo(0);
+          expect(Math.hypot(r-l, b-t)/2).toBeLessThan(ray.r);
+          points.push(row.id);
+        } };
+      hazard(asWorldItem(row), sink);
+    }
+    return points;
+  };
+  hold(pack);
+  try {
+    while (f.state.clock.tick < spray.liveAt - 1) tick(f);
+    expect(spray.wrench).toBe(true);
+    expect(ids).toHaveLength(8);
+    expect(draw()).toEqual([]);
+    tick(f);
+    expect(draw()).toEqual(ids);
+    while (f.state.clock.tick < spray.endAt) tick(f);
+    expect(draw()).toEqual([]);
+  } finally { drop(pack); }
+});
 
 it('shows one pinned tip and only wedges that actually earn Stinger-Wrench, then releases the tip', () => {
   const f = bossFixture({ level: 'LA4.1' });

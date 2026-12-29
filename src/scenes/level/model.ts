@@ -9107,6 +9107,8 @@ export class SceneModel {
       it.card = 'Lingering Bile, LA3 Flanker, Skirmisher and Sapper';
     }
     if (h.card === CINDER_FALL) it.cinderTop = this.camera.y - this.camera.h / 2;
+    if (h.attack === 'Venom Spray' && h.owner === 'boss' && h.shape.kind === 'capsule')
+      it.state = 'venomSpray';
     if (h.attack === CHAIN_BLAST) {
       it.state = 'cinderBurst';
       // A kill removes the helper, not the armed ring. Leave its hot
