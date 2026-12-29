@@ -7,7 +7,10 @@ import { ticksOf } from '../../../sim/contract/ticks';
 import type { Clip } from '../clip';
 import { stepHz } from '../plan';
 import type { BigAttack, BigClips } from './big';
-import { even } from './big';
+import { deathSprayShare, even } from './big';
+import { effects } from '../../effects/said';
+import { GLASS } from '../ice';
+import { FLAG } from '../../sheets/words';
 import { cardAttack, need } from './cards';
 import type { BigBody } from './painter';
 import type { PartName } from './plan';
@@ -117,7 +120,40 @@ export function chargerGiantBody(part: PartName = GIANT_RAMMER_PART): BigBody {
     times,
     motion: codeMotionOfBig(),
   };
-  // the Giant Battering Rammer alone of this family: his card's last death key is "a short spray, fading" (game-plan/
-  // boss-cards/LA1-borderland-keep.md l.219); the others' cards name elements that are not painted
-  return { id, part, clips, radiusL: g.bodyR, shadowShare: giantShadowShare(id), spray: part === GIANT_RAMMER_PART ? true : undefined };
+  const body = { id, part, clips, radiusL: g.bodyR, shadowShare: giantShadowShare(id) };
+  if (part === GIANT_RAM_PART) return { ...body, behind: brokenSpine(clips) };
+  return { ...body, spray: part === GIANT_RAMMER_PART ? true : undefined };
+}
+
+// LA5 death key 3: the spine breaks above the fallen flank, not at the
+// previous charge's end ring. No live rim or persistent frost patch.
+function brokenSpine(clips: BigClips): NonNullable<BigBody['behind']> {
+  return frames => (item, sink, pose, scale) => {
+    if (pose.clip !== 'death') return;
+    const t = deathSprayShare(clips, pose.t);
+    if (t === undefined || t >= 1) return;
+    const still = (item.flags & FLAG.reduceMotion) !== 0;
+    const fly = still ? .55 : t;
+    const fade = Math.min(1, 6*t, 1.6*(1-t));
+    const amount = effects(sink).dust;
+    const dust = frames('fx-steel/dust-2');
+    if (dust) for (const side of [-1, 1]) {
+      const w = scale * (1 + .8*fly);
+      sink.picture('fx-steel/dust-2', item.x + side*.48*w, item.y - .12*scale,
+        side*w, w*dust.hL/dust.wL, 0, 0xb6a69c, .65*fade*amount, .5, .5);
+    }
+    const name = GLASS.part + '/' + GLASS.fallen[1];
+    const chip = frames(name);
+    if (!chip) return;
+    const count = Math.max(3, Math.round(9*amount));
+    for (let i = 0; i < count; i++) {
+      const side = 2*i/(count-1) - 1;
+      const x = item.x + item.facing * scale * (side * (.66 + fly) - .18);
+      const lift = (.55 + .20*(i%3)) * (1 - .55*Math.abs(side));
+      const y = item.y - scale * (.46*(1-fly) + lift*4*fly*(1-fly));
+      const h = scale * (.18 + .055*((i*5)%4));
+      sink.picture(name, x, y, h*chip.wL/chip.hL, h, side*(1+fly)*item.facing,
+        0xffffff, fade, .5, .5);
+    }
+  };
 }
