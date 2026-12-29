@@ -17,19 +17,31 @@ export function ruinSupport(item: WorldItem): boolean {
 export function citadelSignal(item: WorldItem, sink: WorldSink, key: string,
   x: number, y: number, w: number, h: number, rot: number, bend?: PictureBend): void {
   const { card, stateSince, until } = item, now = sink.now;
-  if (item.state !== 'tell' || !key.endsWith('/' + item.look + '_tell') ||
-      stateSince === undefined || until === undefined || now === undefined || now < stateSince || now >= until) return;
   const pole = item.look === banner;
-  if (pole ? card !== 'Rally, War Banner' && card !== 'Marching Rally, elite War Banner'
-    : card !== 'Raise, Summoner' && card !== 'Rank Raise, elite Summoner') return;
+  const lit = pole && item.litStandard;
+  let t = 0;
+  if (!lit) {
+    if (item.state !== 'tell' || !key.endsWith('/' + item.look + '_tell') ||
+        stateSince === undefined || until === undefined || now === undefined || now < stateSince || now >= until) return;
+    if (pole ? card !== 'Rally, War Banner' && card !== 'Marching Rally, elite War Banner'
+      : card !== 'Raise, Summoner' && card !== 'Rank Raise, elite Summoner') return;
+    const quiet = item.flags & FLAG.reduceMotion || sink.flashing === 'off' || sink.flashing === 'reduced';
+    t = quiet ? .8 : (now - stateSince)/(until - stateSince);
+  }
   const coal = 'fx-cinder/cinder';
   if (!frameInfo(coal)) return;
-  const u = ((pole ? 149/188 : 72/155) - .5)*w, v = (40/192 - 1)*h;
+  const shoulder = lit && !key.endsWith('_strike') && !key.endsWith('_tell');
+  const u = ((shoulder ? 165/188 : pole ? 149/188 : 72/155) - .5)*w;
+  const v = ((shoulder ? 29 : 40)/192 - 1)*h;
   const k = bend && bend.to !== bend.from ? Math.max(0, Math.min(1, (v-bend.from)/(bend.to-bend.from))) : 0;
   const cx = x + u*Math.cos(rot) - v*Math.sin(rot) + k*(bend?.dx ?? 0);
   const cy = y + u*Math.sin(rot) + v*Math.cos(rot) + k*(bend?.dy ?? 0);
-  const quiet = item.flags & FLAG.reduceMotion || sink.flashing === 'off' || sink.flashing === 'reduced';
-  const t = quiet ? .8 : (now - stateSince)/(until - stateSince);
+  // The packed coal's head is on its right. Seat it in the cage with
+  // the tail upright, distinct from the three spreading wind-up sparks.
+  if (lit) {
+    sink.picture(coal, cx, cy, .34*h, .115*h, rot + Math.PI/2, 0xffffff, 1, .84, .5);
+    return;
+  }
   for (const side of [-1, 0, 1]) {
     const a = rot + side * (pole ? .42 : .72) - Math.PI/2;
     const length = h * (.06 + .12*t) * (side ? .75 : 1);
