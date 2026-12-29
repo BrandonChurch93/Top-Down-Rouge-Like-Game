@@ -7,7 +7,7 @@ import { gustLA4 } from '../marks/gust-la4';
 import { mothDust } from './dive-la7';
 import { owlLanding } from './dive-la2';
 import { duchessSpores, mothSearchEyes } from './vulnerable-la7';
-import { snagFace } from './vulnerable-la8';
+import { snagFace, staggerSeams } from './vulnerable-la8';
 import { duchessHem } from '../glade-bomb';
 import { nockLure } from './boss-la7';
 import { plantHerald } from '../herald-stilts';
@@ -847,6 +847,8 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     if (item.look === 'enemy_la8_smoke_chain_bearer' && openBoss && key.endsWith('_open'))
       snagFace(item, sink, x, y, w, h, rot, alpha, bend);
     if (active && item.look === 'enemy_la7_spore_duchess') duchessSpores(item, sink, key, x, y, h, rot, bend);
+    if (item.look === 'enemy_la8_gold_seam_titan' && item.state === 'drumStagger' && openBoss && key.endsWith('_open'))
+      staggerSeams(item, sink, x, y, w, h, rot, alpha, bend);
     if (item.state === 'wallStun') titanImpact(item, sink);
     if (item.state === 'gate') pointChariot(item, sink, x, y, w, h, rot, bend);
     if (item.astrolabe) hostRings(item, sink, key, x, y, w, h, rot, bend);
