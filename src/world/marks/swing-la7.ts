@@ -1,4 +1,6 @@
 import type { WorldSink } from '../../contracts/world';
+import { frameInfo } from '../sheets/pack';
+import { cutting } from './hole';
 
 // R4's second coffer. The caller carries the chain through the cone;
 // the case rolls about the last link, not around a second swing arc.
@@ -18,6 +20,17 @@ export function swingLA7(sink: WorldSink, x: number, y: number, angle: number, s
   const turn = angle + .54 * (Math.max(0, Math.min(1, t)) - .5);
   const c = span * Math.cos(turn), s = span * Math.sin(turn);
   const cx = x - .095 * u + .235 * c, cy = y - .095 * v + .235 * s;
+  // Pivot about the painted case, not the pickup's ground anchor. Pictures
+  // bypass the wall cutter, so keep the cuttable case below at the rim.
+  const key = 'field-loot/chest_elite';
+  const chest = frameInfo(key);
+  if (chest) {
+    const w = .50 * span, h = w * chest.hL / chest.wL;
+    if (!cutting(sink, cx, cy, Math.hypot(w, h) / 2)) {
+      sink.picture(key, cx, cy, w, h, turn, 0xbad8ff, 1, .5, .5);
+      return;
+    }
+  }
   function part(shape: 'box' | 'disc', a: number, b: number, w: number, h: number, colour: number): void {
     sink.add(shape, cx + a * c - b * s, cy + a * s + b * c, w * span, h * span, turn, colour, 1);
   }
