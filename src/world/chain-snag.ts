@@ -1,14 +1,31 @@
 import type { WorldItem, WorldSink } from '../contracts/world';
 import { kitCardNumber } from '../data/index';
 import type { PictureSink } from '../scenes/level/table';
-import type { BossFight } from '../sim/contract';
+import type { BossFight, State } from '../sim/contract';
 import { bombardierOwn } from '../sim/boss/bombardier';
-import { chainOf, SNAG_KEY } from '../sim/boss/bombardier-la8';
+import { chainOf, snagOwn, SNAG_KEY } from '../sim/boss/bombardier-la8';
 import { haulChain } from './effects/haulchain';
 import { FLAG } from './sheets/words';
 
 const BEARER = 'enemy_la8_smoke_chain_bearer';
 const links = haulChain();
+
+// A hit spends the once-only hazard, not the pull. Follow the surviving
+// travel clock without restoring its danger paint. A snag or revive clears it.
+export function spentHaulOf(state: State, now: number, alpha: number) {
+  const fight = state.boss;
+  if (fight?.stage !== 'fight' || !fight.own[SNAG_KEY]) return null;
+  const haul = snagOwn(fight).haul;
+  if (!haul || haul.id < 0 || now < haul.liveAt || now >= haul.endAt ||
+      state.hazards.some(h => h.id === haul.id && h.phase !== 'spent')) return null;
+  const travel = bombardierOwn(fight).ground.find(g => g.id === haul.id)?.travel;
+  if (!travel || !state.enemies.some(e => e.id === fight.enemyId && !e.gone)) return null;
+  const t = (now + alpha - haul.liveAt) / (haul.endAt - haul.liveAt);
+  const dx = haul.x0 - haul.x1, dy = haul.y0 - haul.y1;
+  return { id: haul.id, x: haul.x1 + dx * t, y: haul.y1 + dy * t, x2: haul.x0, y2: haul.y0,
+    half: travel.wideL / 2, heading: Math.atan2(dy, dx), flown: haul.length * t,
+    from: haul.liveAt, until: haul.endAt };
+}
 
 // The lane retires one tick before the haul. Its scheduled end alone
 // doesn't prove a landing: an interrupt clears the fuse but keeps the clock.
@@ -55,6 +72,19 @@ export function unburdened(item: WorldItem, sink: CutSink, x: number, y: number,
     Math.min(left, split), y - h, Math.max(left, split), y);
   sink.part(key, x, y, w, h, rot, tint, alpha, 0.5, 1, false,
     Math.min(split, right), top, Math.max(split, right), y);
+  // The fist can move during rest. Lift only the end above the locked
+  // floor run; bronze catches distinguish it from the dark snag line.
+  if (Number.isFinite(item.x2) && Number.isFinite(item.y2)) {
+    const u = w * (157 / 198 - .5), v = h * (106 / 320 - 1);
+    const grip = { x: x + u*Math.cos(rot) - v*Math.sin(rot), y: y + u*Math.sin(rot) + v*Math.cos(rot) };
+    links({ ...grip, x2: item.x2, y2: item.y2 }, sink);
+    const dx = item.x2 - grip.x, dy = item.y2 - grip.y;
+    const count = Math.ceil(Math.hypot(dx, dy) / .14);
+    for (let k = 0; k < count; k++) {
+      const t = (k + .5) / count;
+      sink.add('box', grip.x + dx*t, grip.y + dy*t, .062, .016, Math.atan2(dy, dx), 0xbf8a45, alpha);
+    }
+  }
   return true;
 }
 
@@ -68,6 +98,18 @@ export function snagCenser(it: WorldItem, sink: CutSink): boolean {
   const scale = Math.min(it.size / 36, 0.012);
   const turn = it.flags & FLAG.reduceMotion ? 0 : (it.flown ?? 0) / (25 * scale) * (Math.cos(it.angle) < 0 ? -1 : 1);
   const x = it.x, y = it.y;
+  // Keep the coal trail inside the outgoing leading band. No sparks
+  // on the burst, the safe refill or the return.
+  if (it.form === 'censer-out' && (it.flown ?? 0) > .36 && !(it.flags & FLAG.reduceMotion)) {
+    const c = Math.cos(it.angle), s = Math.sin(it.angle);
+    for (let i = 0; i < 6; i++) {
+      const t = ((it.flown ?? 0) * 2 + i / 6) % 1;
+      const back = .31 + .55*t, side = (i % 2 ? 1 : -1) * (.07 + .18*t);
+      if (back > (it.flown ?? 0)) continue;
+      sink.add('diamond', x - back*c - side*s, y - back*s + side*c, .16*(1-t), .045,
+        it.angle, i % 2 ? 0xffb13b : 0xffeb91, 1-t);
+    }
+  }
   sink.add('disc', x, y + 19 * scale, 24 * scale, 8 * scale, 0, 0x201817, 0.35);
   sink.part(tell(it.picture === 2), x, y, 198 * scale, 320 * scale, turn, 0xffffff, 1,
     165 / 198, 40 / 320, false, x - 33 * scale, y - 34 * scale, x + 33 * scale, y + 31 * scale);

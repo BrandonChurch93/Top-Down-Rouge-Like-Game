@@ -45,7 +45,7 @@ import { GLAMOUR_POP, glamourCopies } from '../../world/bodies/glamour-copy';
 import { SPORE_BUD } from '../../world/spore-buds';
 import { GLAMOUR_RULE, glamourMeasures } from '../../sim/enemies/glamour';
 import { shapeTouchesRider } from '../../sim/rider/geometry';
-import { censerImpactOf, chainSnagOf } from '../../world/chain-snag';
+import { censerImpactOf, chainSnagOf, spentHaulOf } from '../../world/chain-snag';
 import { solarPause } from '../../world/effects/solar-orb';
 import { steelTouches } from '../../world/effects/steel-touch';
 import { bossLane } from '../../world/effects/boss-flight';
@@ -5105,6 +5105,15 @@ export class SceneModel {
     // his hand, on the ground. PICK (the effects' painter's words name the lane's mark below it and the
     // bodies over it): right over the kegs' shadows, by their own reason. To undo: move this one call.
     this.haulChains(state, now, a, seen);
+    const returning = spentHaulOf(state, now, a);
+    if (returning && lookFor(KEG_KIND, KEG_CHAIN, '')) {
+      const { id, x, y, x2, y2, half } = returning;
+      const chain = this.item(KEG_KIND, id, x, y, half);
+      chain.look = KEG_CHAIN;
+      chain.x2 = x2;
+      chain.y2 = y2;
+      if (this.reduceMotion) chain.flags |= FLAG.reduceMotion;
+    }
 
     // The knight's weapons' shapes that lie on the ground (kit/REQUESTS.md R60; the lead's ruling of Dec 3,
     // 2026, 9:02 AM MT: "those two looks before the bodies"; kinds.ts, GROUND_SHAPE_LOOKS): under every body,
@@ -5542,6 +5551,10 @@ export class SceneModel {
       }
     };
     if (lookFor(KEG_KIND, KEG_ROLL, '') !== null) {
+      if (returning && seen(returning.x, returning.y, returning.half)) {
+        const { id, x, y, half, heading, flown, from, until } = returning;
+        putRoll(id, x, y, half, heading, flown, from, until);
+      }
       for (const h of state.hazards) {
         const roll = rollOf(h);
         if (roll === null || !(roll.rolls || roll.lies)) continue;
@@ -5797,7 +5810,10 @@ export class SceneModel {
       // wrote it; the step is given for the ground too (the tick he came down, or the first the scene saw
       // him), so that a landing has its own first tick.
       if (e.form === BOSS_FORM) {
-        if (e.body === HAUL_BOSS) it.censerOut = !!bowl;
+        if (e.body === HAUL_BOSS) {
+          it.censerOut = !!bowl;
+          if (bowl) { it.x2 = bowl.x2; it.y2 = bowl.y2; }
+        }
         if (fight?.enemyId === e.id && fight.own[KEEP_THE_HEAD_KEY]) it.seraphHeadOut = seraphHeadOut(fight);
         it.pose = poseWord(e.pose);
         it.poseSince = this.moments.poseSinceOf(e.id, it.pose);
