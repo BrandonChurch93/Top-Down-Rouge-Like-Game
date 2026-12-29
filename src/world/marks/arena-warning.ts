@@ -15,26 +15,30 @@ export function glacierWarning(it: WorldItem, sink: WorldSink): void {
   // The wall can wait indefinitely even with the rider's pivot inside.
   // Fade only partway: the sign clears when the two radii actually meet.
   const alpha = Math.max(.72, Math.min(1, room / (stroke * 5)));
-  const reach = room * 0.36;
-  // Keep the V broad along the tangent as its radial depth collapses.
-  // Limit the chord's outward drift to leave room for the dark corners.
-  const arm = Math.min(1.5 * stroke, Math.sqrt(.065 * r * room));
-  const span = Math.min(Math.max(reach, arm), r * Math.sin(step / 3));
-  const length = Math.hypot(reach, span);
-  const tilt = Math.atan2(span, reach);
-  const middle = r + room * 0.56;
+  // The two doorway cues can extend inward onto open snow when the gap
+  // is subpixel. Pin them to the moving wall, not a false future radius.
+  const doorwayRoom = Math.max(room, stroke);
+  const spanFor = (depth: number) => Math.min(r * Math.sin(step / 3),
+    Math.max(depth * .36, Math.min(1.5 * stroke, Math.sqrt(.065 * r * depth))));
+  const clearance = 2.5 * spanFor(doorwayRoom) / r;
 
   const bracket = (a: number, doorway: boolean): void => {
+    const depth = doorway ? doorwayRoom : room;
+    const ink = Math.min(stroke, depth * .2);
+    const reach = depth * .36, span = spanFor(depth);
+    const middle = it.size - depth * .44;
+    const length = Math.hypot(reach, span);
+    const tilt = Math.atan2(span, reach);
     const c = Math.cos(a), s = Math.sin(a);
     // The arms meet at their inward ends. Lay both ink strokes before the
     // pale strokes so the join reads as one open bracket against the ice.
     for (let pass = 0; pass < 2; pass++) {
-      const broad = pass === 0 ? width * 1.65 : width * 0.85;
+      const broad = pass === 0 ? ink * 1.65 : ink * 0.85;
       const colour = pass === 0 ? NEUTRAL.outer : NEUTRAL.inner;
       for (let side = -1; side <= 1; side += 2) {
         const offset = side * span / 2;
         sink.add('box', it.x + c * middle - s * offset, it.y + s * middle + c * offset,
-          length + (pass === 0 ? width * 0.85 : 0), broad, a + side * tilt, colour, doorway ? 1 : alpha);
+          length + (pass === 0 ? ink * 0.85 : 0), broad, a + side * tilt, colour, doorway ? 1 : alpha);
       }
     }
   };
@@ -54,7 +58,7 @@ export function glacierWarning(it: WorldItem, sink: WorldSink): void {
       const pale = outer - width * 0.24;
       sink.add('sector', it.x, it.y, pale, pale, centre, NEUTRAL.inner, alpha, run - width * 0.24 / pale, (r + width * 0.24) / pale);
     }
-    if (Math.abs(offset) > gate + 2.5 * span / r) bracket(a, false);
+    if (Math.abs(offset) > gate + clearance) bracket(a, false);
   }
   // The ordinary bracket directly under the sprite disappears behind
   // the horse. Keep both shoulders of its route legible instead.

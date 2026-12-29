@@ -3,7 +3,7 @@ import { SceneModel } from '../../../src/scenes/level/model';
 import { glacierWarning } from '../../../src/world/marks/arena-warning';
 import { warning } from '../../../src/world/marks/paint';
 import { NEUTRAL } from '../../../src/world/marks/numbers';
-import { enter, lordFixture, rideTo, tick, ticks, toPhase, untilStep } from '../../sim/boss/lords/helpers';
+import { enter, hit, lordFixture, rideTo, tick, ticks, toPhase, untilStep } from '../../sim/boss/lords/helpers';
 import { inPart, item, recorder } from './raster';
 
 it('F3 marks the future wall in separate runs with open arms pointing into safe ground, then clears', () => {
@@ -67,8 +67,20 @@ it('keeps inward arms legible through a late F3 wait until the entire rider clea
       expect(d).toBeLessThanOrEqual(ring.r);
     }
   }
+  // Just the last sliver of the mount is out. The wall is still waiting,
+  // even though the strip between the two radii is less than one pixel.
+  rideTo(f, { x: ring.x + rim - rider + point/2, y: ring.y });
+  tick(f);
+  expect(hit(f, 1).dealt).toBe(0);
+  const tips = paint().filter(p => p.shape === 'box' && p.colour === NEUTRAL.inner && p.sy >= point);
+  for (const side of [-1, 1]) {
+    const pair = tips.filter(p => p.x > ring.x + rim*.85 && side*(p.y-ring.y) > 1);
+    expect(pair).toHaveLength(2);
+    for (const arm of pair) expect(arm.sx).toBeGreaterThan(8*point);
+  }
   rideTo(f, { x: ring.x + rim - rider - .01, y: ring.y });
   tick(f);
   expect(ring.r).toBe(rim);
   expect(paint()).toHaveLength(0);
+  expect(hit(f, 1).dealt).toBeGreaterThan(0);
 });
