@@ -28,8 +28,12 @@ export function rideCaps(file: LayoutFile, screen: string, keys: Bindings, focus
   const primary = land ? START : RIDE_OUT;
   const starts = focus === primary || (land && level !== undefined && focus === sealControl(level));
   const elements = file.elements.map((el): LayoutElement => {
-    if (el.name === 'key legend' && leave && el.children) {
-      return { ...el, children: el.children.map(c => c.name === 'cap Esc' ? { ...c, text: leave } : c) };
+    if (el.name === 'key legend' && el.children) {
+      return { ...el, children: el.children.map(c => {
+        if (c.name === 'cap Esc' && leave) return { ...c, text: leave };
+        if (c.name === 'cap Enter' && enter) return { ...c, text: enter };
+        return c;
+      }) };
     }
     if (!el.box || !el.name.startsWith('turn cap ')) return el;
     const way = TURN_WAYS.find(w => el.name === (w.step < 0 ? 'turn cap [' : 'turn cap ]'));
