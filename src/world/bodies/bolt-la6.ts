@@ -16,7 +16,7 @@ export function boltBendLA6(item: WorldItem, sink: WorldSink, key: string,
       now === undefined || stateSince === undefined || until === undefined || !(now >= stateSince && now < until)) return;
   const base = (key.startsWith('field-la6-tough/') ? 'field-la6-tough/' : 'field-la6/') + look;
   if (state !== 'strike' && state !== 'recover') return;
-  if (key !== base + '_strike' && !(state === 'recover' && key === base)) return;
+  if (key !== base + '_strike' && !(key === base && (state === 'recover' || form === 'regular'))) return;
 
   const t = 3*(now - stateSince)/(until - stateSince);
   let reach: number, drop: number;
@@ -25,6 +25,21 @@ export function boltBendLA6(item: WorldItem, sink: WorldSink, key: string,
     // the shoulder, then lift the trailing sleeve clear of the belt.
     reach = .072 + .046*ease(t) - .182*ease(t - 1) + .022*ease(t - 2);
     drop = -.018 - .046*ease(t - 1) + .028*ease(t - 2);
+    if (key === base) {
+      // Standing cut: drive the palm (139,69) and its cinder together
+      // along the bolt's bearing. Leave the staff and hem out of the cast.
+      const push = Math.abs(w)*reach;
+      const du = push*Math.cos(item.angle - rot)/w;
+      const dv = push*Math.sin(item.angle - rot)/h + drop;
+      const points = [];
+      for (const y of [0, 43, 92, 134, 192]) {
+        for (const x of [0, 96, 136, 175]) {
+          const weight = x >= 136 && (y === 43 || y === 92) ? 1 : 0;
+          points.push({ u: x/175, v: y/192, du: du*weight, dv: dv*weight });
+        }
+      }
+      return { from: 0, to: -h, dx: 0, dy: 0, pins: { columns: 4, points } };
+    }
   } else {
     // The retained strike and standing cut share one recovery clock.
     // Lower the palm, gather it in, then let the walking pose take over.
