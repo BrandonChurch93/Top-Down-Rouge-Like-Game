@@ -23,6 +23,8 @@ function openingShots() {
     ['fx-longbow/arrow', 4096],
     ['fx-hatchet/flight', 5120],
     ['fx-glaive/flight', 6144],
+    // The ball, its afterimages and the grip links share one dedicated sheet.
+    ['fx-flail/ball', 11 * 1024],
   ] as const) {
     const sheet = sheets.find(s => s.group === frame.split('/')[0]);
     if (!sheet) continue;
