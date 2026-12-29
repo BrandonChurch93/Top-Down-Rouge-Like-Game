@@ -1467,7 +1467,8 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       heading: h, line: 470, form: 'disk', forms: t ? 'disk + summon, then a ring round it' : 'disk + summon', waits: [], ...(t ? { trim: t.name } : {}),
       acts: [{
         tell: ticks(n('tell_s')), strike: ticks(n('strike_s')), rush: 0,
-        marks: [mark({ form: 'disk', cls: cls(h), tell: ticks(n('tell_s')), live: ticks(n('strike_s')), make: (l) => ({ shape: disk(l.ox + l.ux * n('ahead_L'), l.oy + l.uy * n('ahead_L'), n('reach_L')), motion: STAND }) }), ...echo],
+        // Only the S1 snap hurts. The remaining strike poses settle the Redcaps and lower the hoop.
+        marks: [mark({ form: 'disk', cls: cls(h), tell: ticks(n('tell_s')), live: IMPACT, make: (l) => ({ shape: disk(l.ox + l.ux * n('ahead_L'), l.oy + l.uy * n('ahead_L'), n('reach_L')), motion: STAND }) }), ...echo],
       }],
       summon,
       when: (look) => {

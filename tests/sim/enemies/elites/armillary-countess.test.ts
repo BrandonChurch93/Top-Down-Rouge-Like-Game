@@ -24,7 +24,9 @@ describe('Armillary Countess (ENEMIES-elites.md l.461)', () => {
       misses: (n) => [{ x: n('ahead_L') + n('reach_L') + n('reach_L'), y: 0 }],
       after: (bed, seen, n) => {
         expect(seen.laid.filter((l) => l.harm).map((l) => l.form)).toEqual(['disk']);
-        expect(seen.laid.find((l) => l.harm)!.cls).toBe('Graze');
+        const snap = seen.laid.find((l) => l.harm)!;
+        expect(snap.cls).toBe('Graze');
+        expect(snap.endAt - snap.liveAt, 'safe to ride back in after the S1 snap').toBe(1);
         expect(bed.children.length).toBe(n('batch'));
         // Every child rises inside the ring.
         for (const c of bed.children) expect(Math.hypot(c.pos.x - n('ahead_L'), c.pos.y)).toBeLessThanOrEqual(n('reach_L'));
