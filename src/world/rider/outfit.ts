@@ -7,6 +7,7 @@ import { FEATHERS, GRYPHON, lightFeathers } from './gryphon-light';
 import { embroider, ridingFabric } from './riding-cloth';
 import { loadPlate, mountedKnight, seatPlate } from './plates';
 import { marshalCape } from './marshal-cape';
+import { prism } from './prism';
 import { swordSheaths } from './sword-sheaths';
 
 // Catalogue materials (KN1, CO1–4, CO8–13). The stock plate and crimson cloth
@@ -181,7 +182,10 @@ export class RiderOutfit {
       const image = ctx.getImageData(0, 0, width, height);
       if (feather) lightFeathers(image, feather);
       else if (fabric) embroider(image, name, fabric);
-      else if (palette) finishMetal(image, palette, mounted, this.dye && this.plate);
+      else if (palette) {
+        finishMetal(image, palette, mounted, this.dye && this.plate);
+        if (mounted && palette === dyes.dye_many_coloured) prism(image);
+      }
       ctx.putImageData(image, 0, 0);
     }
     if (marshal) marshalCape(ctx, name);
