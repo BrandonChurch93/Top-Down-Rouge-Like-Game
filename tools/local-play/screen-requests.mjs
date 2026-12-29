@@ -1,6 +1,13 @@
 // One promise per emitted screen chunk, not per pose. The two bar maps,
 // for example, both select exports from the very same script.
 export function screenRequests(onFailure = () => {}) {
+  // Only the opening plan and its selected pose can report a Title stall.
+  // Let a single rejected import recover quietly on its next URL.
+  const titleWait = name => {
+    if (/^\.\/(?:map_title-|layouts-\w+-title-)/.test(name)) {
+      globalThis.dispatchEvent?.(new Event('dusk-title-wait'));
+    }
+  };
   const chunks = new Map();
   const waiting = new Set();
   let interrupted = new Set();
@@ -29,7 +36,7 @@ export function screenRequests(onFailure = () => {}) {
           start();
         };
         waiting.add(retry);
-        timer = setTimeout(retry, 12_000);
+        timer = setTimeout(() => { titleWait(name); retry(); }, 12_000);
         start();
       });
       held = loading.finally(() => {
@@ -39,6 +46,7 @@ export function screenRequests(onFailure = () => {}) {
         globalThis.removeEventListener?.('offline', lost);
       }).catch(error => {
         held = undefined;
+        if (next > 1) titleWait(name);
         // A replacement URL still points to the old build. Check the entry
         // independently; do not hold up Back / Try Again on that request.
         onFailure();
