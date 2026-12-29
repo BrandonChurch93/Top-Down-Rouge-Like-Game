@@ -4294,7 +4294,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // the notice it had come to read, before it was ever drawn. A screen not yet laid takes no press, as on
     // every other screen (`layScreen`: "nothing of it can be pressed"). To undo: `!stale` out of the condition.
     if (!stale && noticeOpen() && (!byMouse || e.button === MOUSE_LEFT)) { core.act(BACK); e.preventDefault(); return; }
-    if (list !== null) {
+    // Collect is already queued. The outgoing reward list must not
+    // capture a fresh stick landing before the first combat reading.
+    if (list !== null && !(e.pointerType === 'touch' && under === null && closingChest())) {
       // A second finger on a list drags nothing (row O1523); the mouse presses as it did.
       if (!byMouse && secondFinger(drag ?? slide, taps, e.pointerId, e.isPrimary)) { e.preventDefault(); return; }
       // A press on the track beside the thumb brings the thumb there; along the bar's own way (the pan bar lies sideways: row O766).
