@@ -31,7 +31,10 @@ export function codePanel(action: Action, dismissed: () => void): () => void {
   panel.setAttribute('aria-label', title.textContent);
   const note = document.createElement('p');
   note.id = 'manual-code-help';
-  note.textContent = words(exporting ? 'menu.save.export_manual' : 'menu.save.import_paste');
+  // The modal covers Settings, including the warning about an unfinished ride.
+  note.textContent = exporting
+    ? [words('menu.settings.save_scope'), words('menu.save.export_manual')].join(' ')
+    : words('menu.save.import_paste');
   const field = document.createElement('textarea');
   field.readOnly = exporting;
   field.autocapitalize = 'off';
