@@ -67,7 +67,7 @@ import { steelTouches } from '../../world/effects/steel-touch';
 import { bossLane } from '../../world/effects/boss-flight';
 import { ROC_ROLL, rocRoll } from '../../world/wastes-counter';
 import { listCommittedLanding, smugglerImpact } from '../../world/committed-landing';
-import { GREED_TURN, greedTurn } from '../../world/greed-turn';
+import { GREED_TURN, greedTurn, skidBearing } from '../../world/greed-turn';
 import { KEEP_THE_HEAD_KEY } from '../../sim/boss/skylord-la8';
 import { skylordOwn } from '../../sim/boss/skylord';
 import { FEEDING_REACH } from '../../sim/boss/skylord-la3';
@@ -6112,6 +6112,15 @@ export class SceneModel {
         if (this.pull.liftGem(g, allFlying)) continue;
       }
       this.stampLoot('gem', g.id, g.pos.x, g.pos.y).look = gemLook(g.tier);
+    }
+    const skid = fight && skidBearing(state);
+    if (typeof skid === 'number') {
+      const it = this.item('prop', -1, state.rider.pos.x, state.rider.pos.y, this.loose);
+      it.look = GREED_TURN;
+      it.state = 'shied';
+      it.angle = skid;
+      it.t = 1;
+      it.value = settingNumber('tithe_rider.greed_coins');
     }
     if (fight) for (const cue of greedTurn(state)) {
       const it = this.item('prop', -1, cue.x, cue.y, this.loose);

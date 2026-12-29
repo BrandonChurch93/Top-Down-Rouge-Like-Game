@@ -4,7 +4,7 @@ import { ticksOf } from '../../src/sim/index';
 import { STEER_GRID } from '../../src/sim/contract/index';
 import { runnerOwn } from '../../src/sim/boss/runner';
 import { MOLTEN_TRAIL_KEY, moltenTrailOwn } from '../../src/sim/boss/runner-la6';
-import { greedTurn } from '../../src/world/greed-turn';
+import { GREED_TURN, greedTurn, paintGreedTurn } from '../../src/world/greed-turn';
 import { fightOf } from '../sim/boss/role-helpers';
 import { SceneModel } from '../../src/scenes/level/model';
 import { layItem } from '../../src/scenes/level/table';
@@ -61,6 +61,23 @@ it('banks cooled Tithe coins once, then leaves no trap at the Runner exit', ({ o
     }
     const b = state.boss;
     if (!b?.own[MOLTEN_TRAIL_KEY]) return;
+    if (pose === 'shied' && b.open && banked === 3) {
+      const body = state.enemies.find(e => e.id === b.enemyId)!;
+      const cue = scene.list(state, 1).find(it => it.look === GREED_TURN && it.state === 'shied');
+      const dx = body.pos.x - state.rider.pos.x, dy = body.pos.y - state.rider.pos.y;
+      expect(cue?.angle).toBeCloseTo(Math.atan2(dy, dx));
+      const { sink, parts } = recorder(.02, state.clock.tick);
+      paintGreedTurn(cue!, sink);
+      const trail = parts.filter(p => p.shape === 'diamond' && p.colour === 0x241b1a);
+      expect(trail).toHaveLength(3);
+      let last = 0;
+      for (const p of trail) {
+        const x = p.x - state.rider.pos.x, y = p.y - state.rider.pos.y;
+        expect(x * dy - y * dx).toBeCloseTo(0);
+        expect(x * dx + y * dy).toBeGreaterThan(last);
+        last = x * dx + y * dy;
+      }
+    }
     cool ||= runnerOwn(b).patches[0]?.until ?? 0;
     const age = state.clock.tick - cool;
     if (!cool || age < 0 || age > ticksOf(2)) return;
