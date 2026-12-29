@@ -33,6 +33,7 @@ import { BELL_LOOK, CATHEDRAL_LOOK, COMET_LOOK, FLAIL_LOOK, RAY_LOOK, SNARES_SPR
 import type { AshBody, BlastBody, DeadBody } from './bodies';
 import { dreadStandard } from './body-box';
 import { bossBodyCues, bossFloorCues } from './boss-cues';
+import { courtierArchesOf } from '../../world/courtier-arches';
 import { MARKSMAN_KEY, marksmanOwn } from '../../sim/boss/marksman';
 import { huntHand } from '../../world/wolf-count';
 import { bloomCue } from '../../world/backdraft-bloom';
@@ -5302,6 +5303,16 @@ export class SceneModel {
     // The Muster Line's row where it hurts (muster-band.ts; the lead's rulings of Dec 6, 2026, 3:14 and
     // 3:19 PM MT): over every mark's fill, the gust's too, and under every body.
     if (fight) this.musterBands(state, now, a);
+
+    // The mouth sits inside the striped thorn patch. Keep the silver
+    // flowers above its fill, below bodies, flying bolts and danger rims.
+    if (fight?.stage === 'fight') {
+      const arches = courtierArchesOf(state, fight);
+      if (arches && lookFor('warning', arches.look, '')) {
+        const it = this.item('warning', 0, arches.x, arches.y, arches.size);
+        Object.assign(it, arches);
+      }
+    }
 
     // THE SHADOW OF EACH KEG IN THE AIR (kegs.ts, KEG_SHADOW_FORM; the lead's ruling of Dec 7, 2026, 4:20 PM
     // MT: "the keg's shadow an item of its own, laid under the bodies with the ring, and the keg in the air
