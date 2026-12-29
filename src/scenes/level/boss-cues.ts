@@ -22,6 +22,7 @@ import { captainMuster } from '../../world/captain-muster';
 import { ettinSide } from '../../world/ettin-side';
 import { frostBreathStage } from '../../world/frost-throat';
 import { fusedGrooveState } from '../../world/fused-groove';
+import { thornTie } from '../../world/thorn-string';
 import { hartHinge } from '../../world/hart-hinge';
 import { heraldStilts, HERALD_STILTS } from '../../world/herald-stilts';
 import { hostSquare } from '../../world/host-square';
@@ -129,6 +130,7 @@ export function bossBodyCues(it: DrawItem, state: State, fight: BossFight, e: En
   if (it.look === 'enemy_la5_avalanche_ettin') it.ettinSide = ettinSide(fight);
   it.cutLoose = cutLooseOf(state, e.id, alpha);
   it.groove = fusedGrooveState(fight, e.id);
+  if (it.look === 'enemy_la2_briar_huntmistress') it.thornTie = thornTie(fight, now);
   it.arbiterAngles = arbiterAngles(fight, now);
   const breath = frostBreathStage(fight, e.id);
   if (breath) {

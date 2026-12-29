@@ -1,9 +1,63 @@
 import { expect, it } from 'vitest';
+import { SceneModel } from '../../src/scenes/level/model';
+import { layItem } from '../../src/scenes/level/table';
+import { marksman, marksmanOwn } from '../../src/sim/boss/marksman';
+import { hold, drop, type PackJson } from '../../src/world/sheets/pack';
+import pack from '../../public/assets/la2/pack.json';
+import { at, rideTo, roleFixture, tick, until, untilPhase } from '../sim/boss/role-helpers';
 import type { Shot } from '../../src/sim/boss/marksman';
 import { thornOwn, thornStakes } from '../../src/sim/boss/marksman-la2';
 import type { BossFight, Ctx, Enemy, State } from '../../src/sim/contract/index';
 import { thornString } from '../../src/world/thorn-string';
 import { recorder } from './marks/raster';
+
+it('shows both future roots at lock and releases the bow thread on a cross-shot, not on post expiry', () => {
+  const f = roleFixture(frame => marksman(frame, [thornStakes()]), 'Marksman', false, 2);
+  const ring = f.fight.ring!, scene = new SceneModel();
+  const vine = thornOwn(f.fight), loop = marksmanOwn(f.fight);
+  f.body.pos = at(ring, 2 / 3, ring.r / 2);
+  f.body.prev = { ...f.body.pos };
+  rideTo(f, at(ring, 5 / 2, ring.r / 3));
+  tick(f);
+  const draw = () => {
+    scene.tick(f.state, []);
+    const body = scene.list(f.state, 1).find(it => it.kind === 'enemy' && it.id === f.body.id)!;
+    const { sink, parts } = recorder(.02, f.state.clock.tick);
+    const roots: number[][] = [];
+    sink.picture = (key, x, y) => { if (key === 'floor-la2/growth_7') roots.push([x, y]); };
+    thornString(f.state, sink);
+    layItem(body, sink);
+    return { roots, thread: parts.filter(p => p.colour === 0xe0e6b1), tie: body.thornTie };
+  };
+  const land = pack as unknown as PackJson;
+  hold(land);
+  try {
+    const lock = draw();
+    expect(lock.roots).toHaveLength(2);
+    expect(lock.thread).toHaveLength(0);
+    untilPhase(f, 'recovery', 'fan');
+    expect(lock.roots).toEqual(vine.stakes.map(s => [s.x, s.y]));
+    const raised = draw();
+    expect(raised.roots).toHaveLength(0);
+    expect(raised.thread.length).toBeGreaterThan(0);
+    const mid = raised.tie!;
+    const dir = Math.atan2(mid.y - f.body.pos.y, mid.x - f.body.pos.x);
+    rideTo(f, at(mid, dir, 1));
+    until(f, () => loop.attack === 'burst' && loop.phase === 'tell', 'cross-shot lock');
+    const first = loop.shots[0]!;
+    rideTo(f, at(mid, dir + Math.PI / 2, 1));
+    until(f, () => f.state.clock.tick === first.endAt - 1, 'last flying tick');
+    expect(draw().thread.length).toBeGreaterThan(0);
+    until(f, () => vine.earned, 'cut');
+    expect(f.state.clock.tick).toBeLessThan(vine.until);
+    expect(draw().thread).toHaveLength(0);
+    until(f, () => f.fight.open, 'counter after the burst');
+    expect(loop.burst.shown).toBe(f.kit.burst.count);
+    expect(f.fight.openUntil - f.state.clock.tick).toBe(f.ctx.ticks(f.data.number('huntmistress.stake_open_s')));
+  } finally {
+    drop(land);
+  }
+});
 
 const burst: Shot = {
   id: 35, attack: 'burst', nth: 1, x0: 2, y0: -3, x1: 2, y1: 6,

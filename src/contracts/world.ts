@@ -58,6 +58,7 @@ export interface BossCues {
   emptyBanner?: EmptyBanner | undefined;
   cutLoose?: CutLoosePose | undefined;
   groove?: 'glow' | 'flare' | 'fused' | undefined;
+  thornTie?: { x: number; y: number } | undefined;
   arbiterAngles?: number | undefined;
   /** The one-hit cap has cleared both pairs before First Light's strike ends. */
   firstLightSpent?: true | undefined;

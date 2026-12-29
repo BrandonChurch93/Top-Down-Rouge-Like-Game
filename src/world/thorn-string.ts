@@ -1,15 +1,55 @@
-import type { WorldSink } from '../contracts/world';
+import type { PictureBend, WorldSink } from '../contracts/world';
 import { marksmanOwn, MARKSMAN_KEY } from '../sim/boss/marksman';
 import { thornOwn, THORN_STAKES_KEY } from '../sim/boss/marksman-la2';
-import type { State } from '../sim/contract/index';
+import type { BossFight, State, Vec } from '../sim/contract/index';
+
+/** Only the raised, uncut vine pulls on the bow. The solid posts outlive it. */
+export function thornTie(fight: BossFight, now: number): Vec | undefined {
+  if (fight.stage !== 'fight' || !fight.own[THORN_STAKES_KEY]) return;
+  const vine = thornOwn(fight);
+  const [a, b] = vine.stakes;
+  if (vine.tether && now < vine.until && a && b) return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+}
+
+/** Upper limb on the foot-anchored 199x320 cuts, above the bend's full-motion row.
+ * Leave gaps in the slack thread so it cannot read as another straight shot. */
+export function bowThread(tie: Vec, sink: Pick<WorldSink, 'add' | 'pointL'>, key: string,
+  x: number, y: number, w: number, h: number, rot: number, bend?: PictureBend): void {
+  const u = ((key.endsWith('_strike') ? 119 : key.endsWith('_tell') ? 144 : 148) / 199 - .5) * w;
+  const v = -h * .98;
+  const ax = x + u * Math.cos(rot) - v * Math.sin(rot) + (bend?.dx ?? 0);
+  const ay = y + u * Math.sin(rot) + v * Math.cos(rot) + (bend?.dy ?? 0);
+  const dx = tie.x - ax, dy = tie.y - ay;
+  const length = Math.hypot(dx, dy);
+  const count = Math.ceil(length / .34), sag = Math.min(.62, length * .13);
+  const width = Math.max(.024, sink.pointL ?? 0);
+  for (let i = 0; i < count; i++) {
+    const t = (i + .5) / count;
+    const slope = dy + 4 * sag * (1 - 2 * t);
+    sink.add('box', ax + t * dx, ay + t * dy + 4 * sag * t * (1 - t),
+      .68 * Math.hypot(dx, slope) / count, width, Math.atan2(slope, dx), 0xe0e6b1, .78);
+  }
+}
 
 /** Under the M2 warning. The fan's neutral preview is retired at recovery;
  * the real, passable string survives until flown() cuts it or the posts expire. */
-export function thornString(state: Pick<State, 'boss' | 'clock'>, sink: Pick<WorldSink, 'add' | 'pointL'>): void {
+export function thornString(state: Pick<State, 'boss' | 'clock'>, sink: Pick<WorldSink, 'add' | 'pointL' | 'picture'>): void {
   const fight = state.boss;
   if (fight?.stage !== 'fight' || !fight.own[THORN_STAKES_KEY] || !fight.own[MARKSMAN_KEY]) return;
   const vine = thornOwn(fight);
   const now = state.clock.tick;
+  // The reserved outer darts may miss. Show the two future roots from lock,
+  // not a solid post or a taut string until both darts have actually missed.
+  const loop = marksmanOwn(fight);
+  if (vine.reserved && loop.attack === 'fan') {
+    for (const mark of loop.neutral) {
+      if (mark.kind !== 'circle') continue;
+      sink.add('disc', mark.x, mark.y, mark.r, mark.r, 0, 0x23251e, .86);
+      sink.add('disc', mark.x, mark.y, mark.r * .8, mark.r * .8, 0, 0xdde8a8, .9);
+      sink.picture('floor-la2/growth_7', mark.x, mark.y, mark.r * 2.6, mark.r * 2.2, 0, 0xffffff, 1, .5, .8);
+    }
+    return;
+  }
   if (!vine.tether || now >= vine.until) return;
   const [a, b] = vine.stakes;
   if (!a || !b) return;
@@ -28,7 +68,7 @@ export function thornString(state: Pick<State, 'boss' | 'clock'>, sink: Pick<Wor
   // still gets delivered at endAt. Use neither the rider nor the moving dart.
   let first = vine.until;
   let along = 0, span = 0, across = 0;
-  for (const shot of marksmanOwn(fight).shots) {
+  for (const shot of loop.shots) {
     if (shot.attack !== 'burst' || shot.endAt <= now || shot.endAt >= first) continue;
     const u = dx * (shot.y0 - a.y) - dy * (shot.x0 - a.x);
     const v = dx * (shot.y1 - a.y) - dy * (shot.x1 - a.x);
