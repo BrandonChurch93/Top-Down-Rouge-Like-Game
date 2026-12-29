@@ -98,7 +98,7 @@ function standingHook(item: WorldItem, t: number, w: number, h: number, rot: num
 // Only the upright 153x192 field painting is guaranteed during Resume.
 // Turn its rim around the axle, not the foot. The pupil inside the brass
 // bezel follows the locked lane even when the rider crosses behind it.
-function giantRoll(item: WorldItem, t: number, w: number, h: number, rot: number): PictureBend {
+function standingRoll(item: WorldItem, t: number, w: number, h: number, rot: number): PictureBend {
   const turn = item.state === 'tell' ? -.23 * ease(t * 2) + .15 * ease((t - .5) * 3)
     : item.state === 'strike' ? -.08 + .43 * ease(t) : .35;
   const c = Math.cos(turn) - 1, s = Math.sin(turn);
@@ -141,9 +141,13 @@ export function meleeBendLA8(item: WorldItem, sink: WorldSink, key: string,
       item.card === 'Hook, Swarmer' && (tell || strike);
     if (giant || regular) return standingHook(item, t, w, h, rot);
   }
-  if (item.form === 'giant' && item.look === 'enemy_la8_giant_brazen_eye_wheel' &&
-      key === 'field-la8/enemy_la8_brazen_eye_wheel' && (tell || strike || item.state === 'crouch') &&
-      now < item.until && w) return giantRoll(item, t, w, h, rot);
+  if (key === 'field-la8/enemy_la8_brazen_eye_wheel' && now < item.until && w) {
+    const giant = item.form === 'giant' && item.look === 'enemy_la8_giant_brazen_eye_wheel' &&
+      (tell || strike || item.state === 'crouch');
+    const regular = wheel && item.form === 'regular' && item.look === 'enemy_la8_brazen_eye_wheel' &&
+      (tell || strike);
+    if (giant || regular) return standingRoll(item, t, w, h, rot);
+  }
   if (!wheel && item.card !== 'Hook, Swarmer') return;
   if (!tell && !strike && item.state !== 'recover') return;
   const body = wheel ? '/enemy_la8_brazen_eye_wheel' : '/enemy_la8_marble_acolyte';
