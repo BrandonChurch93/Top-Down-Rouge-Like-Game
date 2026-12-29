@@ -1,4 +1,8 @@
+import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
+import type { PictureSink } from '../../../src/scenes/level/table';
+import { cutSink, lessOf } from '../../../src/world/marks/hole';
+import { drop, hold, type PackJson } from '../../../src/world/sheets/pack';
 import { courtTell } from '../../../src/world/marks/tell-g8';
 import { chevronStep, paintNumbers, REDUCE_MOTION_BIT } from '../../../src/world/marks/numbers';
 import { widths } from '../../../src/world/marks/paint';
@@ -7,6 +11,48 @@ import { item, recorder, sidesOf } from './raster';
 const n = paintNumbers();
 const w = widths(n, 1 / 96);
 const wedge = { kind: 'wedge' as const, x: 3, y: -2, dir: 2.9, half: 55 * Math.PI / 180, hole: 1.65, r: 5.5 };
+
+it('fits the wind-up thorns inside each counted crescent and drops the paint at cover', () => {
+  const key = 'field-la7/enemy_la7_the_gloaming_queen_phase3_tell';
+  const pack = JSON.parse(readFileSync('public/assets/la7/pack.json', 'utf8')) as PackJson;
+  const cut = { ...pack, frames: { [key]: pack.frames[key]! } };
+  function paint(beat: number, t: number, flags = 0, wall = false) {
+    const { sink, parts } = recorder();
+    const card = { ...wedge, dir: wedge.dir + (beat - 1)*145*Math.PI/180 };
+    const thorns: number[][] = [];
+    const picture: PictureSink = { ...sink, part(frame, x, y, sx, sy, turn, _tint, _alpha, ax, ay, _add, left, top, right, bottom) {
+      expect(frame).toBe(key);
+      expect([left, right].map(u => Math.round(206*(ax! + (u-x)/sx)))).toEqual([28, 67]);
+      expect([top, bottom].map(v => Math.round(320*(ay! + (v-y)/sy)))).toEqual([44, 57]);
+      if (wall) expect(y - Math.hypot(right-left, bottom-top)/2).toBeGreaterThan(card.y);
+      else {
+        const ink = parts.at(-1)!;
+        expect([ink.colour, ink.x, ink.y, ink.rot]).toEqual([n.edge, x, y, turn]);
+        expect(right-left).toBeCloseTo(ink.sx);
+        expect(bottom-top).toBeLessThan(ink.sy);
+      }
+      thorns.push([x, y, turn]);
+    } };
+    const row = item('hazard', { card: 'G8', lordMark: true, form: 'tell', strikeBeat: beat, t, flags });
+    courtTell(row, card, wall ? cutSink(picture, lessOf([[0, 1, card.y]]), .001) : picture, n, w);
+    if (!wall) expect(parts).toEqual(draw(beat, t, flags, card).parts);
+    return thorns;
+  }
+  expect(paint(1, 0)).toEqual([]);
+  hold(cut);
+  try {
+    for (const beat of [1, 2]) {
+      for (const t of [0, .5, 1]) {
+        const radii = paint(beat, t).map(([x, y]) => Math.hypot(x!-wedge.x, y!-wedge.y).toFixed(6));
+        expect(new Set(radii).size).toBe(beat);
+      }
+      expect(paint(beat, .7, REDUCE_MOTION_BIT)).toEqual(paint(beat, chevronStep(.7)));
+    }
+    const clipped = paint(1, .5, 0, true);
+    expect(clipped.length).toBeGreaterThan(0);
+    expect(clipped.length).toBeLessThan(paint(1, .5).length);
+  } finally { drop(cut); }
+});
 
 function draw(strikeBeat: number | undefined, t: number, flags = 0, card = wedge) {
   const { sink, parts } = recorder();
