@@ -700,6 +700,8 @@ export class SceneModel {
   private riderHitAt = -1;
   private lashHit?: { owner: number; x: number; y: number; at: number } | undefined;
   private beadHit?: { owner: number; x: number; y: number; at: number } | undefined;
+  private readonly wispFlights = new Map<number, Hazard>();
+  private wispHit?: { shot: Hazard; at: number; x: number; y: number } | undefined;
   /** The word of the player's `flashing` (setFlashing). */
   private flashing: string = FLASHING.on;
   private riderHitAngle = 0;
@@ -1652,6 +1654,8 @@ export class SceneModel {
     this.riderHitAt = -1;
     this.lashHit = undefined;
     this.beadHit = undefined;
+    this.wispFlights.clear();
+    this.wispHit = undefined;
     this.riderHitAngle = 0;
     this.riderHitSafeUntil = -1;
     this.riderRoseAt = -1;
@@ -2215,7 +2219,12 @@ export class SceneModel {
         if (isArrowStep(sh) && sh.until === now && sh.shape.kind === 'capsule') this.ridgeImpact(state, now, sh.shape);
       }
     }
+    // Single Bolt has only one flight per shooter. Keep its original mouth
+    // until riderHit has read it, even when the Wisp has moved on.
+    if (worldNew) this.wispFlights.clear();
     for (const h of state.hazards) {
+      if (h.phase === 'live' && h.attack === 'Single Bolt' && h.own['by'] === 'enemy_la7_will_o_wisp')
+        this.wispFlights.set(h.ownerId, h);
       if (worldNew && h.phase === 'live' && h.own['hand'] === 'skirmisher.shot' &&
           h.own['stopped'] === true && h.shape.kind === 'capsule') {
         this.ridgeImpact(state, now, h.shape);
@@ -2999,6 +3008,10 @@ export class SceneModel {
         break;
       }
       case 'riderHit': {
+        if (e.attack === 'Single Bolt' && e.pos) {
+          const shot = this.wispFlights.get(e.from);
+          if (shot) this.wispHit = { shot, at: e.tick, x: e.pos.x, y: e.pos.y };
+        }
         // A landed lash is spent before list(). Keep only the actual impact,
         // never the forecast or the rider's subsequent position.
         if (e.attack === 'Chain-Collar Lash' && e.pos)
@@ -8529,6 +8542,21 @@ export class SceneModel {
    */
   private shots(state: State, now: number, a: number): void {
     const hazards = state.hazards;
+    // A hit removes the last swept segment before the crowd is painted.
+    const wisp = this.wispHit;
+    if (wisp?.at === now && wisp.shot.shape.kind === 'capsule' && wisp.shot.mouth &&
+        !hazardPresent(hazards, wisp.shot.id)) {
+      const { x, y, shot } = wisp;
+      const bolt = this.item('shot', shot.id, x, y, wisp.shot.shape.r);
+      bolt.by = 'enemy_la7_will_o_wisp';
+      bolt.look = hazardLook('capsule', shot.class);
+      bolt.form = 'live';
+      bolt.x2 = x;
+      bolt.y2 = y;
+      bolt.from = wisp.shot.mouth;
+      bolt.angle = Math.atan2(y - bolt.from.y, x - bolt.from.x);
+      bolt.flown = Math.hypot(x - bolt.from.x, y - bolt.from.y);
+    }
     // Cleanup spends a landed Cinder Bead before list(). Finish its flight
     // at contact for this tick only, not on either newer lock in the band.
     const hit = this.beadHit;
