@@ -81,7 +81,9 @@ export function saintsRay(book: FrameBook, settings: SettingsOf): WorldPainter {
     const from = item.stateSince, until = item.until;
     if (from === undefined || until === undefined || until < from) return;
     const now = sink.now ?? from;
-    if (now < from || now >= until + 1) return;
+    // Full interpolation reaches until + 1 on the last live hit. A retained
+    // box on the following tick is already excluded by endAt above.
+    if (now < from || now > until + 1) return;
     const half = item.size ?? 0;
     // the knight's end of the box, and the box's whole length along its way
     const rx = 2 * item.x - item.x2, ry = 2 * item.y - item.y2;
