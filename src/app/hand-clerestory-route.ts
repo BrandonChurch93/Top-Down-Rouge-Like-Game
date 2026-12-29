@@ -9,7 +9,7 @@ import type { Composed } from '../ui/compose';
 import type { LayoutFile } from '../ui/layouts';
 import { HAND_STANDARD } from '../ui/flow';
 import { clerestory } from '../ui/lay-clerestory';
-import { captureTranseptKeys, fittedTransept, nativeFirst, transept, transeptWindow } from '../ui/lay-transept';
+import { captureTranseptKeys, fittedTransept, nativeFirst, targetTransept, transept, transeptWindow } from '../ui/lay-transept';
 import { referenceEarn } from '../ui/transept-reference';
 import { capCode, ownKeys } from './inputs/keyboard';
 import { nave } from '../ui/lay-nave';
@@ -35,7 +35,7 @@ type Request = Pick<TransitDraw, 'room' | 'state' | 'facts' | 'view' | 'flashing
   kitHolds(page: Composed, key: string): boolean;
 };
 type Offer = { kind: 'wait' | 'reuse' } |
-  { kind: 'install'; laid: LayoutFile; key: string; next: Composed; receipt: HandFrame };
+  { kind: 'install'; laid: LayoutFile; key: string; next: Composed; receipt: HandFrame | null };
 const targets = (p: Composed) => JSON.stringify(p.controls.map(t => [t.id, t.enabled, t.unseen, t.hit, t.drawn]));
 const single = (s: Live) => s.lastDevice === 'pointer' && s.fingerLast && !s.mixed;
 
@@ -50,6 +50,7 @@ export function clerestoryRoute(core: Core, read: () => Live) {
   let grant: { allow: TabletLift; pointer: number; id: string; retired?: boolean } | null = null;
   const hold = 'run.card.tool_hold';
   let holdLift: TransitPage | null = null, holdStep: Composed | null = null;
+  let toolBase: LayoutFile | null = null;
   function transeptDeal() {
     const h = core.state()?.run.overlay;
     if (h?.kind !== 'hand' || h.op !== 1 || !transeptWindow(core)) return false;
@@ -136,8 +137,8 @@ export function clerestoryRoute(core: Core, read: () => Live) {
         && e.pointerId === pointer && e.pointerType === 'touch' && e.isPrimary && live()
         && !!now.page && now.page.controls.includes(t) && targets(now.page) === map && t.id === hit.id;
       // Only an accepted lift on the submitted touch deal can start this detour.
-      holdLift = valid && hit.id === hold && !now.rest && core.store.textSizePct() === 150
-        && referenceEarn(core) ? previous : null;
+      holdLift = valid && !now.rest && ((hit.id === hold && core.store.textSizePct() === 150 && referenceEarn(core))
+        || (toolBase && (hit.id === hold || hit.id === 'run.card.tool_banish'))) ? previous : null;
       return valid;
     };
     grant = { allow, pointer, id: hit.id };
@@ -199,7 +200,7 @@ export function clerestoryRoute(core: Core, read: () => Live) {
       owner = hand; layout = lay; previous = null; visible = null; grant = null;
       opening = null; second = null; ordinary = false; missed = null; replacement = null;
       paintedOpening = null;
-      holdLift = null; holdStep = null;
+      holdLift = null; holdStep = null; toolBase = null;
     }
     const redraw = hand.op === 2;
     if (redraw) {
@@ -228,9 +229,24 @@ export function clerestoryRoute(core: Core, read: () => Live) {
     // it replaced; never treat a pre-existing, unknown hand as an entrance.
     // The targeting page is not an entrance or a source of credit. Retain
     // previous for fittedTransept's ownership and exact hit-map checks only.
-    const cancelled = first && landscape && pct === 150 && previous && holdStep && s.page === holdStep
+    const mode = r.facts.handMode;
+    if (first && landscape && pct === 100 && previous && toolBase && (mode === 'hold' || mode === 'banish')
+        && (holdLift === previous || (holdStep && s.page === holdStep)) && !ordinary && single(s)
+        && r.ready && !s.stale && !r.facts.handDetail && r.facts.handMoment?.name === 'rest'
+        && r.facts === core.ui() && !hand.banishAsk && core.screen().moment === 'hand_pick_' + mode) {
+      const target = targetTransept(toolBase, mode);
+      const laid = target && r.dress(target);
+      if (!laid) return null;
+      const key = r.keyOf(laid);
+      if (holdStep && s.page === holdStep && s.key === key) return { kind: 'reuse' };
+      const next = r.composePage(laid);
+      if (!r.kitHolds(next, key)) return { kind: 'wait' };
+      return { kind: 'install', key, laid, next, receipt: null };
+    }
+    const cancelled = first && landscape && previous && holdStep && s.page === holdStep
       && s.onHand && !s.stale && !s.frame && !s.rest && !grant && !s.taps.other(Number.NaN)
-      && !r.facts.handDetail && r.facts === core.ui() && referenceEarn(core);
+      && !r.facts.handDetail && r.facts === core.ui() && mode === 'pick'
+      && ((pct === 150 && referenceEarn(core)) || (pct === 100 && toolBase));
     const known = !s.onHand || !s.page || matches(s) || opening === s.page || cancelled;
     if (!known) ordinary = true;
     const settled = r.facts.handMoment?.name === 'rest' && !!r.state && r.state.run.gateTick >= hand.inputFrom;
@@ -487,6 +503,7 @@ export function clerestoryRoute(core: Core, read: () => Live) {
     if (!standing) return fallback();
     interruptKeys();
     previous = standing; visible = null; fitted.add(next);
+    toolBase = first && landscape && pct === 100 && !r.facts.handDetail ? candidate : null;
     recorded = true;
     return { kind: 'install', key, laid, next, receipt };
   }
@@ -509,10 +526,12 @@ export function clerestoryRoute(core: Core, read: () => Live) {
       const s = read(), ui = core.ui();
       const targeting = previous && (holdLift === previous || holdStep) && !ordinary
         && hand?.kind === 'hand' && hand === owner && hand.handNo === 1 && hand.op === 1
-        && layout === core.layout() && core.store.textSizePct() === 150 && core.screen().id === HAND_STANDARD.id
-        && ui.handMode === 'hold' && ui.handMoment?.name === 'rest' && !ui.controllerLost
+        && layout === core.layout() && core.screen().id === HAND_STANDARD.id
+        && ((core.store.textSizePct() === 150 && ui.handMode === 'hold')
+          || (toolBase && core.store.textSizePct() === 100 && (ui.handMode === 'hold' || ui.handMode === 'banish')))
+        && ui.handMoment?.name === 'rest' && !ui.controllerLost
         && s.page === page && !s.frame && !s.stale && single(s) && !fitted.has(page)
-        && page.controls.some(t => t.id === hold && t.enabled && !t.unseen);
+        && page.controls.some(t => t.id === 'run.card.tool_' + ui.handMode && t.enabled && !t.unseen);
       holdLift = null;
       holdStep = targeting ? page : null;
       if (targeting) { visible = null; grant = null; }
