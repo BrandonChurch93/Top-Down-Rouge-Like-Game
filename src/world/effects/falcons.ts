@@ -226,10 +226,17 @@ export function stormFalcon(book: FrameBook, settings: SettingsOf, facts: Falcon
   };
   return (item: WorldItem, sink: WorldSink): void => {
     if (item.shape !== 'circle' || !(item.size > 0) || !(facts.partRadiusL > 0)) return;
-    // PICK (row O2951; game-plan/BALANCE-weapons.md l.137 and l.766 say the falcons circle and name no picture of a bird that waits; the lead's
-    // wb127 of Dec 13, 2026, 2:25 AM MT, 3, gives the say to the owner of this file): a circle in the phase `armed` lays NOTHING until the circling
-    // bird is painted, so no strike and no lightning stands at a perch. To undo: take this line out in the head that paints the circling bird.
-    if (item.state === FALCON_WAITS) return;
+    if (item.state === FALCON_WAITS) {
+      // The Hunt's waiting birds leave from these exact perches. Show only
+      // the bird and its rim, never a strike, a trail or a spent perch.
+      if (item.form !== 'fusion' || item.endAt !== undefined || !item.what?.startsWith('perch ')) return;
+      const bird = wears(item);
+      if (!bird) return;
+      const tangent = Math.atan2(item.y - item.y2, item.x - item.x2) + Math.PI / 2;
+      layBird(sink, bird, item.x, item.y - settingNumber('shot_flight_height_L') * FALCONS.low,
+        item.size / facts.partRadiusL, tangent, 1);
+      return;
+    }
     const now = sink.now ?? item.endAt ?? item.until ?? 0;
     const bright = clamp01(settings(sink).brightness);
     // A newly observed flight has no previous sample for velocity. Its distance from
