@@ -13,7 +13,8 @@ import { itemAddress } from '../../src/ui/item-art';
 import { pinnedRect, type Rect } from '../../src/ui/window-rule';
 import { loadedLayout } from '../../src/ui/layouts';
 import { settingNumber } from '../../src/data/index';
-import { ticksOf } from '../../src/sim/contract/index';
+import { addHazard, ticksOf } from '../../src/sim/contract/index';
+import { reviveSingle } from './save/review-codes';
 const sink = vi.hoisted(() => ({ renders: 0, shown: null as Composed | null, rendered: null as Composed | null }));
 vi.mock('../../src/core/renderer', () => ({
   createStage: async () => ({
@@ -67,9 +68,10 @@ it('PC150 Blight control: empty click then hovered pick flies to W2', () => ride
 it('PC150 Blight direct: first click after keyboard Ride flies to W2', () => ride(false));
 
 it('keeps the first free aim between a Resume click and its input tick, even with A held', () => ride('resume'));
+it('takes the first free move after a Rise Again click on the revival tick with A held', () => ride('rise'));
 
-async function ride(bare: boolean | 'resume') {
-  const [width, height, pct] = bare === 'resume' ? [1440, 810, 100] as const : [960, 540, 150] as const;
+async function ride(bare: boolean | 'resume' | 'rise') {
+  const [width, height, pct] = typeof bare === 'string' ? [1440, 810, 100] as const : [960, 540, 150] as const;
   expect(COMMITTED_FAULTS).toEqual([]);
   vi.stubGlobal('navigator', { userAgent: '' });
   const { createAppGame } = await import('../../src/app/game');
@@ -88,6 +90,7 @@ async function ride(bare: boolean | 'resume') {
   vi.stubGlobal('cancelAnimationFrame', () => {});
   const saves = createSaves({ door: memoryDoor(new Map()) });
   await saves.open();
+  if (bare === 'rise') await saves.changeAccount(a => { a.purchases.push(reviveSingle()); });
   const game = createAppGame({ canvas: canvas as unknown as HTMLCanvasElement, drive: 'clock' }, saves);
   await game.ready;
   const c = game.core;
@@ -119,12 +122,38 @@ async function ride(bare: boolean | 'resume') {
     key('Enter');
     key('Enter', 'keyup');
 
-    if (bare === 'resume') {
+    if (typeof bare === 'string') {
       for (let n = 0; n < handLimit() && (c.state()?.clock.tick ?? 0) < 65; n++) {
         if (c.asking() || game.world().entering) await game.draw();
         frame();
       }
       const state = c.state()!;
+      if (bare === 'rise') {
+        state.rider.hp = 1; // One pool hit from Fallen, before an unrelated level-up can open.
+        addHazard(state, { owner: 'enemies', ownerId: -1, attack: 'pool', class: 'Hit', phase: 'live',
+          shape: { kind: 'circle', ...state.rider.pos, r: 10 }, liveAt: state.clock.tick, endAt: 2000, once: false, own: {} });
+        const rise = () => sink.rendered!.controls.find(k => k.id === 'run.revive.rise' && k.enabled);
+        for (let n = 0; n < 1800 && !rise(); n++) frame();
+        const button = rise()!.hit;
+        const x = cx(button), y = cy(button);
+        pointer('move', x, y); frame();
+        key('KeyA');
+        const begin = c.replay()!.inputs.length;
+        pointer('down', x, y); pointer('up', x, y);
+        pointer('move', 1169, 340); frame();
+        const inputs = c.replay()!.inputs.slice(begin);
+        expect(state.stats.rises).toBe(1);
+        const tick = inputs.find(i => i.type === 'prompt' && i.prompt === 'revive')!.tick;
+        expect(inputs.find(i => i.type === 'face')).toMatchObject({ side: 1, tick });
+        expect(state.rider.facing).toBe(1);
+        const firstCut = () => state.shapes.find(s => s.weapon === 'greatsword' && s.phase === 'live' && s.from >= state.clock.tick - 1);
+        for (let n = 0; n < ticksOf(2) && !firstCut(); n++) frame();
+        expect(firstCut()).toBeDefined();
+        const bearings = state.build.weapons[0]!.own['faced'] as number[];
+        expect(bearings.at(-1)).toBeLessThan(0);
+        expect(bearings.at(-1)).toBeGreaterThan(-Math.PI / 2);
+        return;
+      }
       const resume = async () => {
         key('Escape'); frame(); key('Escape', 'keyup'); frame();
         await saves.retry(); frame();
