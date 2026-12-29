@@ -7,7 +7,12 @@ import { fieldPainter } from '../../src/world/bodies/field-motion';
 import { drop, hold } from '../../src/world/sheets/pack';
 import { warlord, warlordOwn } from '../../src/sim/boss/warlord';
 import { betweenTheStilts, stiltsOwn } from '../../src/sim/boss/warlord-la7';
-import { HERALD_STILTS, heraldStilts, paintHeraldStilts } from '../../src/world/herald-stilts';
+import { fallenSilk, HERALD_STILTS, heraldStilts, paintHeraldStilts } from '../../src/world/herald-stilts';
+import { FLAG } from '../../src/world/sheets/words';
+import { levels } from '../../src/data/index';
+import { ticksOf } from '../../src/sim/contract/ticks';
+import * as boss from '../sim/boss/helpers';
+import type { PictureSink } from '../../src/scenes/level/table';
 import { rideTo, tick, until } from '../sim/boss/role-helpers';
 import { landFixture } from '../sim/boss/signs-b-helpers';
 import { inPart, item, recorder } from './marks/raster';
@@ -86,4 +91,53 @@ it('the planted tips frame a real crossing; a topple draws them in and spends th
   const roar = plant('roar');
   assert.isNotNull(roar);
   expect(roar.glint).toBe(true);
+});
+
+it('keeps the broken silk apart after a real crossing, including the still and unloaded poses', () => {
+  const level = levels.find(l => l.number === 7)!.levels.find(l =>
+    l.fights.some(v => v.role === 'Warlord' && !v.strongerForm))!;
+  const f = boss.bossFixture({ level: `LA7.${level.level}` });
+  boss.enter(f, level.fights.findIndex(v => v.role === 'Warlord' && !v.strongerForm));
+  for (let i = 0; i < 2500; i++) {
+    const feet = heraldStilts(f.state.boss);
+    if (feet) {
+      const { x0, x1, y0, y1 } = feet;
+      for (const s of [-.02, .02]) boss.rideTo(f, {
+        x: (x0 + x1) / 2 + s * (y1 - y0), y: (y0 + y1) / 2 - s * (x1 - x0),
+      });
+    }
+    boss.tick(f);
+    if (feet && f.state.boss?.open) break;
+  }
+  const scene = new SceneModel();
+  scene.tick(f.state, []);
+  const body = scene.list(f.state, 1).find(o => o.kind === 'enemy' && o.look === 'enemy_la7_hollow_herald')!;
+  const pack = JSON.parse(readFileSync('public/assets/la7/pack.json', 'utf8'));
+  const { sink, parts } = recorder(.01, f.state.clock.tick);
+  const silk: number[][] = [];
+  const draw: PictureSink = { ...sink, part(key, x, y, _sx, _sy, rot, _tint, alpha, _ax, _ay, _add, l, t, r, b) {
+    expect(key).toBe('field-la7/enemy_la7_hollow_herald_open');
+    for (const u of [l - x, r - x]) for (const v of [t - y, b - y]) {
+      expect((x - body.x + u * Math.cos(rot) - v * Math.sin(rot)) * Math.sign(x - body.x)).toBeGreaterThan(0);
+    }
+    silk.push([x, y, alpha]);
+  } };
+  const pose = (now: number, quiet = false) => {
+    silk.length = parts.length = 0;
+    fallenSilk({ ...body, flags: body.flags | (quiet ? FLAG.reduceMotion : 0) }, { ...draw, now });
+    return silk.slice();
+  };
+  const start = body.stateSince!;
+  hold(pack);
+  try {
+    const broken = pose(start);
+    expect(broken.filter(([x]) => x! < body.x)).toHaveLength(7);
+    expect(broken.filter(([x]) => x! > body.x)).toHaveLength(7);
+    const slack = pose(start + ticksOf(.25));
+    expect(slack).not.toEqual(broken);
+    expect(pose(start, true)).toEqual(slack);
+    expect(pose(body.until! - 1).every(p => p[2]! < 1)).toBe(true);
+  } finally { drop(pack); }
+  expect(pose(start)).toEqual([]);
+  expect(parts.filter(p => p.shape === 'diamond')).toHaveLength(4);
 });

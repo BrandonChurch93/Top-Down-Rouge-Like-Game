@@ -4,6 +4,8 @@ import { BETWEEN_THE_STILTS_KEY, stiltsOwn } from '../sim/boss/warlord-la7';
 import type { BossFight } from '../sim/contract/index';
 import { ticksOf } from '../sim/contract/ticks';
 import { FLAG } from './sheets/words';
+import { frameInfo } from './sheets/pack';
+import type { PictureSink } from '../scenes/level/table';
 
 export const HERALD_STILTS = 'herald-stilts';
 
@@ -22,11 +24,12 @@ export function heraldStilts(fight: BossFight | null | undefined) {
 
 const INK = 0x201925;
 const BONE = 0xeadbbc;
+const silk = 'field-la7/enemy_la7_hollow_herald_open';
 
 // The horse covers the kneeling cut at contact. Let the two severed
 // halves of the ivory arch kick clear of the saddle, then hang slack.
 // Keep the centre broken: there is no second crossing while it is down.
-export function fallenSilk(item: WorldItem, sink: WorldSink): void {
+export function fallenSilk(item: WorldItem, sink: WorldSink & Pick<PictureSink, 'part'>): void {
   if (item.state !== 'beat' || !(item.flags & FLAG.open) || item.stateSince === undefined ||
       item.until === undefined || sink.now === undefined) return;
   const now = item.heldSince ?? sink.now;
@@ -34,6 +37,8 @@ export function fallenSilk(item: WorldItem, sink: WorldSink): void {
   const kick = quiet ? 1 : Math.min(1, Math.max(0, now - item.stateSince) / ticksOf(.18));
   const rise = quiet ? 1 : Math.min(1, Math.max(0, item.until - now) / ticksOf(.25));
   const spread = (.45 + .43 * kick + .21 * Math.sin(Math.PI * kick)) * rise;
+  const art = sink.part && frameInfo(silk);
+  const painted = art && art.w === 147 && art.h === 320;
   for (const side of [-1, 1]) {
     let x = item.x + side * .18, y = item.y;
     for (let i = 1; i <= 6; i++) {
@@ -42,13 +47,22 @@ export function fallenSilk(item: WorldItem, sink: WorldSink): void {
       const ny = item.y + rise * (.52 * t + .15 * Math.sin(2 * Math.PI * t) * kick);
       const angle = Math.atan2(ny - y, nx - x);
       const len = Math.hypot(nx - x, ny - y) + .015;
-      sink.add('box', (nx + x) / 2, (ny + y) / 2, len, .092, angle, INK, rise);
-      sink.add('box', (nx + x) / 2, (ny + y) / 2, len, .043, angle, BONE, rise);
+      const cx = (nx + x) / 2, cy = (ny + y) / 2;
+      sink.add('box', cx, cy, len, .092, angle, INK, rise);
+      if (painted && sink.part) {
+        // Ivory thread along the moth's upper wing, not the planted stilts.
+        sink.part(silk, cx, cy, art.w * len / 11, art.h * .059 / 4, angle, 0xffffff, rise,
+          98.5 / art.w, 107 / art.h, false, cx - len / 2, cy - .0295, cx + len / 2, cy + .0295);
+      } else sink.add('box', cx, cy, len, .043, angle, BONE, rise);
       x = nx;
       y = ny;
     }
     sink.add('diamond', x, y, .24, .28, 0, INK, rise);
-    sink.add('diamond', x, y, .16, .2, 0, BONE, rise);
+    if (painted && sink.part) {
+      // The wing's ivory eye folds into the knot at each free end.
+      sink.part(silk, x, y, art.w * .15 / 11, art.h * .16 / 11, Math.PI / 4, 0xffffff, rise,
+        97.5 / art.w, 110.5 / art.h, false, x - .075, y - .08, x + .075, y + .08);
+    } else sink.add('diamond', x, y, .16, .2, 0, BONE, rise);
   }
 }
 
