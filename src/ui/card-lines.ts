@@ -8,6 +8,7 @@
 import { rankCards, relicCardDescKey, relicCardLineKeys, relicTagStep, relics, settingNumber, strings, views, weapons } from '../data/index';
 import type { RelicId } from '../data/index';
 import type { Build } from '../sim/contract/index';
+import { relicHeld } from '../sim/weapons/stats';
 
 export interface Line { key: string; vars: Record<string, string | number> }
 
@@ -89,7 +90,9 @@ export function partnerItems(kind: 'weapon' | 'relic' | 'heal' | 'gold', item: s
       slot.item === id && slot.form === 'base' && slot.rank === settingNumber('rank_cap')));
   if (kind !== 'weapon') return [];
   const name = weaponRows[item]?.armoury['Shown name'];
-  const relic = name === undefined ? undefined : Object.keys(relicRows).find((id) => evolves(id).includes(name));
+  // A5: banning more ranks does not take a carried relic out of a recipe.
+  const relic = name === undefined ? undefined : Object.keys(relicRows).find(id => evolves(id).includes(name)
+    && (!build?.banished.includes(id) || build.relics.some(slot => slot.item === id && relicHeld(slot))));
   return relic === undefined ? [] : [relic];
 }
 /** The most weapons a relic's partner line names (the line's two forms, `partner_evolves_one` and `_two`). */
@@ -104,7 +107,6 @@ export function partnerLine(kind: 'weapon' | 'relic' | 'heal' | 'gold', item: st
     return b === undefined ? { key: 'run.card.partner_evolves_one', vars: { base_weapon: a } } : { key: 'run.card.partner_evolves_two', vars: { base_weapon_a: a, base_weapon_b: b } };
   }
   if (kind !== 'weapon') return null;
-  const name = weaponRows[item]?.armoury['Shown name'];
-  const relic = name === undefined ? undefined : Object.keys(relicRows).find((id) => evolves(id).includes(name));
+  const [relic] = partnerItems(kind, item, build);
   return relic === undefined ? null : { key: 'run.card.partner_evolve', vars: { relic: relicRows[relic]!.name } };
 }
