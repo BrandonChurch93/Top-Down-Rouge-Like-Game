@@ -2161,7 +2161,7 @@ function warningOf(it: WorldItem, sink: WorldSink, fade: boolean): void {
     if (packedRidge(it, into)) return;
     comingRidge(it, into);
     hartHusk(it, into);
-    if (key < 0 && it.mark === 'patch') briarSnag(it, into);
+    if (it.mark === 'patch') briarSnag(it, into, key);
     if (it.mark === 'patch.cross') {
       hexCross(it, into);
       if (it.keptUntil !== undefined) return;

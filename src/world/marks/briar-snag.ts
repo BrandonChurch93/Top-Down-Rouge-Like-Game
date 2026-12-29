@@ -1,5 +1,5 @@
 import type { WorldItem, WorldSink } from '../../contracts/world';
-import { REDUCE_MOTION_BIT } from './numbers';
+import { CUE, REDUCE_MOTION_BIT } from './numbers';
 
 // LA2's slow only. The scene carries Hazard.card, not the shorter attack name.
 const SNAGS = 'Briar Snags, LA2 Swarmer, Skirmisher and Splitter';
@@ -10,12 +10,25 @@ const RIDGE = 0xb08248;
 const TIP = 0xd4a45a;
 
 /** Inside the existing broken rim, through warningOf's wall and hole cuts. */
-export function briarSnag(it: WorldItem, sink: WorldSink): void {
+export function briarSnag(it: WorldItem, sink: WorldSink, fade = -1): void {
   if (it.kind !== 'warning' || it.look !== 'neutral' || (it.card !== SNAGS && it.card !== ALPHA) ||
       it.mark !== 'patch' || it.shape !== 'circle' || (it.form !== 'tell' && it.form !== 'live')) return;
-  if (it.keptUntil !== undefined || (it.endAt !== undefined && sink.now !== undefined && sink.now >= it.endAt)) return;
   const r = it.size;
   if (!(r > 0 && Number.isFinite(r))) return;
+  // Leave the middle clear on the very first harmless tick. Only the
+  // detached tips remain: unhook, fold sideways, then lie flat as litter.
+  if (fade >= 0) {
+    for (const turn of forks) {
+      const d = r * (.72 - .08 * fade);
+      const x = it.x + d * Math.cos(turn), y = it.y + d * Math.sin(turn);
+      const angle = turn + [.38, 1.08, 1.57][fade]!;
+      const length = r * (.40 - .06 * fade);
+      sink.add('diamond', x, y, length, .17 * r, angle, BARK, 1);
+      sink.add('diamond', x, y, length * .76, .09 * r, angle, fade === 2 ? 0x796044 : RIDGE, 1);
+    }
+    return;
+  }
+  if (it.keptUntil !== undefined || (it.endAt !== undefined && sink.now !== undefined && sink.now >= it.endAt)) return;
   const live = it.form === 'live';
   const key = live || (it.flags & REDUCE_MOTION_BIT) !== 0 || it.t >= 2 / 3 ? 3 : it.t >= 1 / 3 ? 2 : 1;
 
@@ -55,6 +68,18 @@ export function briarSnag(it: WorldItem, sink: WorldSink): void {
   cane(-0.18);
   cane(1.59);
 
+  // The last tell and the live disk share the inner tangle. Only the
+  // actual slow carries amber barbs out into the broken rim's gaps.
+  if (live) for (const turn of forks) {
+    const c = r * Math.cos(turn), s = r * Math.sin(turn);
+    for (const edge of [true, false]) {
+      sink.add('box', it.x + .61*c, it.y + .61*s, r * (edge ? .54 : .48),
+        r * (edge ? .16 : .08), turn, edge ? BARK : RIDGE, 1);
+      sink.add('tri', it.x + .79*c - .08*s, it.y + .79*s + .08*c,
+        r * (edge ? .34 : .23), r * (edge ? .25 : .13), turn + 2.15, edge ? BARK : TIP, 1);
+    }
+  }
+
   // The last tell key already holds the hooks. Flick one amber leaf
   // off the fork at activation, inside the broken rim and its wall cuts.
   if (!live || it.liveAt === undefined || sink.now === undefined) return;
@@ -68,3 +93,6 @@ export function briarSnag(it: WorldItem, sink: WorldSink): void {
   sink.add('diamond', x, y, scale * 0.15, scale * 0.09, turn, BARK, 1);
   sink.add('diamond', x, y, scale * 0.12, scale * 0.06, turn, 0xefba63, 1);
 }
+
+const forks = Array.from({ length: CUE.arcs }, (_, i) =>
+  (CUE.firstDeg + CUE.arcDeg / 2 + (i + .5) * 360 / CUE.arcs) * Math.PI / 180);
