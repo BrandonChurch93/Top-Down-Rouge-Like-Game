@@ -1,8 +1,11 @@
 import type { WorldItem, WorldSink } from '../../contracts/world';
+import { frameInfo } from '../sheets/pack';
+import { cutting } from './hole';
 import { flashes, REDUCE_MOTION_BIT } from './numbers';
 
 export const BILE = 'Lingering Bile, LA3 Flanker, Skirmisher and Sapper';
 const INK = 0x212711, OLIVE = 0x859927, FOAM = 0xd3df76;
+const pool = 'floor-la3/pool_1';
 
 /** Take over the neutral patch only after cutoff: no stripes, rim or timer. */
 export function bileFade(it: WorldItem, sink: WorldSink): boolean {
@@ -57,12 +60,17 @@ export function lingeringBile(it: WorldItem, sink: WorldSink): void {
     return;
   }
 
-  // Unequal lobes and dark bubble silhouettes distinguish this from a plain striped patch
-  // even in greyscale. Keep the outer third free for the existing mark and its drain.
-  oval(-.07, .09, .55, .32, INK, .68);
-  oval(.29, -.08, .29, .24, INK, .68);
-  oval(-.07, .05, .5, .27, OLIVE, .8);
-  oval(.28, -.09, .25, .2, OLIVE, .8);
+  // Keep even the corners of the Mire wash inside the inner two thirds.
+  // At a wall only the original lobes can take the same cut as the stripes.
+  const width = 1.14 * r, height = .68 * r;
+  if (frameInfo(pool) && !cutting(sink, x, y, Math.hypot(width, height) / 2)) {
+    sink.picture(pool, x, y, width, height, 0, 0xe0ff59, .86, .5, .5);
+  } else {
+    oval(-.07, .09, .55, .32, INK, .68);
+    oval(.29, -.08, .29, .24, INK, .68);
+    oval(-.07, .05, .5, .27, OLIVE, .8);
+    oval(.28, -.09, .25, .2, OLIVE, .8);
+  }
   const age = !still && liveAt !== undefined && endAt !== undefined && endAt > liveAt
     ? Math.max(0, (now - liveAt) / (endAt - liveAt)) : 0;
   const lift = Math.sin(age * Math.PI * 6);

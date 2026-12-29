@@ -1,4 +1,6 @@
-import { expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { expect, it, vi } from 'vitest';
+import { drop, hold, type PackJson } from '../../../src/world/sheets/pack';
 import type { WorldItem } from '../../../src/contracts/world';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { buildData, buildModules, createSim, firstRideStart } from '../../../src/sim/index';
@@ -92,4 +94,38 @@ it('bubbles rise only in motion mode; quiet settings retain the still pool', () 
   expect(draw(live, now + 10)).not.toEqual(still);
   expect(draw({ ...live, flags: REDUCE_MOTION_BIT }, now + 10)).toEqual(still);
   expect(draw(live, now + 10, false, 'off')).toEqual(still);
+});
+
+it('paints Mire water inside the live patch only, keeping the cut and quiet bubbles intact', () => {
+  const tell = landing(), live = { ...tell, form: 'live', t: 1 };
+  const { x, y, size, liveAt, endAt } = live;
+  const fallback = draw(live, liveAt!);
+  const clipped = draw(live, liveAt!, true);
+  const key = 'floor-la3/pool_1';
+  const pack = JSON.parse(readFileSync('public/assets/la3/pack.json', 'utf8')) as PackJson;
+  const cut = { ...pack, frames: { [key]: pack.frames[key]! } };
+  const picture = vi.fn();
+  const paint = (mark: WorldItem, now: number, flashing = 'on') => {
+    const { sink, parts } = recorder(1 / 64, now);
+    lingeringBile(mark, { ...sink, picture, flashing });
+    return parts;
+  };
+  hold(cut);
+  try {
+    paint(tell, liveAt! - 1);
+    paint({ ...live, seen: 'spent' }, liveAt!);
+    paint(live, endAt!);
+    expect(picture).not.toHaveBeenCalled();
+    const bubbles = paint(live, liveAt!);
+    expect(picture).toHaveBeenCalledTimes(1);
+    const [name, cx, cy, width, height] = picture.mock.calls[0]!;
+    expect([name, cx, cy]).toEqual([key, x, y]);
+    expect(Math.hypot(width, height) / 2).toBeLessThan(2 * size / 3);
+    expect(bubbles).toEqual(fallback.slice(-9));
+    expect(paint(live, liveAt! + 10)).not.toEqual(bubbles);
+    expect(paint(live, liveAt! + 10, 'off')).toEqual(bubbles);
+    expect(paint({ ...live, flags: REDUCE_MOTION_BIT }, liveAt! + 10)).toEqual(bubbles);
+    expect(draw(live, liveAt!, true)).toEqual(clipped);
+  } finally { drop(cut); }
+  expect(draw(live, liveAt!)).toEqual(fallback);
 });
