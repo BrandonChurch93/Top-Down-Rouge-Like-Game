@@ -1,8 +1,12 @@
 import type { WorldItem, WorldSink } from '../../contracts/world';
-import { boxHole, cutSink, lessOf, sidesOf } from './hole';
+import type { PictureSink } from '../../scenes/level/table';
+import { frameInfo } from '../sheets/pack';
+import { boxHole, cutSink, cutting, lessOf, sidesOf } from './hole';
 import { STRIP, type PaintNumbers } from './numbers';
 import type { Widths } from './paint';
 import { laneFrame, type Card } from './shapes';
+
+const cap = 'field-la4/enemy_la4_pharaoh_of_dust_phase2_strike';
 
 // EN24 pillar fittings and LA4 sunlit sandstone. The scene switches each
 // complete chord on and off; neither the shared launch tick nor t identifies
@@ -20,7 +24,7 @@ export function sunStrike(it: WorldItem, card: Card, sink: WorldSink, n: PaintNu
 
   const rider = sink.riderBox?.();
   const hole = rider && boxHole(rider.x0, rider.y0, rider.x1, rider.y1);
-  const into = hole ? cutSink(sink, lessOf(sidesOf(hole)), w.pale * STRIP.rimOff) : sink;
+  const into: WorldSink & Pick<PictureSink, 'part'> = hole ? cutSink(sink, lessOf(sidesOf(hole)), w.pale * STRIP.rimOff) : sink;
   const ux = Math.cos(turn), uy = Math.sin(turn);
   const x = (card.x + card.x2) / 2, y = (card.y + card.y2) / 2;
   function bar(at: number, length: number, width: number, colour: number, tilt = 0): void {
@@ -38,11 +42,21 @@ export function sunStrike(it: WorldItem, card: Card, sink: WorldSink, n: PaintNu
   const radius = Math.min(room * .82, half * .55, .39);
   const count = it.card === 'D1' ? 1 : Math.max(1, Math.min(12, Math.floor(2 * half / 3)));
   const tile = radius * Math.SQRT2;
+  const art = into.part && frameInfo(cap);
   for (let k = 0; k < count; k++) {
     const at = it.card === 'D1' ? radius - half : half * ((2 * k + 1) / count - 1);
-    bar(at, tile, tile, n.edge, Math.PI / 4);
-    bar(at, tile * .78, tile * .78, stone, Math.PI / 4);
-    bar(at, tile * .52, tile * .52, gold, Math.PI / 4);
+    const cx = x + at * ux, cy = y + at * uy;
+    if (into.part && art && art.w === 285 && art.h === 320 && !cutting(into, cx, cy, radius)) {
+      // Just the outer fitting (216,57)..(284,91), not the moving
+      // wrist. Its half-diagonal stays inside the original cap radius.
+      const scale = radius / 40;
+      into.part(cap, cx, cy, art.w * scale, art.h * scale, turn, 0xffffff, 1,
+        250 / art.w, 74 / art.h, false, cx - 34*scale, cy - 17*scale, cx + 34*scale, cy + 17*scale);
+    } else {
+      bar(at, tile, tile, n.edge, Math.PI / 4);
+      bar(at, tile * .78, tile * .78, stone, Math.PI / 4);
+      bar(at, tile * .52, tile * .52, gold, Math.PI / 4);
+    }
     // Keep the second beat's paired cap bands on the stone itself.
     if (it.strikeBeat === 2) {
       for (const side of [-1, 1]) bar(at + side * radius * .32, radius * .12, radius * .88, n.edge);
