@@ -19,14 +19,34 @@ it('holds the Thane’s glove through the lunge, lights it only for the counter 
     const body = scene.list(f.state, 1).find(it => it.kind === 'enemy' && it.id === f.body.id)!;
     const { sink, parts } = recorder(.02, f.state.clock.tick);
     let key = '';
-    sink.picture = k => { if (k.includes('wolfmother')) key = k; };
+    let glove: { x: number; y: number } | undefined;
+    sink.picture = (k, x, y, w, h, rot, _tint, _alpha, _ax, _ay, _add, _cut, bend) => {
+      if (!k.includes('wolfmother')) return;
+      key = k;
+      if (!body.huntHand) return;
+      const wolf = f.state.enemies.find(e => e.id === first)!;
+      const aim = Math.atan2(wolf.pos.y - body.y, wolf.pos.x - body.x);
+      const pin = bend?.pins?.points.find(p => p.u === 195/423 && p.v === 310/510);
+      expect(pin).toBeDefined();
+      const dx = pin!.du*w, dy = pin!.dv*h;
+      expect(Math.atan2(dy*Math.cos(rot) + dx*Math.sin(rot), dx*Math.cos(rot) - dy*Math.sin(rot))).toBeCloseTo(aim);
+      const u = (pin!.u - .5)*w + dx, v = (pin!.v - 1)*h + dy;
+      glove = { x: x + u*Math.cos(rot) - v*Math.sin(rot), y: y + u*Math.sin(rot) + v*Math.cos(rot) };
+    };
     layItem(body, sink);
-    return [key, parts.filter(p => p.colour === 0xfff1ce).length];
+    const marks = parts.filter(p => p.colour === 0xfff1ce);
+    if (marks.length) {
+      expect(marks.reduce((sum, p) => sum + p.x, 0)/marks.length).toBeCloseTo(glove!.x);
+      expect(marks.reduce((sum, p) => sum + p.y, 0)/marks.length).toBeCloseTo(glove!.y);
+    }
+    return [key, marks.length];
   };
+  let first: number;
   const land = pack as unknown as PackJson;
   hold(land);
   try {
     until(f, () => warlordOwn(f.fight).loop === 1 && lane()?.phase === 'live', 'first lunge');
+    first = lane()!.ownerId;
     const base = 'field-la2/enemy_la2_wolfmother_thane';
     expect(draw()).toEqual([base + '_tell', 0]);
     until(f, () => !lane(), 'safe recovery');

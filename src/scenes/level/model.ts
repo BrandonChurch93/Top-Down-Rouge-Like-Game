@@ -35,7 +35,7 @@ import { dreadStandard } from './body-box';
 import { bossBodyCues, bossFloorCues } from './boss-cues';
 import { courtierArchesOf } from '../../world/courtier-arches';
 import { MARKSMAN_KEY, marksmanOwn } from '../../sim/boss/marksman';
-import { huntHand } from '../../world/wolf-count';
+import { huntHand, orderedWolf } from '../../world/wolf-count';
 import { bloomCue } from '../../world/backdraft-bloom';
 import { bellside } from '../../world/bellside';
 import { burrowWakeOf, sandPlungeOf } from '../../world/burrow-wake';
@@ -4498,6 +4498,7 @@ export class SceneModel {
     it.hartHinge = undefined;
     it.wolfCount = undefined;
     it.huntHand = undefined;
+    it.huntAim = undefined;
     it.sandPlunge = undefined;
     it.platformCrew = undefined;
     it.platformLines = undefined;
@@ -6246,7 +6247,14 @@ export class SceneModel {
           }
         }
       }
-      if (it.look === 'enemy_la2_wolfmother_thane' && fight?.enemyId === e.id) it.huntHand = huntHand(fight);
+      if (it.look === 'enemy_la2_wolfmother_thane' && fight?.enemyId === e.id) {
+        it.huntHand = huntHand(fight);
+        if (it.huntHand) {
+          const wolf = ownerOf(state.enemies, orderedWolf(fight));
+          if (wolf && wolf.hp > 0) it.huntAim = Math.atan2(lerp(wolf.prev.y, wolf.pos.y, a) - it.y,
+            lerp(wolf.prev.x, wolf.pos.x, a) - it.x);
+        }
+      }
       if (forkStart < forkEnd && it.look === 'enemy_la4_sand_khan_of_the_jackals' && fight?.enemyId === e.id) {
         const paint = lookFor('enemy', it.look, it.form);
         const disc = paint && sunDisc(it, paint, now + a);
