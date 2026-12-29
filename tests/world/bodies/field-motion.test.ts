@@ -4,8 +4,9 @@ import { decodePng } from '../../../pipeline/art/lib/png.mjs';
 import { blankItem } from '../../../src/scenes/level/kinds';
 import { layItem } from '../../../src/scenes/level/table';
 import { FLAG, frame, install, leave, lookFor, register, SHARED, unregister } from '../../../src/world/index';
-import type { WorldSink } from '../../../src/contracts/world';
-import { drop, dropGroup, hold, type PackJson } from '../../../src/world/sheets/pack';
+import type { WorldItem, WorldSink } from '../../../src/contracts/world';
+import { drop, dropGroup, hold, showSheet, type PackJson } from '../../../src/world/sheets/pack';
+import { fieldPainter } from '../../../src/world/bodies/field-motion';
 import { edgeAndShadow, eliteClipTable, flierClipTable, heavyClipTable, regularClipTable } from '../../../src/world/bodies/plan';
 import { wingBeat } from '../../../src/world/bodies/wing-clock';
 import { ticksOf } from '../../../src/sim/contract/ticks';
@@ -25,6 +26,46 @@ function fieldDraw(row: ReturnType<typeof blankItem>, now: number) {
   layItem(row, sink);
   return { body: pictures.at(-1)!, parts, masks, pictures };
 }
+
+it('keeps Foldwing on the moving shadow as the Owl sheets arrive, except during its hidden crossing', ({ onTestFinished }) => {
+  const owl = 'enemy_la2_hollowmoon_owl', base = 'field-la2/' + owl;
+  const common: PackJson = JSON.parse(readFileSync('public/assets/common/pack.json', 'utf8'));
+  const pack: PackJson = JSON.parse(readFileSync('public/assets/la2/pack.json', 'utf8'));
+  hold(common);
+  showSheet(pack, pack.frames[base]!.sheet, true);
+  onTestFinished(() => { drop(pack); drop(common); });
+  const paint = fieldPainter(owl)!;
+  const row = { ...blankItem(), kind: 'enemy' as const, look: owl, form: 'boss', size: .7,
+    x: 3, y: 2, facing: -1 as const, card: 'S1', state: 'tell', stateSince: 0, until: 100, pose: 'out' };
+  function draw(now: number, change: Partial<WorldItem> = {}) {
+    const pictures: Parameters<WorldSink['picture']>[] = [];
+    paint({ ...row, ...change }, { now, add() {}, picture(...p) { pictures.push(p); } });
+    return pictures;
+  }
+  expect(draw(60).map(p => p[0])).toEqual(['body-common/shadow']);
+  const strike = { pose: 'air', state: 'strike', stateSince: 100, until: 140 };
+  expect(draw(110, strike).find(p => p[0] === base)?.[2]).toBe(row.y);
+  for (const [at, suffix] of [[10, '_tell'], [95, '_strike']] as const) {
+    const before = draw(at);
+    expect(before.map(p => p[0])).toEqual(['body-common/shadow', base]);
+    expect(before[1]![2]).toBeLessThan(row.y);
+    expect(before[1]![3]).toBeLessThan(0);
+    showSheet(pack, pack.frames[base + suffix]!.sheet, true);
+    const after = draw(at);
+    expect(after.map(p => p[0])).toEqual(['body-common/shadow', base + suffix]);
+    expect(after[1]![2]).toBe(before[1]![2]);
+    expect(after[1]![7]).toBe(before[1]![7]);
+  }
+  expect(draw(60).map(p => p[0])).toEqual(['body-common/shadow']);
+  expect(draw(95, { pose: 'under' })).toEqual([]);
+  expect(draw(110, strike).find(p => p[0] === base + '_strike')?.[2]).toBe(row.y);
+  const fallAt = 110 + ticksOf(settingNumber('boss_death_hitstop_s')) + .7 * ticksOf(settingNumber('boss_death_fall_s'));
+  const killed = { ...strike, diedIn: 'strike', deadAt: 110 };
+  const falling = draw(fallAt, killed).find(p => p[0] === base + '_strike')!;
+  expect(falling[7]).toBeCloseTo(.5);
+  showSheet(pack, pack.frames[base + '_fall']!.sheet, true);
+  expect(draw(fallAt, killed).find(p => p[0] === base + '_fall')?.[7]).toBe(falling[7]);
+});
 
 it('takes a hit on the current wolf stride or idle cut and settles on the clip boundary', () => {
   const pack = JSON.parse(readFileSync('public/assets/la2/pack.json', 'utf8')) as PackJson;

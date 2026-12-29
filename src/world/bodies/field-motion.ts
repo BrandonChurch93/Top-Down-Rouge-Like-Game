@@ -297,7 +297,10 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink, a
       const altitude = rising ? phase * 2 : (1 - phase) * 4;
       if (altitude >= 1) return;
       const base = item.picture === 2 ? key.replace('/', '-dread/') : key;
-      const pose = base + (rising ? '_tell' : '_strike');
+      // Only the middle of the flight is shadow-only. Resolve on each draw
+      // so a newly resident wing pose takes over at the current altitude.
+      const action = base + (rising ? '_tell' : '_strike');
+      const pose = frameInfo(action) ? action : frameInfo(base) ? base : key;
       const cut = frameInfo(pose);
       if (!cut) return;
       const scale = bodyLength / Math.max(cut.h, cut.w / 1.3);
