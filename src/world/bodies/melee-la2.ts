@@ -40,12 +40,36 @@ function rake(t: number, aim: number, w: number, h: number, travel: number) {
   return { columns: 5, points };
 }
 
+// The two EN12-1 standing claws overlap in height but not in x. Fan
+// the far fingertips (174,98) away from the near ones (132,127), then
+// snap both inwards on the hit. The rear foot and apron never follow.
+function giantClaws(state: string, t: number) {
+  const spread = state === 'tell' ? ease((t-.18)*2)
+    : state === 'strike' ? 1 - 1.8*ease(t*1.6) : -.8*(1-ease(t*2));
+  const sag = state === 'recovery' ? .055*Math.sin(Math.PI*t) : 0;
+  const points = [];
+  for (const y of [0, 70, 92, 110, 130, 144, 160, 179]) {
+    for (const x of [0, 101, 127, 149, 166, 192]) {
+      const far = ease((x-149)/17)*ease((y-70)/22);
+      const near = ease((x-101)/26)*(1-ease((x-149)/17))*ease((y-92)/18);
+      const weight = 1-ease((y-130)/30);
+      points.push({ u: x/192, v: y/179, du: 0,
+        dv: weight*((near-far)*.052*spread + (near+far)*sag) });
+    }
+  }
+  return { columns: 6, points };
+}
+
 export function meleeBendLA2(item: WorldItem, sink: WorldSink, key: string, _x: number, _y: number,
   w: number, h: number, rot: number): PictureBend | undefined {
   const wolf = item.look === 'enemy_la2_dire_wolf';
-  if (!wolf && item.look !== 'enemy_la2_briar_thrall') return;
-  if (item.card !== (wolf ? 'Cut-in, Pack Flanker' : 'Hook, Swarmer') ||
-    (item.form !== 'regular' && item.form !== 'helper' && item.form !== 'event')) return;
+  const giant = item.form === 'giant' && item.look === 'enemy_la2_giant_briar_thrall' &&
+    item.card === 'Giant Hook, inherited giant Swarmer move';
+  if (!giant) {
+    if (!wolf && item.look !== 'enemy_la2_briar_thrall') return;
+    if (item.card !== (wolf ? 'Cut-in, Pack Flanker' : 'Hook, Swarmer') ||
+      (item.form !== 'regular' && item.form !== 'helper' && item.form !== 'event')) return;
+  }
   if (item.deadAt !== undefined || item.pale !== undefined || key.endsWith('_fall') ||
     item.flags & (FLAG.stunned | FLAG.leaving | FLAG.reduceMotion)) return;
   const { stateSince, until } = item;
@@ -78,7 +102,7 @@ export function meleeBendLA2(item: WorldItem, sink: WorldSink, key: string, _x: 
     } else if (item.state === 'strike') {
       reach = .035 + .11 * Math.sin(Math.PI*t);
       drop = -.085 + .165 * ease(t);
-    } else if (item.state === 'recover') {
+    } else if (item.state === 'recover' || (giant && item.state === 'recovery')) {
       reach = .085 * (1-ease(t*1.8)) - .045 * Math.sin(Math.PI*t);
       drop = .08 * (1-ease(t)) + .055 * Math.sin(2*Math.PI*t);
     } else return;
@@ -93,7 +117,8 @@ export function meleeBendLA2(item: WorldItem, sink: WorldSink, key: string, _x: 
     to: wolf ? -64*h/115 : -90*h/179,
     dx: Math.cos(item.angle)*travel - Math.sin(rot)*sinkBy,
     dy: Math.sin(item.angle)*travel + Math.cos(rot)*sinkBy,
-    ...(item.form === 'regular' && item.state === 'strike' && key.endsWith('_strike') && w && h
+    ...(giant && key.endsWith('/enemy_la2_briar_thrall') ? { pins: giantClaws(item.state, t) } :
+      (giant || item.form === 'regular') && item.state === 'strike' && key.endsWith('_strike') && w && h
       ? { pins: wolf ? snap(t) : rake(t, item.angle-rot, w, h, travel) } : {}),
   };
 }
