@@ -13,6 +13,45 @@ import { settingNumbers } from '../../../src/data/index';
 import { asWorldItem } from '../../../src/scenes/level/kinds';
 import { recorder } from './run';
 
+it('shortens only Hellfire flight with Fletching when the rider turns at release', () => {
+  const start = firstRideStart(), fire = 'fireball';
+  const sim = createSim({ ...start, firstRun: false, loadout: { ...start.loadout, starter: fire } }, 1, 'computer', buildModules());
+  const { state, ctx } = sim;
+  const { cards, weapons, enemies } = ctx.modules;
+  for (let i = 1; i < data.number('rank_cap'); i++) cards.grant(state, ctx, fire);
+  cards.grant(state, ctx, factsOf(fire)!.relic);
+  weapons.applyRecipe(state, ctx, weapons.readyRecipes(state, ctx)[0]!);
+  for (let i = 0; i < data.number('rank_cap'); i++) cards.grant(state, ctx, 'relic_fletching');
+  const foe = enemies.spawn(state, ctx, { body: 'enemy_la1_boar_raider', form: 'regular',
+    pos: { x: 4, y: 0 }, hpMult: 1, hp: 500, slot: -1 });
+  foe.spawnTick = foe.onScreenTick = -100;
+  foe.stunUntil = ctx.ticks(2);
+  const scene = new SceneModel();
+  const { frames } = JSON.parse(readFileSync('public/assets/common/pack.json', 'utf8'));
+  const paint = weaponLines(key => frames[key]).find(l => l.look === fire)!.painter;
+  const windup = ctx.ticks(data.number('w_fireball_windup_s'));
+  const flight = ctx.ticks(data.number('w_fireball_lob_s') / state.build.derived.flightSpeedMult);
+  expect(flight).toBeLessThan(ctx.ticks(data.number('w_fireball_lob_s')));
+  let origin = 0;
+  for (let age = 0; age <= windup + flight; age++) {
+    const side = age < windup ? 1 : -1;
+    const { events } = sim.step([{ type: 'steer', x: side * STEER_GRID, y: 0 }, { type: 'face', side, x: side * STEER_GRID, y: 0 }]);
+    scene.tick(state, events);
+    const struck = events.some(e => e.type === 'enemyHit' && e.weapon === fire && e.id === foe.id);
+    expect(struck).toBe(age === windup + flight);
+    if (age === windup) origin = state.rider.pos.x;
+    const shots = scene.list(state, 1).filter(r => r.kind === 'shape' && r.look === fire);
+    expect(shots).toHaveLength(data.number('w_fireball_blasts_evolved'));
+    for (const shot of shots) {
+      const rec = recorder();
+      paint(asWorldItem(shot), { ...rec.sink, now: state.clock.tick });
+      const ball = rec.pictures.find(p => p.frame === FIREBALL_PART + '/ball');
+      if (age < windup || struck) expect(ball).toBeUndefined();
+      else expect(ball!.x).toBeCloseTo(origin + (shot.x - origin) * (age - windup) / flight);
+    }
+  }
+});
+
 it('lands the airborne base Fireball before showing Big Hits for the new Hellfire cluster', () => {
   const fire = 'fireball', start = firstRideStart();
   const sim = createSim({ ...start, firstRun: false, loadout: { ...start.loadout, starter: fire } }, 1, 'computer', buildModules());
