@@ -1,4 +1,6 @@
-import type { WorldItem, WorldSink } from '../../contracts/world';
+import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
+import { behaviourAttackNumber } from '../../data/index';
+import { settingNumber } from '../../data/settings';
 import { FLAG } from '../sheets/words';
 
 const ink = 0x0b0913, ivory = 0xfff2cb;
@@ -6,6 +8,33 @@ const vault = 'Glamour Spear-Vault, Huntsman of the Glade';
 const orbit = 'Chain-Snare Orbit, Huntsman of the Glade';
 const snare = 'Fairy Ring Snare, Armillary Countess';
 const volley = 'Armillary Ring-Volley, Armillary Countess';
+const fan = 'Fan Shot, elite Skirmisher';
+const spreadRad = behaviourAttackNumber(fan, 'raySpread_deg') * Math.PI / 180;
+
+// W4 forks from the bridge between the eyes. S1 hands the light to the
+// painted bolts above their common shadow, not to the recoiling cage.
+function wispFan(it: WorldItem, sink: WorldSink, x: number, y: number,
+  w: number, h: number, rot: number, bend?: PictureBend): void {
+  if (it.stateSince === undefined || it.until === undefined || sink.now === undefined ||
+      sink.now < it.stateSince || sink.now >= it.until) return;
+  const strike = it.state === 'strike';
+  const phase = (sink.now - it.stateSince) / (it.until - it.stateSince);
+  if (strike ? phase >= .25 : phase < .75) return;
+  const dx = (93.5/162 - .5)*w, dy = (103.5/280 - 1)*h;
+  const k = bend ? Math.max(0, Math.min(1, (dy - bend.from)/(bend.to - bend.from))) : 0;
+  const px = strike ? it.x : x + dx*Math.cos(rot) - dy*Math.sin(rot) + k*(bend?.dx ?? 0);
+  const py = strike ? it.y - settingNumber('shot_flight_height_L')
+    : y + dx*Math.sin(rot) + dy*Math.cos(rot) + k*(bend?.dy ?? 0);
+  const quiet = (it.flags & FLAG.reduceMotion) !== 0;
+  const reach = h * (quiet ? .25 : strike ? .25*(1 - 4*phase) : .13 + .12*Math.min(1, (phase - .75)*6));
+  for (const side of [-1, 0, 1]) {
+    const a = it.angle + side*spreadRad;
+    const cx = px + .5*reach*Math.cos(a), cy = py + .5*reach*Math.sin(a);
+    sink.add('diamond', cx, cy, reach, .058*h, a, ink, 1);
+    sink.add('diamond', cx, cy, .94*reach, .037*h, a, 0xe59125, 1);
+    sink.add('diamond', cx, cy, .82*reach, .019*h, a, ivory, 1);
+  }
+}
 
 export function spearVault(it: WorldItem): boolean {
   return it.look === 'enemy_la7_huntsman_of_the_glade' && it.card === vault;
@@ -36,11 +65,15 @@ export function vaultFeathers(it: WorldItem, sink: WorldSink, height: number, ph
 /** Equipment on the signed, feet-anchored field cut. No attack is inferred
  * from a silhouette: the Glamour step precedes the real body's card. */
 export function eliteLA7(it: WorldItem, sink: WorldSink, key: string,
-  x: number, y: number, w: number, h: number, rot: number): void {
+  x: number, y: number, w: number, h: number, rot: number, bend?: PictureBend): void {
   const card = it.card;
   const strike = it.state === 'strike';
   if ((!strike && it.state !== 'tell') || it.deadAt !== undefined || it.pale !== undefined ||
       it.flags & (FLAG.leaving | FLAG.untargetable | FLAG.stunned)) return;
+  if (card === fan && it.form === 'elite' && !it.glamour && it.look === 'enemy_la7_will_o_wisp' &&
+      key.endsWith('/' + it.look + (strike ? '_strike' : '_tell'))) {
+    return wispFan(it, sink, x, y, w, h, rot, bend);
+  }
   const hunter = card === vault || card === orbit;
   if (!hunter && card !== snare && card !== volley) return;
   const body = hunter ? 'huntsman_of_the_glade' : 'armillary_countess';
