@@ -5,10 +5,10 @@
 // the row. Evolved (Eye of Dawn): two beams opposite each other, each turning a full circle, each with its
 // own pass. Area scales the width and the length, the length never past w_ray_length_cap_L. Projectile
 // count, Duration, Projectile speed and pierce do nothing; a crit rolls for each foe on each pass.
-import { cos, sin } from '../../core/math';
+import { atan2, cos, sin } from '../../core/math';
 import { CLOCKWISE, shapeBox } from '../contract/index';
 import type { Json, JsonObject, Slot, Tick, Vec } from '../contract/index';
-import { animScale, beat, cycle, facingAngle, foes, hit, inSector, num, ownList, periodS, row, rowFlag, show, strikeProps, TURN } from './frame';
+import { animScale, beat, cycle, facingAngle, foes, hit, inSector, num, ownList, periodS, row, rowFlag, show, strikeProps, TURN, wrap } from './frame';
 import type { Body, Fire, WeaponDef } from './frame';
 import { sized } from './shapes';
 
@@ -130,7 +130,12 @@ function advance(owner: Fire, sweeps: Sweep[]): void {
         taken.push(e.id);
         // PICK (BALANCE-weapons.md l.845, "sweep 50 %, field 50 %"; ENEMIES-behaviours.md l.163): for a guard
         // a beam's pass is a direct hit from the beam's root, the knight's place, as a cut's is; no pierce. To undo: the `from` of this `hit`.
-        hit(f, e, damage, { gain, smite, from: at });
+        // Use the first contacting strip, including the opposite Eye beam.
+        // A foe missed by both strips was swept through between them.
+        const arrowWay = inBeam(e, at, before + turn, length, half) ? wrap(before + turn)
+          : inBeam(e, at, after + turn, length, half) ? wrap(after + turn)
+          : atan2(e.pos.y - at.y, e.pos.x - at.x);
+        hit(f, e, damage, { gain, smite, from: at, arrowWay });
       }
     }
   }
