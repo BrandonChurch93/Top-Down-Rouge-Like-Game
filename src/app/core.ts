@@ -124,6 +124,7 @@ import { FAULT_BACK, FAULT_MOMENT, RIDE_STOPPED } from '../ui/fault-plate';
 import { NO_RIDE_MOMENT } from './fault-no-ride';
 import { ABANDONED } from '../ui/binders/main_menu';
 import type { MainView } from '../ui/binders/main_menu';
+import type { TitleView } from '../ui/binders/title';
 import { NO_REST, held as tipHeld, restKey, restPress, tipViews } from './lock-tip';
 import type { RestBy, Rested } from './lock-tip';
 import { CANCEL as RESUME_CANCEL, UNREADABLE, screens as RESUME_SCREENS } from '../ui/binders/resume_panel';
@@ -1340,8 +1341,8 @@ export function createCore(options: CoreOptions): Core {
   const begun = (): number => (saves !== null ? saves.rides() : store.runsStarted());
   // A failed takeover may leave only a placeholder wallet beside the displaced
   // campaign. Allow Export and Retry, not a second run or purchases on that wallet.
-  const readsOnly = (): boolean => saves !== null && (saves.status() === ELSEWHERE ||
-    (saves.local() === 'unreachable' && saves.temporaryExport() !== null));
+  const displaced = () => saves !== null && saves.local() === 'unreachable' && saves.temporaryExport() !== null;
+  const readsOnly = (): boolean => saves !== null && (saves.status() === ELSEWHERE || displaced());
   /**
    * THE RIDE OF A PAGE THAT READS ONLY GOES NO FURTHER (the lead's row of Dec 10, 2026, 2:39 PM MT, fault 1b:
    * "the old tab after Take over is told nothing ... RESUME rides on, Victory says the gold is already in the
@@ -1573,12 +1574,13 @@ export function createCore(options: CoreOptions): Core {
     if (saves === null || fixed !== null || (sim !== null && !aside) || GROUND_OF[menu.id] === undefined) return;
     // Unlike the other menus, Title opens without a road view. Its direct
     // Resume must follow the live save even when no banner has changed.
-    if (menu.id === 'title' && (returning() || menuView !== undefined)) {
+    if (menu.id === 'title' && (returning() || menuView !== undefined || displaced())) {
       const fresh = !returning();
       const run = !fresh && saves.canResume();
-      const before = menuView as { fresh: boolean; run: boolean } | undefined;
-      if (!before || before.fresh !== fresh || before.run !== run || carried(before) !== troubleNow()) {
-        menuView = laid({ fresh, run }, troubleNow());
+      const recovery = displaced() && troubleNow() === 'storage' ? (changedNow() ? 'load' : 'retry') : undefined;
+      const before = menuView as TitleView | undefined;
+      if (!before || before.fresh !== fresh || before.run !== run || before.recovery !== recovery || carried(before) !== troubleNow()) {
+        menuView = laid({ fresh, run, recovery }, troubleNow());
       }
       return;
     }
