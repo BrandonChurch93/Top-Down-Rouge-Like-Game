@@ -36,6 +36,19 @@ export function hydraRelease(globs: NonNullable<WorldItem['hydraFan']>, sink: Wo
   }
 }
 
+// Green Watch has no strike phase. The guards arrive on the first
+// recovery tick, under the lifted cage, not a Rust Hook sweep.
+export function watchFlare(sink: WorldSink, age: number, x: number, y: number,
+  w: number, h: number, rot: number, bend?: PictureBend): void {
+  const u = w * (202 / 281 - .5), v = h * (98 / 320 - 1);
+  // The lantern glass sits above the upper hinge of the torso bend.
+  const px = x + u * Math.cos(rot) - v * Math.sin(rot) + (bend?.dx ?? 0);
+  const py = y + u * Math.sin(rot) + v * Math.cos(rot) + (bend?.dy ?? 0);
+  const r = h * .083 * (1 - age / 6);
+  for (const [scale, colour] of [[1, 0x10251b], [.83, 0x84e950], [.48, 0xf3ffb2]] as const)
+    sink.add('disc', px, py - r * .77, r * scale, r * 1.52 * scale, 0, colour, 1);
+}
+
 // The Captain's free fist is already raised in the standing cut. Pivot
 // the cage end of the hook about the lower glove, not the planted boots.
 function tollHook(p: number): PictureBend {
@@ -165,7 +178,7 @@ export function bossBendLA3(item: WorldItem, sink: WorldSink, key: string,
       drop = bell ? -0.045 : 0.04;
     }
   } else if ((item.state === 'recover' || item.state === 'recovery') &&
-      (key.endsWith(cut) || key.endsWith(cut + '_strike'))) {
+      (key.endsWith(cut) || key.endsWith(cut + '_strike') || (card === 'W1' && key.endsWith(cut + '_tell')))) {
     // W1 calls the guards directly on recovery tick zero. Other cards have
     // already struck: ease out even while the shared painter retains that cut.
     reach = (hydra ? -0.07 : 0.05) * settle;
