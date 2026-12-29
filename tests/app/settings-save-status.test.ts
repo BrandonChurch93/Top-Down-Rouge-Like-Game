@@ -55,6 +55,7 @@ import { freshRunUi } from '../../src/ui/flow';
 import { PLAIN_MOMENT, SCOPE_MOMENT } from '../../src/ui/save-status-row';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
 import { words } from '../../src/ui/words';
+import { widths } from '../../src/ui/own-words';
 import { carried } from '../ui/binders/g2-kit';
 import type { Carried } from '../ui/binders/g2-kit';
 import { READS_FILES_MS } from '../ui/fit/patience';
@@ -112,6 +113,22 @@ function said(core: Core): string[] {
   return composed(core).items.flatMap((item) => (item.kind === 'text' ? [item.text] : []));
 }
 const among = (texts: readonly string[], asked: readonly string[]): string[] => asked.filter((word) => texts.includes(word));
+
+it('explains the campaign backup beside a usable Export on a storage-blocked upright phone', async () => {
+  await widths();
+  const core = await page('cannotSave', 'phoneUpright');
+  const text = said(core).join(' ');
+  expect(text).toMatch(/copy or download campaign progress/i);
+  expect(text).toContain('No unfinished rides.');
+  expect(text).toContain('Browser save unchanged.');
+  expect(text).toContain('Import replaces this save.');
+  const { items, controls } = composed(core);
+  const hint = items.find(i => i.kind === 'text' && i.text.includes('No unfinished rides.'));
+  const button = controls.find(c => c.enabled && c.id === EXPORT);
+  if (!button || hint?.kind !== 'text') throw Error('Missing campaign backup or Export');
+  expect(hint.rect.y + hint.rect.height).toBeLessThanOrEqual(button.drawn.y);
+  expect(controls.some(c => c.enabled && c.id === 'menu.save.retry')).toBe(true);
+}, TEST_MS);
 
 describe("the Settings' Save status says how the save stands (O2771; GAME-PLAN-settings.md l.67; exact rules H6, H7)", () => {
   for (const window of WINDOWS) {
