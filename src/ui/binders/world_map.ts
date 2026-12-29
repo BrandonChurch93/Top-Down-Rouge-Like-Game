@@ -384,11 +384,25 @@ export const ENTER = 'menu.map.enter';
 export function viewOf(account: Kept, was?: MapView): MapView {
   const fresh = newSaveView();
   const knight = lastLand(account) ?? was?.knight ?? fresh.knight;
-  return {
+  const view: MapView = {
     gold: account.gold, cleared: clearedOf(account), knight, picked: was?.picked ?? knight, lifting: was?.lifting ?? null,
     ...(account.loadout?.mount ? { mount: account.loadout.mount, starter: account.loadout.starter } : {}),
     ...(account.look['Horse Cloth'] ? { cloth: account.look['Horse Cloth'] } : {}),
   };
+  // Reload loses the fog lift's selection. Only the first lord clear awards a mount;
+  // restore its destination, not the one-time presentation or the knight's position.
+  const next = after(knight);
+  if (was?.picked !== undefined || account.run != null || !next || !isOpen(view, next.number) || clearedIn(view, next.number)) return view;
+  // beginRun stamps the pre-increment ride count into the id. Saved receipt keys
+  // can be sorted as text, so the last key need not be the last ride.
+  const prefix = `r${account.rides - 1}-s`;
+  const id = Object.keys(account.receipts).find(key => key.startsWith(prefix));
+  const land = landOf(knight);
+  if (id && land && !account.pending?.some(entry => entry.run_id === id)) {
+    const receipt = account.receipts[id]!;
+    if (receipt.mount_awarded_id && receipt.level === `${land.code}.${land.levels.at(-1)!.level}`) view.picked = next.number;
+  }
+  return view;
 }
 
 /**
