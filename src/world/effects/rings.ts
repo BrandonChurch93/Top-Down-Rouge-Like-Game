@@ -207,6 +207,20 @@ const held = (t: number, holds: number): number => (t <= holds ? 1 : fade((t - h
  * to `to` of the item's size, quicker at first; under Reduce Motion it stands at `to` and only fades.
  */
 function crown(sink: WorldSink, book: FrameBook, item: WorldItem, c: typeof RINGS.pickup, t: number, brightness: number, still: boolean): void {
+  // Only a consumed haunch reaches this point. Flank a simultaneous
+  // coin crown with the rider's restore glints, never another gold burst.
+  if (item.form === 'food') {
+    const name = `${RINGS_PART}/${RINGS.healGlints.piece}`;
+    const glint = book(name);
+    if (!glint || !(glint.wL > 0)) return;
+    const rise = still ? .5 : t;
+    for (const side of [-1, 1]) {
+      lay(sink, name, glint, item.x + side * item.size * 1.65,
+        item.y + item.size * (1 - rise), item.size * .92 / glint.wL,
+        0, held(t, c.holds) * brightness, RINGS.healGlints.tint, false);
+    }
+    return;
+  }
   // One burst at the keg, not a projectile or a travelling damage ring.
   if (item.form === 'keg') {
     const smoke = book('fx-cathedral/smoke');
