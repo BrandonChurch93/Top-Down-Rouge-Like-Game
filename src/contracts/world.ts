@@ -1132,7 +1132,7 @@ export interface WorldItem extends Readonly<BossCues> {
    */
   readonly from?: { readonly x: number; readonly y: number } | undefined;
   readonly flown?: number | undefined;
-  /** Regular Venom Toad: its live glob's interpolated ground point during release. */
+  /** Venom Toad: its live glob's interpolated ground point during release (centre ray for the elite). */
   readonly spit?: { readonly x: number; readonly y: number; readonly flown: number } | undefined;
   /** Five-Throat Fan: only the globs still leaving the jaws, indexed by locked ray. */
   readonly hydraFan?: readonly { ray: number; x: number; y: number; flown: number }[] | undefined;
