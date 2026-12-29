@@ -3,9 +3,11 @@ import type { State } from '../sim/contract/index';
 import { MARKSMAN_KEY, marksmanOwn } from '../sim/boss/marksman';
 import { ACID_BACKWASH_KEY, acidOwn } from '../sim/boss/marksman-la3';
 import { NEUTRAL } from './marks/numbers';
+import { cutting } from './marks/hole';
+import { frameInfo } from './sheets/pack';
 
 interface Cue {
-  look: string; form: string; x2: number; y2: number;
+  look: string; form: string; x2: number; y2: number; state?: string | undefined;
 }
 
 export function listAcidBackwash(state: State, add: (id: number, x: number, y: number, size: number) => Cue): void {
@@ -34,6 +36,7 @@ export function listAcidBackwash(state: State, add: (id: number, x: number, y: n
     const cue = add(-fight.enemyId, x1, y1, body.radius);
     cue.look = 'acid-backwash';
     cue.form = 'wake';
+    cue.state = bag.phase;
     cue.x2 = bag.phase === 'tell' ? x0 : body.pos.x;
     cue.y2 = bag.phase === 'tell' ? y0 : body.pos.y;
   }
@@ -54,6 +57,18 @@ export const paintAcidBackwash: WorldPainter = (it, sink) => {
   } else {
     const dx = it.x2 - x, dy = it.y2 - y;
     const length = Math.hypot(dx, dy);
+    const angle = Math.atan2(dy, dx);
+    // Black water parts at the submerged coil, not during the warning.
+    // Keep the ripple inside the coil's width and the remaining retreat,
+    // even for the last short step against the bank.
+    const water = 'floor-la3/pool_2';
+    if (it.state === 'strike' && length > .04 && r > 0 && frameInfo(water)) {
+      const span = Math.min(length, 1.6*r);
+      const cx = it.x2 - dx * span / (2*length), cy = it.y2 - dy * span / (2*length);
+      const width = .38*span;
+      if (!cutting(sink, cx, cy, Math.hypot(span, width)/2))
+        sink.picture(water, cx, cy, span, width, angle, 0xffffff, .9, .5, .5);
+    }
     // The landing ring is the coil's width, not the wake's cutoff. The
     // final fraction inside it can be the only part that crosses acid.
     // Anchor the last dash at the centre; never extend beyond either end.
@@ -61,7 +76,7 @@ export const paintAcidBackwash: WorldPainter = (it, sink) => {
       const span = Math.min(.26, length - d);
       if (span <= .04) break;
       const t = (d + span / 2) / length;
-      stroke(x + dx * t, y + dy * t, span, Math.atan2(dy, dx));
+      stroke(x + dx * t, y + dy * t, span, angle);
     }
   }
   for (let i = 0; i < 10; i++) {
