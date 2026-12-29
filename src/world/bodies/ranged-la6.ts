@@ -11,6 +11,27 @@ export function ruinSupport(item: WorldItem): boolean {
   return item.look === banner || item.look === herald;
 }
 
+function standingRally(item: WorldItem, key: string): boolean {
+  return item.look === banner && item.form === 'regular' && item.card === 'Rally, War Banner' &&
+    key === 'field-la6/' + banner;
+}
+
+export function ruinBend(item: WorldItem, sink: WorldSink, key: string, w: number, h: number, rot: number): PictureBend | undefined {
+  const { state, stateSince, until } = item, now = sink.now;
+  if (!standingRally(item, key) || item.glamour || item.deadAt !== undefined ||
+      item.flags & (FLAG.reduceMotion | FLAG.stunned | FLAG.leaving | FLAG.untargetable) ||
+      (state !== 'tell' && state !== 'strike') || now === undefined || stateSince === undefined ||
+      until === undefined || now < stateSince || now >= until) return;
+  // EN21-4: the upper fist at (145,103) sits lower than the raised grip.
+  // Keep both hands planted as the cloth draws taut and cracks back.
+  const t = (now - stateSince)/(until - stateSince);
+  const tell = state === 'tell';
+  const pull = tell ? Math.sin(Math.min(1, t*1.35)*Math.PI/2) : (1-t)**2;
+  const u = w*(tell ? .066 : -.13)*pull, v = h*(tell ? -.04 : -.055)*pull;
+  return { from: (103/192 - 1)*h, to: -.92*h,
+    dx: u*Math.cos(rot) - v*Math.sin(rot), dy: u*Math.sin(rot) + v*Math.cos(rot) };
+}
+
 // EN21-3 and EN21-4. Local coals identify the caster, not a damaging
 // circle. The raised halo clears the shoulder hinge; the cage on the
 // standard sits part way between the grip and the tip of the pole.
@@ -19,9 +40,10 @@ export function citadelSignal(item: WorldItem, sink: WorldSink, key: string,
   const { card, stateSince, until } = item, now = sink.now;
   const pole = item.look === banner;
   const lit = pole && item.litStandard;
+  const standing = standingRally(item, key);
   let t = 0;
   if (!lit) {
-    if (item.state !== 'tell' || !key.endsWith('/' + item.look + '_tell') ||
+    if (item.state !== 'tell' || (!standing && !key.endsWith('/' + item.look + '_tell')) ||
         stateSince === undefined || until === undefined || now === undefined || now < stateSince || now >= until) return;
     if (pole ? card !== 'Rally, War Banner' && card !== 'Marching Rally, elite War Banner'
       : card !== 'Raise, Summoner' && card !== 'Rank Raise, elite Summoner') return;
@@ -30,7 +52,7 @@ export function citadelSignal(item: WorldItem, sink: WorldSink, key: string,
   }
   const coal = 'fx-cinder/cinder';
   if (!frameInfo(coal)) return;
-  const shoulder = lit && !key.endsWith('_strike') && !key.endsWith('_tell');
+  const shoulder = standing || (lit && !key.endsWith('_strike') && !key.endsWith('_tell'));
   const u = ((shoulder ? 165/188 : pole ? 149/188 : 72/155) - .5)*w;
   const v = ((shoulder ? 29 : 40)/192 - 1)*h;
   const k = bend && bend.to !== bend.from ? Math.max(0, Math.min(1, (v-bend.from)/(bend.to-bend.from))) : 0;
