@@ -69,12 +69,17 @@ export const paintBankBell: WorldPainter = (it, sink) => {
   if (form === 'toll') {
     const dx = x - it.x2, dy = y - it.y2;
     const length = Math.hypot(dx, dy);
-    const count = Math.floor(length / 0.45);
-    const a = Math.atan2(dy, dx);
+    // On the first toll the Captain can stand one stride from the bell.
+    // A straight dash falls behind its trestle. Bow the short neutral
+    // route below both sets of feet, still ending at the chosen bank.
+    const bow = length < 3 * size ? size : 0;
+    const count = bow ? 4 : Math.floor(length / 0.45);
     for (let i = 1; i < count; i++) {
       const t = i / count;
-      sink.add('box', it.x2 + dx*t, it.y2 + dy*t, .30, .095, a, NEUTRAL.outer, 1);
-      sink.add('box', it.x2 + dx*t, it.y2 + dy*t, .24, .043, a, NEUTRAL.inner, 1);
+      const px = it.x2 + dx*t, py = it.y2 + dy*t + 4*bow*t*(1-t);
+      const a = Math.atan2(dy + 4*bow*(1-2*t), dx);
+      sink.add('box', px, py, .30, .095, a, NEUTRAL.outer, 1);
+      sink.add('box', px, py, .24, .043, a, NEUTRAL.inner, 1);
     }
   }
   if (pale || form === 'approach') {
