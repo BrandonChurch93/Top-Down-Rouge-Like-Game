@@ -23,22 +23,26 @@
 // where he stood, straight out of his ring, in the pose he left in, thinning, until the whole of him is past
 // the ring's line. The second test is lifted; the third rides on to the end of his way.
 // No number of the game is typed.
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { foxBody, foxMomentOf } from '../../../src/world/bodies/big/fox';
+import { bigPainter } from '../../../src/world/bodies/big/painter';
 import { ticksOf } from '../../../src/sim/contract/index';
 import type { SimEvent, State } from '../../../src/sim/contract/index';
 import { buildModules, createSim } from '../../../src/sim/index';
-import { FLAG } from '../../../src/scenes/level/kinds';
+import { arenaBandL, FLAG } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { fightOf } from '../../sim/boss/role-helpers';
 import { AwayRider, BED_SEEDS, data, start } from '../../sim/integration/bed';
-import { copy } from './run';
+import { copy, recorder } from './run';
 
 /** This file's own time limit for the ride of the real loop into a boss's fight. */
 const RIDE_MS = 240_000;
 
 /** What the ride read at the Runner's last step in the ring and at the step he got away. */
 interface Escape {
+  seed: number; steps: number;
   what: string;
   /** The Runner as the rules held him at the step before: his id, his body, his middle, his radius. */
   id: number; body: string; x: number; y: number; radius: number;
@@ -69,7 +73,7 @@ let read: Escape | null | undefined;
 function escape(): Escape | null {
   if (read !== undefined) return read;
   read = null;
-  const where = fightOf('Runner', false);
+  const where = fightOf('Runner', false, 1);
   const row = data.level(where.level);
   for (const seed of BED_SEEDS) {
     const sim = createSim({ ...start, level: where.level, firstRun: false }, seed, 'computer', buildModules());
@@ -118,6 +122,7 @@ function escape(): Escape | null {
         else letGo = true;
       }
       read = {
+        seed, steps,
         what: `${where.level} seed ${seed}, the escape at tick ${tick}`,
         id: stood.id, body: stood.body, x: stood.x, y: stood.y, radius: stood.radius, ring: stood.ring,
         walled: state.field.bounds !== undefined && state.field.bounds !== null,
@@ -205,8 +210,35 @@ describe("a boss's Runner at the step he gets away through his ring's gate, on t
       expect(it.t).toBeLessThan(1);
       last = it;
     }
-    // The end: his middle past the ring's line, and less than one radius past it (the whole of him across at the step he is let go).
-    expect(far(last)).toBeGreaterThan(ring.r);
-    expect(far(last)).toBeLessThan(ring.r + e!.radius);
+    const outer = ring.r + arenaBandL();
+    // The fully faded frame is culled. The wave must fade across the whole gate.
+    expect(last.t).toBeCloseTo((far(last) - far(afterWhole!)) / (outer + e!.radius - far(afterWhole!)), 8);
+    expect(far(last)).toBeGreaterThan(outer);
+    expect(far(last)).toBeLessThan(outer + e!.radius);
+    const { frames } = JSON.parse(readFileSync('public/assets/la1/pack.json', 'utf8'));
+    const { sink, pictures } = recorder();
+    bigPainter(foxBody(), key => frames[key], foxMomentOf)(last, sink);
+    expect(pictures.some(p => p.frame.endsWith('/escape-3'))).toBe(true);
+    expect(e!.events.some(event => event.type === 'chestDropped')).toBe(false);
+  }, RIDE_MS);
+
+  it('still pays the war chest for a lethal hit one step before the same exit', () => {
+    const { seed, steps, id } = escape()!;
+    const { level, fight } = fightOf('Runner', false, 1);
+    const sim = createSim({ ...start, level, firstRun: false }, seed, 'computer', buildModules());
+    const { state, ctx, modules } = sim;
+    state.fightsDone = data.level(level).fights.map((_, i) => i).filter(i => i < fight);
+    state.clock.wave = ticksOf(data.level(level).fights[fight]!.atS) - 1;
+    const rider = new AwayRider(seed, 'far');
+    for (let i = 0; i < steps; i++) {
+      state.rider.hp = state.rider.maxHp;
+      sim.step(rider.inputs(state));
+    }
+    expect(state.boss?.pose).toBe('gate');
+    const fox = state.enemies.find(e => e.id === id)!;
+    expect(modules.enemies.damage(state, ctx, { enemyId: id, amount: fox.maxHp, weapon: 'greatsword', crit: false }).killed).toBe(true);
+    expect(state.field.chests.filter(c => c.source === 'war')).toHaveLength(1);
+    expect(state.field.coins.some(c => c.line === 'boss_gold_pile')).toBe(true);
+    expect(sim.step([]).events.some(event => event.type === 'bossEscaped')).toBe(false);
   }, RIDE_MS);
 });
