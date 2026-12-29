@@ -313,6 +313,18 @@ describe('the comet', () => {
     const a = lay(ball(SINCE + 100, 0.7), SINCE + 100).parts, b = lay(ball(SINCE + 103, 0.7), SINCE + 103).parts;
     expect(a).not.toEqual(b);
   });
+  it('keeps the fused orbit visible when the consumed Flail sheet is late and rejoins its chain on recovery', () => {
+    const now = SINCE + 1, orbit = ball(now);
+    let online = false;
+    const live: FrameBook = name => !online && name.startsWith(FLAIL_PART + '/') ? null : book(name);
+    const waiting = lay(orbit, now, {}, live);
+    expect(waiting.pics.at(-1)).toMatchObject({ frame: COMET_BALL, x: orbit.x, y: orbit.y });
+    expect(waiting.pics.some(p => p.frame === COMET_WREATH)).toBe(true);
+    expect(waiting.pics.some(p => p.frame === FLAIL_PART + '/chain')).toBe(false);
+    online = true;
+    expect(lay(ball(now + 1), now + 1, {}, live).pics.some(p => p.frame === FLAIL_PART + '/chain')).toBe(true);
+  });
+
   it('where the pack holds no frame of the comet NOTHING of the comet is laid, no chain alone; the look waits and the game draws as today', () => {
     for (const [what, it, now] of every) {
       expect(lay(it, now, {}, none), what).toEqual({ pics: [], parts: [] });

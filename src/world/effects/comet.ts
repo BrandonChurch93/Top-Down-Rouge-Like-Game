@@ -128,7 +128,9 @@ export function cometFlail(book: FrameBook, settings: SettingsOf, facts: CometFa
     if (item.endAt !== undefined || !(facts.partRadiusL > 0) || !(facts.ballRadiusL > 0)) return;
     const ball = book(COMET_BALL), wreath = book(COMET_WREATH), chain = book(`${FLAIL_PART}/chain`);
     const tails = Array.from({ length: COMET.segments }, (_, i) => book(cometTail(i)));
-    if (!ball || !wreath || !chain || tails.some((f) => !f)) return;
+    // The links live on the consumed parent's sheet. Its absence must
+    // not hide the fused weapon's hit circle while the links recover.
+    if (!ball || !wreath || tails.some((f) => !f)) return;
     const brightness = clamp01(settings(sink).brightness);
     const now = sink.now ?? item.until ?? 0;
     const k = item.size / facts.partRadiusL;
@@ -158,7 +160,7 @@ export function cometFlail(book: FrameBook, settings: SettingsOf, facts: CometFa
         sink.add('disc', item.x2 + Math.cos(a) * d, item.y2 + Math.sin(a) * d, size, size, 0, own(n, life, 3) < 0.5 ? COMET_CUT.pale : COMET_CUT.ember, alpha);
       }
     }
-    if (reach > 0) {
+    if (chain && reach > 0) {
       flailLinks(item, sink, book, chain, reach, angle, item.size / facts.ballRadiusL, 1);
     }
     if (brightness > 0) sink.picture(COMET_WREATH, item.x, item.y, wreath.wL * k, wreath.hL * k, angle, WHITE, brightness, wreath.ax, wreath.ay, false);
