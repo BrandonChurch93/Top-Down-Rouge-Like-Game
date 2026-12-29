@@ -142,20 +142,20 @@ function readings(file: LayoutFile, state: State, rows: Box[], model: Box,
 
 // Use the held wave itself. Keep the ready pair in the input to bindHud;
 // a visible ready cue is outside the unadvanced starter case, not disposable.
-function waveGear(state: State, suppliesPanel?: El) {
+function waveGear(state: State, suppliesPanel?: El, earned = false) {
   const hud = loadedLayout('hud', 'hud_wave', 'computer', 100);
   if (!hud || hud.shape !== 'computer' || hud.text_scale !== 1) return null;
   const parts = structuredClone(hud.elements.filter(e => /^(weapon|relic) slot /.test(e.name)));
   bindHud(parts, state);
   const gear = parts.filter(lit);
+  if (earned && (gear.filter(slots).length !== 12 || gear.some(e => !e.box || e.pin !== 'top_left'
+      || e.clip || e.control || e.role || (!slots(e) && !/^weapon slot \d+ ready (frame|star)$/.test(e.name))))) return null;
   if (suppliesPanel) {
     // The full rack can have several ready frames and stars. Keep the
     // HUD's own marks and place the strip's matching key beside them.
     const key = suppliesPanel.children?.filter(e => lit(e) && e.name.startsWith('build strip ready key ')) ?? [];
     const plate = key.find(e => e.part === 'pill.dark.plain')?.box;
-    if (!plate || !key.some(e => e.text_key === 'run.hud.ready') || key.some(e => !e.box || e.control)
-        || gear.filter(slots).length !== 12 || gear.some(e => !e.box || e.pin !== 'top_left' || e.control || e.role
-          || (!slots(e) && !/^weapon slot \d+ ready (frame|star)$/.test(e.name)))) return null;
+    if (!plate || !key.some(e => e.text_key === 'run.hud.ready') || key.some(e => !e.box || e.control)) return null;
     const x = Math.max(...gear.map(e => e.box![0] + e.box![2])) + gap;
     const top = Math.min(...gear.map(e => e.box![1])), bottom = Math.max(...gear.map(e => e.box![1] + e.box![3]));
     const y = (top + bottom - plate[3]) / 2;
@@ -163,6 +163,7 @@ function waveGear(state: State, suppliesPanel?: El) {
       children: key.map(e => ({ ...e, box: [e.box![0] - plate[0], e.box![1] - plate[1], ...e.box!.slice(2)] })) });
     return gear;
   }
+  if (earned) return gear;
   return gear.length === 12 && new Set(gear.map(e => e.name)).size === gear.length
     && gear.every(e => e.pin === 'top_left' && e.part === 'slot.hud' && !e.clip && !e.role && !e.control)
     ? gear : null;
@@ -479,22 +480,25 @@ export function earnedGear(source: LayoutFile, file: LayoutFile, state: State, u
   const dim = elements.findIndex(e => e.dim === 'play');
   if (panel && dim >= 0 && elements.indexOf(panel) > dim && !elements.some(slots)
       && panel.children?.[0]?.children?.filter(slots).length === 12
-      && (fullComputerBlock(layout) || roundingGutter(layout))) {
-    const gear = waveGear(state, supplies ? panel : undefined);
+      && (fullComputerBlock(layout) || roundingGutter(layout)
+        || (!supplies && layout.family === 'computer' && layout.pxPerUnit === layout.scale
+          && layout.scale >= 0.5 && layout.scale <= 1
+          && layout.safe.width >= width * layout.scale && layout.safe.height >= height * layout.scale))) {
+    const gear = waveGear(state, supplies ? panel : undefined, true);
     if (gear && gear.every(({ box: b }) => b && b[0] >= 0 && b[1] >= 0 && b[2] > 0 && b[3] > 0
         && b[0] + b[2] <= width && b[1] + b[3] <= height)) {
-      // Top-left pins start at the safe origin. Reserve the gap plus
-      // any rounding gutter against the centred cards and their tags.
-      const margin = gap + Math.max(0, layout.safe.width - layout.block.width,
-        layout.safe.height - layout.block.height) / layout.pxPerUnit;
+      // Compare the pinned rack in the centred hand's coordinates. Extra
+      // room above or beside the cards moves the rack away, not into them.
+      const dx = (layout.safe.x - layout.block.x) / layout.pxPerUnit;
+      const dy = (layout.safe.y - layout.block.y) / layout.pxPerUnit;
       const clear = gear.map(e => {
         const [x, y, w, h] = e.box!;
-        return { name: e.name, box: [x - margin, y - margin, w + 2 * margin, h + 2 * margin] };
+        return { name: e.name, box: [x + dx - gap, y + dy - gap, w + 2 * gap, h + 2 * gap] };
       });
       // The HUD's own top-left pins travel together, so their native
       // spacing is exact even beside a ready frame. Check actual bounds.
       if (!elements.slice(dim + 1).some(e => e !== panel && lit(e)
-          && underLesson([e], supplies && e.pin === 'top_left' ? gear : clear, e)))
+          && underLesson([e], e.pin === 'top_left' ? gear : clear, e)))
         elements.splice(elements.indexOf(panel), 1, ...gear);
     }
   }
