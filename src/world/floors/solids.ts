@@ -6,6 +6,7 @@
 // spine runs, turned by what is left. It reads the item and the moment and changes nothing; it keeps nothing
 // between two pictures.
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
+import { settingNumber } from '../../data/settings';
 import { ANY, frameInfo, paint, register, unregister } from '../index';
 import { PILLAR_SHADOW, SOLID_SHADOW, WALL_LOOK } from './look';
 import made from './solids.json';
@@ -89,7 +90,7 @@ const PILLAR_CLASS = 'pillar';
  * row its pillar wears (painterOf: the row of its id). A foot whose shadow lies wholly outside the ground's
  * item (its middle and its two sides) is not laid.
  */
-export function pillarShadows(sink: WorldSink, feet: readonly { readonly x: number; readonly y: number }[], x: number, y: number, w: number, h: number): void {
+export function pillarShadows(sink: WorldSink, feet: readonly { readonly x: number; readonly y: number }[], x: number, y: number, w: number, h: number, keep = false): void {
   const rows = SOLIDS.filter((r) => r.class === PILLAR_CLASS);
   if (rows.length === 0) return;
   for (let id = 0; id < feet.length; id++) {
@@ -98,6 +99,14 @@ export function pillarShadows(sink: WorldSink, feet: readonly { readonly x: numb
     const reach = 0.5 * bodyL * PILLAR_SHADOW.wide;
     if (Math.abs(f.x - x) > w / 2 + reach || Math.abs(f.y - y) > h / 2 + reach) continue;
     shadowOf(sink, f.x, f.y, bodyL, PILLAR_SHADOW.wide);
+    // The Keep's three square plinths stop .32–.33 L below their pivot.
+    // Ground the remaining solid toe under the Ram lane, never over it.
+    if (keep && frameInfo(rows[id % rows.length]!.frame) && frameInfo('floor-la1/solid_medium_rubble')) {
+      const r = settingNumber('prop_small_radius_L');
+      sink.add('disc', f.x, f.y, r, r, 0, 0x332718, 1);
+      sink.add('disc', f.x, f.y, .94*r, .94*r, 0, 0x806441, 1);
+      sink.picture('floor-la1/solid_medium_rubble', f.x, f.y + .44*r, 1.82*r, 1.08*r, 0, 0xdbc9ab, 1, .5, .5);
+    }
   }
 }
 

@@ -59,7 +59,7 @@ export const paintGround: WorldPainter = (item: WorldItem, sink: WorldSink): voi
   for (const p of floor(item.x, item.y, w, h, quality, deckOfGround(item), feet, item.lordRing)) sink.picture(p.frame, p.x, p.y, p.sx, p.sy, p.rot, WHITE, p.alpha, 0.5, 0.5);
   // A Courtyard's pillars' shadows (solids.ts, pillarShadows): with the ground, over all its floor, so that
   // they lie under every danger mark and every body; the pillar's own painter lays none.
-  if (feet) pillarShadows(sink, feet, item.x, item.y, w, h);
+  if (feet) pillarShadows(sink, feet, item.x, item.y, w, h, true);
 };
 
 /**
