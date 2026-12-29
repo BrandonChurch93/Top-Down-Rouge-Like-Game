@@ -27,7 +27,7 @@ import { queenCounter } from '../../world/queen-counter';
 import { thornString } from '../../world/thorn-string';
 import { wyrmCounter } from '../../world/wyrm-counter';
 import { fusedBand } from '../../world/fused-groove';
-import { looseDrum, paintLooseDrum } from '../../world/loose-drum';
+import { looseDrum, paintDrumBreak, paintLooseDrum } from '../../world/loose-drum';
 import { marshCounter, marshVent } from '../../world/marsh-counter';
 import { paintSeraphHead, seraphHead } from '../../world/seraph-head';
 import { stepPlates } from '../../world/step-plates';
@@ -1324,6 +1324,7 @@ export class LevelView implements LevelScene {
             if (head) paintSeraphHead(head, asWorldSink(sink), !paintsHeadDrop(this.model.landInHand()));
             const drum = looseDrum(fight);
             if (drum) paintLooseDrum(drum, asWorldSink(sink));
+            paintDrumBreak(fight, asWorldSink(sink));
           }
         } else if (it.look === 'enemy_la2_hollowmoon_owl') {
           bareWing(it, this.litState.boss, sink);

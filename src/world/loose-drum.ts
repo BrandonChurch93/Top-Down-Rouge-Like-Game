@@ -2,6 +2,7 @@ import type { WorldSink } from '../contracts/world';
 import { settingNumber } from '../data/settings';
 import { LOOSE_DRUM_KEY, looseDrumOwn } from '../sim/boss/breaker-la8';
 import { chord } from '../sim/boss/role';
+import { stepHz } from '../sim/contract/ticks';
 import type { BossFight } from '../sim/contract/index';
 import { frameInfo } from './sheets/pack';
 
@@ -25,6 +26,29 @@ export function looseDrum(fight: BossFight): LooseDrum | undefined {
     });
   }
   return cues.length ? cues : undefined;
+}
+
+/** The solid and its line are already gone on the contact tick. Use the
+ * recorded break, not the Titan's feet (it may already be stepping away). */
+export function paintDrumBreak(fight: BossFight, sink: WorldSink): void {
+  if (fight.stage !== 'fight' || !fight.own[LOOSE_DRUM_KEY] || sink.now === undefined) return;
+  const { brokeAt, brokeX, brokeY, brokeOn } = looseDrumOwn(fight);
+  if (brokeAt < 0) return;
+  const hit = brokeOn === 'titan';
+  const t = (sink.now - brokeAt) / (stepHz() * (hit ? .36 : .22));
+  if (!(t >= 0 && t < 1)) return;
+  const fade = 1 - t*t;
+  // Long gilt splinters only on a successful counter; harmless dust elsewhere.
+  for (let i = 0; i < 11; i++) {
+    const a = i * 2.4;
+    const spark = hit && i % 2 === 0;
+    const r = (spark ? .34 : .14) + (i % 3) * .064 + t * (spark ? .36 : .16);
+    const x = brokeX + Math.cos(a) * r;
+    const y = brokeY + Math.sin(a) * r - .16 * fade;
+    const w = spark ? .46 * (1 - t) + .08 : .12;
+    sink.add('diamond', x, y, w, .1, a, 0x412812, fade);
+    sink.add('diamond', x, y, w * .84, .063, a, i % 3 ? 0xffca51 : 0xfff3b3, fade);
+  }
 }
 
 export function paintLooseDrum(cues: LooseDrum, sink: WorldSink): void {
