@@ -584,13 +584,16 @@ export function breakTheSquare(): Signature<WarlordSeams> {
         const own = squareOwn(fight);
         const guards = standingGuards(state, fight);
         const place = own.place;
-        if (place === null || own.formed || guards.length === 0) return null;
-        const half = ctx.data.number('hierarch.square_L') / 2;
-        const sides = awaySides(place, state.rider.pos, own.open);
-        own.open = sides.find((s) => !inLiveMark(state, place, half, s)) ?? sides[0]!;
-        own.formed = true;
-        own.within = inSquare(place, half, state.rider.pos);
-        own.through = false;
+        if (place === null || guards.length === 0) return null;
+        if (!own.formed) {
+          const half = ctx.data.number('hierarch.square_L') / 2;
+          const sides = awaySides(place, state.rider.pos, own.open);
+          own.open = sides.find((s) => !inLiveMark(state, place, half, s)) ?? sides[0]!;
+          own.formed = true;
+          own.within = inSquare(place, half, state.rider.pos);
+          own.through = false;
+        }
+        // Replacements need their posts before enemies.move, or they chase once even for a blocked post.
         own.posts = postsOf(ctx, place, own.open, guards, state.rider.pos);
         laySeam(state, own.posts);
         return null;
