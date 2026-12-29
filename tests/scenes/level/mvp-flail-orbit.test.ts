@@ -57,7 +57,8 @@ it('joins the old head to the first Comet orbit and releases toward the crowd ac
   const lone = spawn(-3.5, 0);
   const crowd = [spawn(5, 0), spawn(5, -.85), spawn(5, .85)];
   const frames = JSON.parse(readFileSync('public/assets/common/pack.json', 'utf8')).frames;
-  const paint = weaponLines(k => frames[k]).find(l => l.look === comet)!.painter;
+  let offline = true;
+  const paint = weaponLines(k => offline && k.startsWith('fx-comet/') ? undefined : frames[k]).find(l => l.look === comet)!.painter;
   let aim: { x: number; y: number } | undefined, release = -1;
   for (let i = 0; i < ctx.ticks(3); i++) {
     const events = step([{ type: 'steer', x: 0, y: !aim ? 0 : state.clock.tick < release - 1 ? STEER_GRID : -STEER_GRID }]);
@@ -70,6 +71,28 @@ it('joins the old head to the first Comet orbit and releases toward the crowd ac
       for (const foe of crowd) expect(Math.hypot(foe.pos.x - aim.x, foe.pos.y - aim.y)).toBeLessThanOrEqual(tell.r);
       crowd[0]!.stunUntil = state.clock.tick;
       release = state.clock.tick + ctx.ticks(settingNumber('w_fireball_windup_s'));
+      const head = scene.list(state, .5).find(i => i.look === comet && i.kind === 'shape'
+        && i.size < settingNumber('f_comet_blast_radius_L') && i.endAt === undefined)!;
+      const drawHead = () => {
+        const layers: string[] = [];
+        paint(head, {
+          now: state.clock.tick, add() {},
+          picture(name, x, y, _w, h, _angle, _tint, alpha, ax, ay, additive) {
+            layers.push(name);
+            if (name === FIREBALL_PART + '/ball') {
+              expect([x, y, h, alpha, ax, ay, additive]).toEqual([head.x, head.y, 2 * head.size, 1, .8, .5, false]);
+            }
+          },
+        });
+        return layers;
+      };
+      const fallback = drawHead();
+      expect(fallback).toContain(FLAIL_PART + '/chain');
+      expect(fallback.filter(k => k !== FLAIL_PART + '/chain')).toEqual([FIREBALL_PART + '/ball']);
+      offline = false;
+      const restored = drawHead();
+      expect(restored).toContain(COMET_BALL);
+      expect(restored).not.toContain(FIREBALL_PART + '/ball');
     }
     const pics = new Map<string, { x: number; y: number }>();
     for (const item of scene.list(state, .5)) {

@@ -41,7 +41,7 @@
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { settingNumber } from '../../data/index';
 import { ticksOf } from '../../sim/contract/ticks';
-import { FIREBALL, FIREBALL_PART_SETTING, fireballBlast } from './open';
+import { FIREBALL, FIREBALL_PART, FIREBALL_PART_SETTING, fireballBlast } from './open';
 import { flailLinks, FLAIL_PART } from './starters';
 import type { FrameBook, SettingsOf } from './steel';
 
@@ -128,15 +128,24 @@ export function cometFlail(book: FrameBook, settings: SettingsOf, facts: CometFa
     if (item.endAt !== undefined || !(facts.partRadiusL > 0) || !(facts.ballRadiusL > 0)) return;
     const ball = book(COMET_BALL), wreath = book(COMET_WREATH), chain = book(`${FLAIL_PART}/chain`);
     const tails = Array.from({ length: COMET.segments }, (_, i) => book(cometTail(i)));
-    // The links live on the consumed parent's sheet. Its absence must
-    // not hide the fused weapon's hit circle while the links recover.
-    if (!ball || !wreath || tails.some((f) => !f)) return;
-    const brightness = clamp01(settings(sink).brightness);
-    const now = sink.now ?? item.until ?? 0;
-    const k = item.size / facts.partRadiusL;
     const dx = item.x - item.x2, dy = item.y - item.y2;
     const reach = Math.hypot(dx, dy);
     const angle = reach > 0 ? Math.atan2(dy, dx) : item.angle;
+    if (!ball || !wreath || tails.some((f) => !f)) {
+      // The Fireball cut anchors on the head and its height is exactly
+      // the head diameter. Trail along the orbit, not back over the links.
+      const key = `${FIREBALL_PART}/ball`;
+      const fire = book(key);
+      if (!fire || !(fire.hL > 0)) return;
+      if (chain && reach > 0) flailLinks(item, sink, book, chain, reach, angle, item.size / facts.ballRadiusL, 1);
+      const diameter = 2 * item.size;
+      sink.picture(key, item.x, item.y, diameter * fire.wL / fire.hL, diameter,
+        angle + TURN / 4, WHITE, 1, fire.ax, fire.ay, false);
+      return;
+    }
+    const brightness = clamp01(settings(sink).brightness);
+    const now = sink.now ?? item.until ?? 0;
+    const k = item.size / facts.partRadiusL;
 
     if (reach > 0 && brightness > 0) {
       // THE TAIL, the farthest first: each piece on the ball's own circle, its step's middle that far behind the ball along it
