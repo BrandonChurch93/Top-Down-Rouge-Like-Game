@@ -1273,7 +1273,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       && core.store.setting(FACE_MODE) === MOUSE_FACE && !mouse.out && !mouse.held;
     retireAnswer();
     if (thumbReturn) watchThumbReturn(thumbReturn);
-    collectRider = null;
+    promptRider = null;
     tellCalm(); scene.tick(state, events); if (fetches.stepped()) world.stepped(); rumble(events, String(core.store.setting(RUMBLE_SETTING)) === flagWords()[0], typeof navigator.getGamepads === 'function' ? navigator.getGamepads() : []); tellingUsed(); if (firstLive.owed(ground(), core.turnsLaid(), stopStands())) steerAll(false);
   };
   // R119 (the lead's ruling of Dec 4, 2026, 2:58 PM MT): the press that starts a level asks the door for the
@@ -3289,11 +3289,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     core.setRideDevice('touch');
   }
 
-  // A stick held through Collect or newly landed after it can steer the closing step.
-  let collectRider: number | null = null;
+  // A stick held through Rise or Collect, or newly landed after Collect, can steer the closing step.
+  let promptRider: number | null = null;
   let carriedPickRider: number | null = null;
   let carriedPromptAim: number | null = null;
   const closingChest = () => core.closeOwed() && ground() === 'hand' && !stopStands();
+  const closingRise = () => core.riseOwed() && ground() === 'page' && !stopStands();
 
   /** The finger on the stick: its steer on the ride, none off it, as the keys and the controller. */
   function steerFromTouch(): void {
@@ -3304,7 +3305,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       stick.anew(stickRest(core.window(), core.layout()));
     }
     if (lastDevice !== 'pointer' || stick.pointer === null) return;
-    if (stick.pointer === collectRider && closingChest() && !core.steerWaits()) {
+    if (stick.pointer === promptRider && (closingChest() || closingRise()) && !core.steerWaits()) {
       const lean = stick.steer();
       steerTo(lean.x, lean.y);
       return;
@@ -4154,7 +4155,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       if (usedHit === 'input' && e.pointerType === 'touch' &&
           (hit.id === 'run.chest.collect' || hit.id === 'run.revive.rise')) {
         carriedPromptAim = thumbs.aims();
-        if (hit.id === 'run.chest.collect') collectRider = stick.pointer;
+        promptRider = stick.pointer;
       }
       // Collect closes on press. Spend its approach and lift, not the last
       // field aim; the first free move can still turn the very next strike.
@@ -4216,7 +4217,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       return;
     }
     // Replace only the old aim, before the closing prompt reads the new landing.
-    const rising = core.riseOwed() && ground() === 'page' && !stopStands();
+    const rising = closingRise();
     if (carriedPromptAim !== null && e.pointerType === 'touch' && under === null &&
         (rising || closingChest() || closingPick() || ground() === 'ride') && p.x >= win.width / 2 &&
         core.store.setting(SECOND_THUMB) === flagWords()[0]) {
@@ -4238,7 +4239,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       const right = p.x >= win.width / 2;
       if (right ? thumbs.aims() === null && core.store.setting(SECOND_THUMB) === flagWords()[0]
                 : stick.pointer === null && p.y >= stickZoneTop(win.height)) {
-        if (!right && closingChest()) collectRider = e.pointerId;
+        if (!right && closingChest()) promptRider = e.pointerId;
         thumbWire.landed(e.pointerId, p.x, p.y, win.height);
         return;
       }
@@ -4629,7 +4630,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       return;
     }
     // The riding thumb's lift ends the stick and tells a rest, in the event, as it was (src/app/thumb-wire.ts `lifted`).
-    if (e.pointerId === collectRider) collectRider = null;
+    if (e.pointerId === promptRider) promptRider = null;
     if (e.pointerId === carriedPickRider) carriedPickRider = null;
     if (e.pointerId === carriedPromptAim) carriedPromptAim = null;
     thumbWire.lifted(e.pointerId);
@@ -4654,7 +4655,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     handInput.interrupt();
     margin.letGo();
     keys.clear();
-    collectRider = null;
+    promptRider = null;
     carriedPickRider = null;
     carriedPromptAim = null;
     thumbWire.letGo();
