@@ -7,9 +7,9 @@
   {
    "file": "la1-0.webp",
    "width": 1848,
-   "height": 1896,
-   "bytes": 4305300,
-   "sha256": "f2590db87ebf7a8509b4372acc89a0100f88a67c3c59a98bb8516a5dea6daa54"
+   "height": 2032,
+   "bytes": 4457212,
+   "sha256": "23a8a79f248da447e30c7c675dc286d4faacc8decb05affb1eb48a85258df154"
   },
   {
    "file": "la1-1.webp",
@@ -645,6 +645,11 @@
    "edge": "baked"
   },
   "command-la1": {
+   "sizeL": 1.85,
+   "pxPerL": 48.28187854,
+   "edge": "baked"
+  },
+  "first-la1": {
    "sizeL": 1.85,
    "pxPerL": 48.28187854,
    "edge": "baked"
@@ -38687,6 +38692,272 @@
      46
     ]
    ]
+  },
+  "first-la1/body-la1-fox-plunder-rider/move-1": {
+   "sheet": 0,
+   "x": 1,
+   "y": 1897,
+   "w": 85,
+   "h": 54,
+   "wL": 1.7505760000000001,
+   "hL": 1.1149704402899998,
+   "ax": 0.4989859999999999,
+   "ay": 1.09235699168331,
+   "from": [
+    "assets-src/body-la1-fox-plunder-rider/original/t1_boar.png"
+   ]
+  },
+  "first-la1/body-la1-fox-plunder-rider/rider-ride-1": {
+   "sheet": 0,
+   "x": 88,
+   "y": 1897,
+   "w": 56,
+   "h": 64,
+   "wL": 1.154031,
+   "hL": 1.3209208079099999,
+   "ax": 0.646154,
+   "ay": 1.4166670380874946,
+   "from": [
+    "assets-src/body-la1-fox-plunder-rider/original/t1_ride.png"
+   ]
+  },
+  "first-la1/body-la1-fox-plunder-rider/gore-tell-3": {
+   "sheet": 0,
+   "x": 146,
+   "y": 1897,
+   "w": 84,
+   "h": 76,
+   "wL": 1.72572,
+   "hL": 1.565931,
+   "ax": 0.475309,
+   "ay": 0.995465,
+   "from": [
+    "assets-src/body-la1-fox-plunder-rider/original/t1_gore.png"
+   ]
+  },
+  "first-la1/body-la1-battlement-gargoyle/move-1": {
+   "sheet": 0,
+   "x": 232,
+   "y": 1897,
+   "w": 91,
+   "h": 92,
+   "wL": 1.873418,
+   "hL": 1.90269,
+   "ax": 0.510938,
+   "ay": 0.995385,
+   "from": [
+    "assets-src/body-la1-battlement-gargoyle/original/t5_hover.png"
+   ]
+  },
+  "first-la1/body-la1-battlement-gargoyle/swoop-tell-2": {
+   "sheet": 0,
+   "x": 325,
+   "y": 1897,
+   "w": 89,
+   "h": 97,
+   "wL": 1.838291,
+   "hL": 1.993434,
+   "ax": 0.582803,
+   "ay": 1.051395,
+   "from": [
+    "assets-src/body-la1-battlement-gargoyle/original/t9_swoop.png"
+   ]
+  },
+  "first-la1/body-la1-houndmaster/idle-1": {
+   "sheet": 0,
+   "x": 416,
+   "y": 1897,
+   "w": 61,
+   "h": 64,
+   "wL": 1.2445839999999997,
+   "hL": 1.329597,
+   "ax": 0.48907100000000003,
+   "ay": 0.994885,
+   "from": [
+    "assets-src/body-la1-houndmaster/original/t2_idle.png"
+   ]
+  },
+  "first-la1/body-la1-houndmaster/lash-tell-4": {
+   "sheet": 0,
+   "x": 479,
+   "y": 1897,
+   "w": 68,
+   "h": 75,
+   "wL": 1.407809,
+   "hL": 1.564232,
+   "ax": 0.39130399999999993,
+   "ay": 0.995652,
+   "from": [
+    "assets-src/body-la1-houndmaster/original/t1_lashtell.png"
+   ]
+  },
+  "first-la1/body-la1-skull-banner-warchief/rest-1": {
+   "sheet": 0,
+   "x": 549,
+   "y": 1897,
+   "w": 65,
+   "h": 93,
+   "wL": 1.336914,
+   "hL": 1.918652,
+   "ax": 0.548649,
+   "ay": 0.99435,
+   "from": [
+    "assets-src/body-la1-skull-banner-warchief/original/t1_rest.png"
+   ]
+  },
+  "first-la1/body-la1-skull-banner-warchief/call-tell-3": {
+   "sheet": 0,
+   "x": 616,
+   "y": 1897,
+   "w": 71,
+   "h": 133,
+   "wL": 1.463379,
+   "hL": 2.756934,
+   "ax": 0.538272,
+   "ay": 0.997379,
+   "from": [
+    "assets-src/body-la1-skull-banner-warchief/original/t1_calltell.png"
+   ]
+  },
+  "first-la1/body-la1-powder-badger/move-1": {
+   "sheet": 0,
+   "x": 689,
+   "y": 1897,
+   "w": 67,
+   "h": 90,
+   "wL": 1.38750048171,
+   "hL": 1.85,
+   "ax": 0.4192708544382246,
+   "ay": 0.996094,
+   "from": [
+    "assets-src/body-la1-powder-badger/original/t1_move.png"
+   ]
+  },
+  "first-la1/body-la1-powder-badger/lob-tell-3": {
+   "sheet": 0,
+   "x": 758,
+   "y": 1897,
+   "w": 69,
+   "h": 100,
+   "wL": 1.4272459999999998,
+   "hL": 2.070410688855,
+   "ax": 0.4582280000000001,
+   "ay": 0.9965095384727769,
+   "from": [
+    "assets-src/body-la1-powder-badger/original/t1_lobtell.png"
+   ]
+  },
+  "first-la1/body-la1-brigand-quarrelmaster/rest-1": {
+   "sheet": 0,
+   "x": 829,
+   "y": 1897,
+   "w": 62,
+   "h": 91,
+   "wL": 1.271875,
+   "hL": 1.868066,
+   "ax": 0.539773,
+   "ay": 0.996132,
+   "from": [
+    "assets-src/body-la1-brigand-quarrelmaster/original/t1_bare_rest.png"
+   ],
+   "dangerExclude": [
+    [
+     42,
+     83,
+     64,
+     96
+    ]
+   ]
+  },
+  "first-la1/body-la1-brigand-quarrelmaster/brace-1": {
+   "sheet": 0,
+   "x": 893,
+   "y": 1897,
+   "w": 69,
+   "h": 90,
+   "wL": 1.430859,
+   "hL": 1.864453,
+   "ax": 0.522727,
+   "ay": 0.996124,
+   "from": [
+    "assets-src/body-la1-brigand-quarrelmaster/original/t1_body.png"
+   ],
+   "dangerExclude": [
+    [
+     49,
+     81,
+     69,
+     95
+    ]
+   ]
+  },
+  "first-la1/body-la1-brigand-quarrelmaster/hood-1": {
+   "sheet": 0,
+   "x": 964,
+   "y": 1897,
+   "w": 38,
+   "h": 38,
+   "wL": 0.379394750165,
+   "hL": 0.37939564448599983,
+   "ax": 0.380952118017297,
+   "ay": 4.89522720228944,
+   "from": [
+    "assets-src/body-la1-brigand-quarrelmaster/original/t1_body.png"
+   ]
+  },
+  "first-la1/body-la1-brigand-quarrelmaster/bow-1": {
+   "sheet": 0,
+   "x": 1004,
+   "y": 1897,
+   "w": 75,
+   "h": 36,
+   "wL": 1.553711,
+   "hL": 0.744336,
+   "ax": 0.24139500000000003,
+   "ay": 0.322816,
+   "from": [
+    "assets-src/body-la1-brigand-quarrelmaster/original/t1_arms.png"
+   ],
+   "dangerExclude": [
+    [
+     103,
+     14,
+     108,
+     18
+    ],
+    [
+     108,
+     24,
+     112,
+     28
+    ],
+    [
+     111,
+     33,
+     116,
+     37
+    ],
+    [
+     112,
+     42,
+     117,
+     46
+    ]
+   ]
+  },
+  "first-la1/body-la1-brigand-quarrelmaster/bowdown-1": {
+   "sheet": 0,
+   "x": 1081,
+   "y": 1897,
+   "w": 68,
+   "h": 56,
+   "wL": 1.3911129999999998,
+   "hL": 1.159863,
+   "ax": 0.32675300000000007,
+   "ay": 0.101246,
+   "from": [
+    "assets-src/body-la1-brigand-quarrelmaster/original/t2_aim_down.png"
+   ]
   }
  },
  "looks": [
@@ -44148,5 +44419,5 @@
    "memoryBytes": 1235968
   }
  },
- "memoryBytes": 202738512
+ "memoryBytes": 203743824
 }

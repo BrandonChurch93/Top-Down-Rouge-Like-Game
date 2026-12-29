@@ -2,7 +2,7 @@
 // crops, not the artists' sheets, and never reflow any of the source atlases.
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { blank, clearHidden, place, resize, together } from './lib/image.mjs';
+import { blank, clearHidden, crop, place, resize, together } from './lib/image.mjs';
 import { encodeWebp } from './lib/webp.mjs';
 
 const rescue = {
@@ -66,6 +66,54 @@ export function appendKeepRescue(json, bytesOf) {
 
 export function appendKeepCommand(json, bytesOf) {
   return append(json, bytesOf, command, 'keep-command', 'command-la1', .49);
+}
+
+const first = {
+  'fox-plunder-rider': ['move-1', 'rider-ride-1', 'gore-tell-3'],
+  'battlement-gargoyle': ['move-1', 'swoop-tell-2'],
+  'houndmaster': ['idle-1', 'lash-tell-4'],
+  'skull-banner-warchief': ['rest-1', 'call-tell-3'],
+  'powder-badger': ['move-1', 'lob-tell-3'],
+  'brigand-quarrelmaster': ['rest-1', 'brace-1', 'hood-1', 'bow-1', 'bowdown-1'],
+};
+
+// A cold resume can reveal a boss before either optional sheet is ready.
+// Add one padded row below the unchanged lossless base, never to a repeating
+// floor or to the perimeter sheet that the opening field can omit.
+export function keepFirstStrip(json, bytesOf, maxSide) {
+  if (json.pack !== 'la1' || !json.parts['command-la1'] || json.parts['first-la1']) return;
+  const base = json.sheets[0];
+  if (base.group || base.lossy || base.repeat || json.frames['walls-la1/ring_gate_barred']?.sheet !== 0)
+    throw Error('Keep first poses need the required lossless gate atlas');
+  const keys = Object.entries(first).flatMap(([family, poses]) => poses.map(key => 'body-la1-' + family + '/' + key));
+  const frames = keys.map(key => json.frames['command-la1/' + key]);
+  const source = json.sheets[frames[0].sheet];
+  if (frames.some(f => f.sheet !== frames[0].sheet)) throw Error('Split Keep command source');
+  const row = Math.ceil((Math.max(...frames.map(f => f.h)) + 2) / 4) * 4;
+  const height = base.height + row;
+  if (height > maxSide || frames.reduce((w, f) => w + f.w + 2, 0) > base.width)
+    throw Error('Keep first poses exceed the gate atlas');
+  const read = sheet => {
+    const { width, height } = sheet;
+    const raw = spawnSync('python3', ['-c', extract, JSON.stringify([[{ x: 0, y: 0, w: width, h: height }, null, null]])],
+      { input: bytesOf(sheet.file), maxBuffer: width * height * 4 + 1024 });
+    if (raw.status !== 0 || raw.stdout.length !== width * height * 4) throw Error('Cannot read ' + sheet.file);
+    return { width, height, data: raw.stdout };
+  };
+  const pic = blank(base.width, height), atlas = read(source);
+  pic.data.set(read(base).data);
+  let x = 1;
+  const y = base.height + 1;
+  for (const [i, f] of frames.entries()) {
+    place(pic, crop(atlas, f.x, f.y, f.x + f.w, f.y + f.h), x, y, 1);
+    json.frames['first-la1/' + keys[i]] = { ...f, sheet: 0, x, y };
+    x += f.w + 2;
+  }
+  const bytes = encodeWebp(pic);
+  json.parts['first-la1'] = { ...json.parts['command-la1'] };
+  json.memoryBytes += base.width * row * 4;
+  Object.assign(base, { height, bytes: bytes.length, sha256: createHash('sha256').update(bytes).digest('hex') });
+  return { file: base.file, bytes };
 }
 
 function append(json, bytesOf, poses, group, part, scale) {
