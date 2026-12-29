@@ -1,7 +1,7 @@
 import type { WorldItem, WorldSink } from '../../contracts/world';
 import type { PictureSink } from '../../scenes/level/table';
 import { frameInfo } from '../sheets/pack';
-import { cutting } from './hole';
+import { cutting, cuttingCrop } from './hole';
 import { CUE, REDUCE_MOTION_BIT } from './numbers';
 
 // LA2's slow only. The scene carries Hazard.card, not the shorter attack name.
@@ -35,22 +35,28 @@ export function briarSnag(it: WorldItem, sink: WorldSink & Pick<PictureSink, 'pa
   if (it.keptUntil !== undefined || (it.endAt !== undefined && sink.now !== undefined && sink.now >= it.endAt)) return;
   const live = it.form === 'live';
   const key = live || (it.flags & REDUCE_MOTION_BIT) !== 0 || it.t >= 2 / 3 ? 3 : it.t >= 1 / 3 ? 2 : 1;
-  const root = key === 3 && sink.part && !cutting(sink, it.x, it.y, .72 * r) && frameInfo(ROOT);
+  const frame = key === 3 && sink.part && frameInfo(ROOT);
+  const root = frame && frame.w === 192 && frame.h === 131 && !cutting(sink, it.x, it.y, .72 * r);
+  function fork(x: number, y: number, sx: number, sy: number, turn: number, tint: number): void {
+    if (!frame || !sink.part) return;
+    const w = 30 * Math.abs(sx), h = 23 * Math.abs(sy);
+    sink.part(ROOT, x, y, frame.w * sx, frame.h * sy, turn, tint, 1,
+      156 / frame.w, 88 / frame.h, false, x - w, y - h, x + w, y + h);
+  }
 
   // Two hooked canes in radius units. Finish one before drawing the other
   // so the bark separates them at the crossing, not at each knuckle.
   function cane(turn: number): void {
     const c = Math.cos(turn) * r;
     const s = Math.sin(turn) * r;
-    if (root && root.w === 192 && root.h === 131 && sink.part) {
+    if (root) {
       // Only the hooked root below the Creeper's jaw. Join the cut ends
       // at the crossing; the outer fingers stay inside the broken rim.
       const scale = .0106 * r;
       for (const side of [-1, 1]) {
         const x = it.x + side * (.26 * c + .14 * s);
         const y = it.y + side * (.26 * s - .14 * c);
-        sink.part(ROOT, x, y, side * root.w * scale, -side * root.h * scale, turn, 0xffffff, 1,
-          156 / root.w, 88 / root.h, false, x - 30 * scale, y - 23 * scale, x + 30 * scale, y + 23 * scale);
+        fork(x, y, side * scale, -side * scale, turn, 0xffffff);
       }
       return;
     }
@@ -89,6 +95,17 @@ export function briarSnag(it: WorldItem, sink: WorldSink & Pick<PictureSink, 'pa
   // actual slow carries amber barbs out into the broken rim's gaps.
   if (live) for (const turn of forks) {
     const c = r * Math.cos(turn), s = r * Math.sin(turn);
+    // Turn the Creeper's pale fork out into each gap only while slowing.
+    // Its outer corner stays inside the disk. A wall may cut one barb
+    // even when all four centre roots are clear.
+    if (it.card === SNAGS && root) {
+      const x = it.x + .65 * c, y = it.y + .65 * s;
+      const scale = .008 * r, angle = turn - .5;
+      if (!cuttingCrop(sink, x, y, 30 * scale, 23 * scale, angle)) {
+        fork(x, y, scale, scale, angle, 0xffc574);
+        continue;
+      }
+    }
     for (const edge of [true, false]) {
       sink.add('box', it.x + .61*c, it.y + .61*s, r * (edge ? .54 : .48),
         r * (edge ? .16 : .08), turn, edge ? BARK : RIDGE, 1);
