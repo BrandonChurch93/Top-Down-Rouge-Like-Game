@@ -146,9 +146,11 @@ export function meleeBendLA5(item: WorldItem, sink: WorldSink, key: string,
   if (now === undefined || item.stateSince === undefined || now < item.stateSince ||
       item.until === undefined || now >= item.until) return;
   const base = (key.startsWith('field-la5-tough/') ? 'field-la5-tough/' : 'field-la5/') + item.look;
-  // Cut Loose helpers can keep the standing cut during the tell. Its
-  // 192×95 paw and ruff rows match the dedicated crouch.
-  if (state === 'tell' ? key !== base + '_tell' && !(freed && key === base) : state === 'strike' ? key !== base + '_strike' :
+  // The 192×95 standing Stalker shares the crouch rows and the strike's
+  // tooth hinge. Keep its Cut-in live before either action sheet arrives.
+  const standing = wolf && item.form === 'regular' && key === base;
+  if (state === 'tell' ? key !== base + '_tell' && !standing && !(freed && key === base) :
+      state === 'strike' ? key !== base + '_strike' && !standing :
       key !== base && key !== base + '_strike') return;
 
   // The sim slides the deadline during holds. Use thirds of the unheld
@@ -157,6 +159,17 @@ export function meleeBendLA5(item: WorldItem, sink: WorldSink, key: string,
   const a = ease(beat), b = ease(beat-1), c = ease(beat-2);
   const face = Math.sign(w);
   function bend(from: number, to: number, reach: number, drop: number): PictureBend {
+    if (standing && state !== 'recover') {
+      // Without a crouch cut the field pitch lifts the nose instead.
+      // Cancel it at the upper fang; the chin still hinges under it.
+      const u = (181/192-.5)*w, v = 54/95-1;
+      const k = (-v-from)/(to-from);
+      const dx = u*(Math.cos(rot)-1) - v*h*Math.sin(rot);
+      const dy = u*Math.sin(rot) + v*h*(Math.cos(rot)-1);
+      return { from: -from*h, to: -to*h,
+        dx: (h*reach*Math.cos(item.angle) - dx)/k,
+        dy: (h*(drop*Math.abs(Math.cos(item.angle)) + reach*Math.sin(item.angle)) - dy)/k };
+    }
     // Remove the generic lean at the working row before aiming in world space.
     const shear = -to*Math.sin(rot);
     return { from: -from*h, to: -to*h,
