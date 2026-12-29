@@ -259,6 +259,13 @@ export interface Handed {
 /** The word of a ride: the time its list of single pictures is told with. */
 const RIDE: Hold = 'run';
 const TITLE_ORNAMENTS = ['panel.crest', 'divider.arm'];
+// Level Up's words and figures are separate from these painted backplates.
+// Keep the ink contrast with the hand's required tags, not a new request.
+const HAND_PLATES = new Map([
+  ['ribbon.card', 'pill.pale'],
+  ['badge.count', 'pill.dark.plain'],
+  ['badge.count.wide', 'pill.dark.plain'],
+]);
 const FIRST_MAP_GROUND = 'assets/pictures/land1.webp';
 
 /** The word of the time over a ride: what a ride told with no list still holds (the pick at `Kit.hold`). */
@@ -660,7 +667,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   // Live play can paint them late. Driven captures still need the full kit.
   // The matching plain tool glyphs remain required run art.
   const optionalArt = new Set(behind && pages ? ['key.square', 'art.defeat.knight', 'art.defeat.knight.sword', 'pennant.victory',
-    'icon.tool.hold', 'icon.tool.banish', 'icon.tool.skip', 'icon.tool.reroll', 'card.frame.default']
+    'icon.tool.hold', 'icon.tool.banish', 'icon.tool.skip', 'icon.tool.reroll', 'card.frame.default', ...HAND_PLATES.keys()]
     .flatMap(name => register.parts[name] ? [addressOf(register.parts[name]!.file)] : []).concat([...scenery]) : []);
   // The ride list preloads every possible mutation offer, not just earned
   // stages. Only the card cues are tiles; keep the stall paintings separate.
@@ -2845,6 +2852,20 @@ export class ScreenPainter {
     if (!texture && laid.part === 'card.frame.default') {
       const paper = this.floor(item, piece);
       return paper.length ? paper : null;
+    }
+    if (!texture && piece && this.kit.ask) {
+      const part = HAND_PLATES.get(laid.part);
+      if (part) {
+        const plate = lay(this.kit.register, { ...piece, part }, item.rect);
+        if (plate.kind === 'slices') {
+          const tag = this.kit.texture(plate.address);
+          if (tag) {
+            const drawn = pictureOf(plate, tag);
+            drawn.alpha = item.alpha;
+            return [drawn];
+          }
+        }
+      }
     }
     // Keep the live icon's ink and fade (including spent tools) but fit the
     // original non-square glyph in its place until the round version lands.

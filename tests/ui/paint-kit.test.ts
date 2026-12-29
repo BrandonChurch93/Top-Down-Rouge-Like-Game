@@ -565,6 +565,33 @@ describe('the painter (R5)', () => {
     painter.destroy();
   });
 
+  it('backs the Level Up ribbon and tool figures with contrasting resident tags as a group', () => {
+    const plates = ['ribbon.card', 'badge.count', 'badge.count.wide'];
+    const tags = ['pill.pale', 'pill.dark.plain', 'pill.dark.plain'];
+    const textures = new Map([...new Set([...plates, ...tags])].map(name => {
+      const row = COMMITTED.parts[name]!;
+      const [width, height] = row.size;
+      return [addressOf(row.file), new pixi.Texture({ source: new pixi.TextureSource({ width, height }) })] as const;
+    }));
+    const resident = new Set(tags.map(name => addressOf(COMMITTED.parts[name]!.file)));
+    let ready = false;
+    const kit: Kit = { ...kitWith(COMMITTED, () => ready),
+      texture: address => ready || resident.has(address) ? textures.get(address) : undefined,
+      ask: () => { throw Error('Unexpected request'); } };
+    const painter = new paint.ScreenPainter(kit);
+    const items = plates.map((part, i) => rect(part, { x: 0, y: 0, height: 20, width: i === 1 ? 20 : 72 }));
+    const page = { items, controls: [], scrolls: [] };
+    expect(paint.asksOf(kit, page).some(address => resident.has(address))).toBe(false);
+    painter.show(page, null, null);
+    expect(painter.root.children.map(child => child.label)).toEqual(tags);
+    expect(painter.root.children.every(child => child.alpha === 0.5)).toBe(true);
+    ready = true;
+    painter.show(page, null, null);
+    expect(painter.root.children.map(child => child.label)).toEqual(plates);
+    painter.destroy();
+    for (const texture of textures.values()) texture.destroy(true);
+  });
+
   it('keeps the Level Up card and reading rail pale until parchment arrives', () => {
     const names = ['floor.parchment', 'pill.pale', 'card.frame.default'];
     const textures = new Map(names.map(name => {
