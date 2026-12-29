@@ -6,6 +6,7 @@ import { cannonMuzzle } from './bodies/release-la6';
 import { CROSSFIRE_KEY } from '../sim/boss/bombardier-la6';
 import type { State } from '../sim/contract/index';
 import { KEGS, kegLobAt } from './effects/kegs';
+import { frameInfo } from './sheets/pack';
 
 type Bomb = Pick<WorldItem, 'look' | 'form' | 'id' | 'x' | 'y' | 'x2' | 'y2' | 't' | 'size' | 'angle' | 'flown' | 'stateSince' | 'until'> & { readonly kind: string };
 const ink = 0x100e12, orange = 0xff7920, core = 0xffedac;
@@ -32,6 +33,14 @@ const grate = metal([
 const billet = metal([
   [242, 270, 133, .17, 0], [236, 286, 149, 0, .18],
   [225, 277, 201, 0, .85], [239, 271, 213, .15, 1],
+]);
+
+// The molten seam across the hammer's front bevel, from the upper
+// flare to the lower lip. Keep the iron crust on both sides of the jet.
+const slag = metal([
+  [256, 264, 146, .42, 0], [249, 268, 154, .14, .2],
+  [244, 266, 177, 0, .54], [243, 260, 194, .16, .83],
+  [247, 256, 204, .38, 1],
 ]);
 
 function shell(sink: WorldSink, x: number, y: number, r: number, a: number) {
@@ -97,6 +106,7 @@ export function forgeBomb(state: State, it: Bomb, sink: WorldSink): boolean {
     // The scene retains only the locked radius after hazard retirement.
     // Bo3's four vents throw slag vertically; other shells split radially.
     const vent = look === 'keg_blast' && size === kitCardNumber('Bo3', 'Tell', 'radius_L');
+    const face = vent ? frameInfo(wardens + 'hammer') : undefined;
     const travel = still ? .56 : Math.sqrt(t);
     for (let i = 0; i < 8; i++) {
       const a = (i + (it.id % 7)/7)*Math.PI/4;
@@ -105,6 +115,11 @@ export function forgeBomb(state: State, it: Bomb, sink: WorldSink): boolean {
       const py = y + (vent ? -d*(.5 + (i%3)*.37) : Math.sin(a)*d);
       const tilt = vent ? -Math.PI/2 + .24*Math.cos(a) : a;
       const len = size*(vent ? .53 : .32);
+      if (face?.w === 320 && face.h === 247) {
+        sink.picture(wardens + 'hammer', px, py, size*.14, len, tilt + Math.PI/2,
+          0xffffff, 1-t, .5, .5, false, 0, slag);
+        continue;
+      }
       sink.add('diamond', px, py, len, size*.15, tilt, ink, 1-t);
       sink.add('diamond', px, py, len*.8, size*.09, tilt, i%3 ? orange : core, 1-t);
     }
