@@ -1,6 +1,7 @@
 import type { WorldItem, WorldSink } from '../contracts/world';
 import { kitCardNumber, settingNumber } from '../data/index';
 import { bombardierOwn } from '../sim/boss/bombardier';
+import { ticksOf } from '../sim/contract/ticks';
 import { cannonMuzzle } from './bodies/release-la6';
 import { CROSSFIRE_KEY } from '../sim/boss/bombardier-la6';
 import type { State } from '../sim/contract/index';
@@ -24,7 +25,8 @@ function shell(sink: WorldSink, x: number, y: number, r: number, a: number) {
 
 /** A low split vent on each Bo3 spot, or a deep iron pot with three
  * successive fuses when the scene supplies the Dread-only Bo4 object. */
-function furnace(sink: WorldSink, x: number, y: number, r: number, t: number, pot: boolean) {
+function furnace(sink: WorldSink, x: number, y: number, r: number, t: number, lit?: number) {
+  const pot = lit !== undefined;
   const lip = y - r*(pot ? 1.28 : .14);
   sink.add('disc', x, y, 1.14*r, .39*r, 0, ink, .66);
   if (pot) {
@@ -34,7 +36,7 @@ function furnace(sink: WorldSink, x: number, y: number, r: number, t: number, po
     for (let i = 0; i < 3; i++) {
       const px = x + (i - 1)*.44*r;
       sink.add('box', px, y - .62*r, .36*r, .55*r, 0, ink, 1);
-      if (i >= Math.min(2, Math.floor(t*3))) sink.add('box', px, y - .62*r, .21*r, .39*r, 0, core, 1);
+      if (i >= 3 - lit) sink.add('box', px, y - .62*r, .21*r, .39*r, 0, core, 1);
     }
   }
   sink.add('disc', x, lip, r, .48*r, 0, ink, 1);
@@ -77,8 +79,14 @@ export function forgeBomb(state: State, it: Bomb, sink: WorldSink): boolean {
     sink.add('box', cx, cy, 1.25*size, .81*size, a, orange, 1);
     sink.add('box', cx, cy, 1.09*size, .57*size, a, core, 1);
     sink.add('box', cx - .47*size*Math.cos(a), cy - .47*size*Math.sin(a), .19*size, size, a, iron, 1);
-  } else if (look === 'keg_set' || look === 'great_barrel') {
-    furnace(sink, x, y, size*(look === 'keg_set' ? .28 : .22), t, look === 'great_barrel');
+  } else if (look === 'keg_set') {
+    furnace(sink, x, y, size*.28, t);
+  } else if (look === 'great_barrel') {
+    // The extra first-loop tell precedes the first fuse. Count backwards
+    // from impact like the rim, rather than dividing that longer tell by three.
+    const each = ticksOf(kitCardNumber('Bo4', 'Tell', 'time_s'));
+    const left = it.until === undefined ? (1-t)*3*each : it.until - (sink.now ?? state.clock.tick);
+    furnace(sink, x, y, size*.22, t, Math.ceil(left / each));
   } else if (look === 'keg_blast' || look === 'great_burst') {
     if (t === 1) return true;
     // The scene retains only the locked radius after hazard retirement.
