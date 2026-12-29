@@ -28,7 +28,7 @@ import { crestLA1 } from './crest-la1';
 import { crestLA2 } from './crest-la2';
 import { crestLA3 } from './crest-la3';
 import { crestLA4 } from './crest-la4';
-import { crestLA5 } from './crest-la5';
+import { crestLA5, snowslide } from './crest-la5';
 import { crestLA6 } from './crest-la6';
 import { crestLA7 } from './crest-la7';
 import { crestLA8 } from './crest-la8';
@@ -64,6 +64,9 @@ function wave(it: WorldItem, card: Exclude<Card, { kind: 'lane' }>, sink: WorldS
   const dir = it.part?.angle ?? (card.kind === 'wedge' ? card.dir : 0);
   const half = it.part?.arc ?? (card.kind === 'wedge' ? card.half : Math.PI);
   if (!(inner >= 0 && outer > inner && outer <= card.r + 1e-8 && half > 0 && half <= Math.PI)) return;
+  if (it.crestLand === 'LA5' && it.card === 'B3') {
+    return snowslide(sink, card.x, card.y, inner, outer, dir, half);
+  }
 
   // Fixed bearings per sector, not a wheel rotating through the gaps. A thin
   // first tick fits smaller fragments rather than painting in front of the wave.
