@@ -116,12 +116,14 @@ export function finishThrust(f: Fire, cooldown = row(f, 'cooldown_s')): boolean 
   if (couched) {
     // The far part of Sunderlance's line starts "past 4.5 L from the knight" (WPN l.209), the data's view.
     const near = proseNumber('w_lance_far_past_L_evolved');
+    // A Sunderlance pierces along one shaft, even at the edges of its lane.
+    const arrowWay = sunder ? atan2(way.y, way.x) : undefined;
     for (const e of inLane) {
       taken.push(e.id);
       const far = sunder && dist(e.pos, r.pos) > near;
       // For a guard: a thrust from the knight's place, direct; a couched thrust pierces all
       // (w_lance_couch_pierce, BALANCE-weapons.md l.206).
-      hit(f, e, row(f, 'couch_damage'), { local: far ? num('w_lance_far_share_evolved') : 1, smite: rowFlag(f, 'couch_smite'), from: r.pos, pierces: true });
+      hit(f, e, row(f, 'couch_damage'), { local: far ? num('w_lance_far_share_evolved') : 1, smite: rowFlag(f, 'couch_smite'), from: r.pos, pierces: true, arrowWay });
     }
     if (sunder && f.own['burst'] !== true) {
       // The light burst at the far end of the line, once an attack. PICK (WPN l.221): it lands as the
@@ -134,7 +136,10 @@ export function finishThrust(f: Fire, cooldown = row(f, 'cooldown_s')): boolean 
       for (const e of foes(f.state)) {
         // PICK (BALANCE-weapons.md l.210, "the light burst"; l.50 gives the Lance the one kind, line): for a
         // guard the burst at the line's end is an area hit from its own centre, as a burst is.
-        if (inCircle(e, endX, endY, radius)) hit(f, e, row(f, 'couch_damage'), { local: row(f, 'burst_share'), from: { x: endX, y: endY }, area: true });
+        if (!inCircle(e, endX, endY, radius)) continue;
+        const dx = e.pos.x - endX, dy = e.pos.y - endY;
+        hit(f, e, row(f, 'couch_damage'), { local: row(f, 'burst_share'), from: { x: endX, y: endY }, area: true,
+          arrowWay: dx || dy ? atan2(dy, dx) : arrowWay });
       }
     }
   } else {
