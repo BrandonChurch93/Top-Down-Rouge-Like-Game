@@ -266,7 +266,17 @@ export function inChangedState(laid: LayoutFile): LayoutFile {
  */
 export function underSaveBanner(laid: LayoutFile, trouble: Banner | null, form: (id: string, moment: string) => LayoutFile | null, changed = false): LayoutFile | null {
   if (trouble === null) return laid;
-  const state = (file: LayoutFile): LayoutFile => (changed && trouble === CHANGES ? inChangedState(file) : file);
+  const state = (file: LayoutFile): LayoutFile => {
+    if (trouble !== CHANGES) return file;
+    if (changed) return inChangedState(file);
+    if (file.screen_id !== 'store') return file;
+    // The wallet and Owned tiles already reflect the live purchase. Explain
+    // its scope directly above Retry save and Export code, in either layout.
+    return { ...file, elements: file.elements.map(el => el.part !== BANNER_PART || !el.children ? el : {
+      ...el, children: el.children.map(k => k.text_key === SAYS.storage
+        ? { ...k, text: 'Unsaved gear & gold work here' } : k),
+    }) };
+  };
   const from = bannerForm(trouble);
   if (from === null) return state(laid);
   // A file that holds its own, and a screen the notices compose themselves, ask for no form.

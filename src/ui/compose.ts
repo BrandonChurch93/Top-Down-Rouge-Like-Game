@@ -128,6 +128,7 @@ export interface Art extends Pick<LayoutElement, 'wears' | 'starter' | 'stages' 
   wonMount?: string;
   mountHead?: { part: string; crop: Rect };
   mapThumbnail?: string;
+  weaponDiscovery?: true;
   fallenArm?: true;
   address: string; fit: 'contain' | 'cover'; darken: number; anchor?: readonly [number, number];
 }
@@ -1796,6 +1797,7 @@ function composeOne(carried: LayoutFile, lay: WindowLayout, options: ComposeOpti
         const laid = artLaid(el, carried.screen_id);
         if (laid !== null) art = { ...laid, darken: el.darken ?? 0, ...dress };
         if (art && el.outfitTile) art.outfitTile = el.outfitTile;
+        if (art && el.name === 'revealed weapon picture') art.weaponDiscovery = true;
         if (art && carried.screen_id === 'loadout' && el.crop?.length === 4) {
           const mount = /^art\/cache\/(mount_[a-z0-9_]+)\.webp$/.exec(el.picture)?.[1];
           if (mount) {

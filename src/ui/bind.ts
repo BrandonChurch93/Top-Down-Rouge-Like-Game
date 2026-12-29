@@ -198,6 +198,20 @@ function laySealStar(elements: LayoutElement[], count: LayoutElement): void {
   if (star === undefined || stars.some((other) => JSON.stringify(other) !== JSON.stringify(star))) return;
   list.splice(list.indexOf(count), 0, structuredClone(star));
 }
+// Diamond art reaches both sides of its box. Fit overlapping HUD
+// ranks to the original row span, independent of how many are filled.
+function fitHudPips(slot: LayoutElement): void {
+  const pips = rankPlaces(slot);
+  const first = pips[0]?.box, last = pips.at(-1)?.box;
+  if (!first || !last || pips.length < 2 || !pips.every(p => p.part === 'pips' && p.state?.startsWith('diamond ')
+      && p.box?.[1] === first[1] && p.box?.[2] === first[2] && p.box?.[3] === first[2])) return;
+  const pitch = (last[0]! - first[0]!) / (pips.length - 1);
+  if (pitch <= 0 || pitch >= first[2]!) return;
+  const step = (last[0]! + first[2]! - first[0]! - pitch) / (pips.length - 1);
+  const top = first[1]! + first[3]! - pitch;
+  pips.forEach((p, i) => { p.box = [first[0]! + i * step, top, pitch, pitch]; });
+}
+
 /** The HUD's readings; it is part of every layout of a run that shows it. */
 export function bindHud(elements: LayoutElement[], state: State): void {
   const { rider, xp, clock, gold, stats, build } = state;
@@ -232,6 +246,7 @@ export function bindHud(elements: LayoutElement[], state: State): void {
       // parts of a slot the file filled (its picture and its rank pips, in the slot's own box: every slot of a
       // file has one size), of its own kind where the file filled one.
       laySlot(el, slot, filled.find((f) => f.name.startsWith(word)) ?? filled[0]);
+      fitHudPips(el);
     }
   }
   layReady(elements, state);

@@ -22,7 +22,7 @@ import { HAND_STANDARD, LIVE_SCREENS, formMoment } from '../ui/flow';
 import { chestFile, pctOf } from '../ui/chest-extras';
 import { dangerOnBorder } from '../ui/border-danger';
 import { bossMarkerForm, CHEST_SOURCE, chestMarkerForm, chestsToFind, CHEVRON_SOURCE, clearOfHud, elitesToFind, eventMarks, guideMarkers, inDrawOrder, markerSource, runnerGlint, withdrawCues } from '../ui/edge-marker';
-import { MAIN_MENU } from '../ui/binders/abandon_confirm';
+import { ACTION as ABANDON_ACTION, MAIN_MENU } from '../ui/binders/abandon_confirm';
 import { levelName, openLevel } from '../ui/binders/g2/account';
 import { atRest as revealAtRest, SKIP as REVEAL_SKIP } from '../ui/binders/fusion';
 import { recipeDetail } from '../ui/binders/evolve_fuse_choice';
@@ -844,12 +844,14 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   let thumbReturn: ThumbReturn | null = null;
   let resumeButton: number | null = null;
   let padChoice: { slot: number; button: number; owner: unknown } | null = null;
-  function releaseChoice() {
+  let rideKey: { code: string; owner: unknown } | null = null;
+  function releaseChoice(device: 'pad' | 'keys' = 'pad') {
     const screen = core.screen();
-    if (screen.id !== 'import_save' && screen.id !== 'end_run_confirm') return null;
+    if (screen.id !== 'end_run_confirm' && screen.id !== (device === 'pad' ? 'import_save' : 'abandon_confirm')) return null;
     refresh();
     const id = focus.peek(screen, controlsNow());
     if (screen.id === 'import_save') return id === IMPORT_BUTTON ? core.view() : null;
+    if (screen.id === 'abandon_confirm') return id === ABANDON_ACTION ? core.view() : null;
     // Leave uses the same button to open the question. Only its final answer waits.
     const pause = core.state()?.run.pause;
     return id === 'run.pause.leave_end_btn' && pause?.stage === 'endRun' ? pause : null;
@@ -4165,6 +4167,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     core.act('pause');
   });
   const onKeyDown = caught((e: KeyboardEvent): void => {
+    if (!e.repeat) rideKey = null;
     if (stopCueDrop?.panel?.()) return;
     // Keep native Tab and button activation. Before Tab reaches the notice,
     // a confirm must not select the canvas menu item underneath it.
@@ -4213,6 +4216,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const held = keys.press(e.code, core.bindings());
     const steers = g === 'ride' && held;
     const i = keyIntent(e.code, g, e.shiftKey, core.bindings(), browsers);
+    const owner = confirmKey && i?.kind === 'confirm' ? releaseChoice('keys') : null;
+    if (owner != null) {
+      if (!document.hidden && document.hasFocus()) rideKey = { code: e.code, owner };
+      e.preventDefault();
+      return;
+    }
     // Enter, Space or a number key on a card of the open hand waits for its lift (`lifts`, above).
     // liftCard probes its own slot via core.handFocus. Restore an empty
     // reading for the exact submitted opening before following the ring.
@@ -4264,7 +4273,15 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (!browsers && (steers || i !== null)) e.preventDefault();
     steerFromKeys();
   });
-  const onKeyUp = caught((e: KeyboardEvent): void => { preview = null; galleryKeys.delete(e.code); keys.release(e.code); margin.keyUp(e.code); restAtLift(); steerFromKeys(); liftOf(e.code); });
+  const onKeyUp = caught((e: KeyboardEvent): void => {
+    preview = null; galleryKeys.delete(e.code); keys.release(e.code); margin.keyUp(e.code); restAtLift(); steerFromKeys(); liftOf(e.code);
+    if (rideKey?.code !== e.code) return;
+    const { owner } = rideKey;
+    rideKey = null;
+    if (lastDevice === 'keys' && !withBrowsersKey(e) && !document.hidden && document.hasFocus()
+        && !pageDialog() && !document.querySelector(updateButton) && core.pressed()
+        && releaseChoice('keys') === owner) intent({ kind: 'confirm' });
+  });
   /** The browser's paste on the page: its words go to the box of Import Save while it takes them (src/app/code-hand.ts; GAME-PLAN-settings.md l.69, "Opens paste box"). */
   const onPaste = caught((e: ClipboardEvent): void => {
     if (!core.pressed()) return;
@@ -5202,6 +5219,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   });
   /** No key, finger or stick is held any more ("always clear stale input", game-plan/GAME-PLAN-exact-rules.md l.195, I6): no keyup or lift will come for it. */
   const letGo = (recoverTouches: boolean | 'retain' = false): void => {
+    rideKey = null;
     padChoice = null;
     loadingThumbs.clear();
     if (taken) taken.aimFrom = undefined;

@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import type { WorldItem, WorldSink } from '../../src/contracts/world';
 import { SceneModel } from '../../src/scenes/level/model';
@@ -5,10 +6,15 @@ import { asWorldItem } from '../../src/scenes/level/kinds';
 import { strikesNow } from '../../src/world/marks/paint';
 import { paintPharaohSeam } from '../../src/world/bodies/pharaoh-seam';
 import { FLAG } from '../../src/world/sheets/words';
+import { drop, hold, type PackJson } from '../../src/world/sheets/pack';
 import { enter, lordFixture, tick, toPhase } from '../sim/boss/lords/helpers';
 import { inRange, toTell } from '../sim/boss/lords/lord-suite';
 
-it('keeps the D3 crown on the moving seam until the first live column, not the strike cut', () => {
+it('keeps the D3 crown on the moving seam until the first live column, not the strike cut', ({ onTestFinished }) => {
+  const pack = JSON.parse(readFileSync('public/assets/la4/pack.json', 'utf8')) as PackJson;
+  const tell = 'field-la4/enemy_la4_pharaoh_of_dust_phase2_tell';
+  hold(pack);
+  onTestFinished(() => drop(pack));
   const f = lordFixture({ land: 4 });
   const body = enter(f);
   toPhase(f, 2);
@@ -52,7 +58,7 @@ it('keeps the D3 crown on the moving seam until the first live column, not the s
       expect(live).toBe(false);
       expect(paint(row)).toBe(true);
       const [frame, x, y, width, , , , , , anchor, , cut] = pictures[0]!;
-      expect(frame).toBe(key);
+      expect(frame).toBe(tell);
       expect(width).toBeLessThan(0);
       expect(anchor! + cut!).toBeCloseTo(1);
       expect(anchor).toBeGreaterThan(.3);
@@ -78,7 +84,7 @@ it('keeps the D3 crown on the moving seam until the first live column, not the s
           expect(pictures[0]![11]).toBe(cut);
           pictures.length = 0;
           paint({ ...row, flags: row.flags | FLAG.hitTint, hitAt: now });
-          expect(pictures[1]![0]).toBe(key);
+          expect(pictures[1]![0]).toBe(tell);
           expect(pictures[1]![11]).toBe(cut);
         }
         buried = true;

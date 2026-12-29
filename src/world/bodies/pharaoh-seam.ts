@@ -2,9 +2,11 @@ import type { WorldItem, WorldSink } from '../../contracts/world';
 import { enemyCardNumber } from '../../data/enemy-card-measures';
 import { ticksOf } from '../../sim/contract/ticks';
 import { FLAG } from '../sheets/words';
+import { frameInfo } from '../sheets/pack';
 import { hitLookOf, reducedHitTint } from './plan';
 
 const pharaoh = 'enemy_la4_pharaoh_of_dust';
+const buried = 'field-la4/' + pharaoh + '_phase2_tell';
 const erupt = ticksOf(enemyCardNumber('D3. Beneath the Crown, Pharaoh of Dust', 'Keys', 'time_s'));
 const hit = reducedHitTint();
 
@@ -22,6 +24,9 @@ export function paintPharaohSeam(item: WorldItem, sink: WorldSink, key: string,
     return false;
   const elapsed = now - stateSince;
   if (state === 'strike' && elapsed >= erupt) return false;
+  // The strike cut throws both stones horizontal. Keep the upright bands
+  // on the buried crown until the column actually breaks the surface.
+  const crown = state === 'strike' && frameInfo(buried) ? buried : key;
 
   // The stone bands reach row 96 on both 285x320 cuts. Seat the retained
   // rows on the travelling feet, not in midair at their old screen height.
@@ -30,13 +35,13 @@ export function paintPharaohSeam(item: WorldItem, sink: WorldSink, key: string,
   const depth = t*t*(3 - 2*t);
   const cut = depth * (1 - 104/320);
   const tilt = rot * (1 - depth);
-  sink.picture(key, x, y, w, h, tilt, tint, alpha, .5, 1 - cut, false, cut);
+  sink.picture(crown, x, y, w, h, tilt, tint, alpha, .5, 1 - cut, false, cut);
 
   // shapeOf cannot clip the submerged rows. Keep hit feedback on the
   // exposed paint only; a full flash would reveal a second standing body.
   if (flags & (FLAG.flash | FLAG.hitTint) && hitLookOf(sink.flashing, item.form) !== 'none' &&
       (item.hitAt === undefined || now - item.hitAt < hit.ticks))
-    sink.picture(key, x, y, w, h, tilt, hit.rgb, alpha * hit.alpha, .5, 1 - cut, true, cut);
+    sink.picture(crown, x, y, w, h, tilt, hit.rgb, alpha * hit.alpha, .5, 1 - cut, true, cut);
 
   // Sand displaced where the neutral trail meets the crown. Do not fill
   // the route ahead, or paint across the rider or the Landing rim.

@@ -40,6 +40,7 @@ import { artSprite } from './art-fill';
 import { wornCard } from './worn-card';
 import { mountCanvas, starterPaint, waitingStarter } from './binders/g2/mount-paint';
 import { ITEM_IDS, ITEMS_AT, MUTATION_IDS, cueAddress, itemAddress, shownItem } from './item-art';
+import { factsOf } from '../sim/weapons/recipes';
 import { fetchPicture } from './fetch-picture';
 import { titlePreview } from './title-preview';
 import { nameOf } from './words';
@@ -133,6 +134,8 @@ export interface Kit {
   rewardMount?(mount: string | null): void;
   /** Warm the portrait before leaving a ride; keep only the saved strip's gear alongside it on return. */
   menuPicture?(address: string | null, gear: readonly string[]): void;
+  resumeCard?(address: string): boolean;
+  settingsIron?(address: string): boolean;
   /** Stills await everything. Live launch can show named gear before its optional tile arrives. */
   asked?(purpose?: 'launch'): Promise<void>;
   /**
@@ -682,6 +685,9 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   // screen that names one still joins its request in take().
   const laterFloors = new Set(import.meta.env.LOCAL_PLAY && behind && pages
     ? ['floor.iron', 'floor.parchment'].flatMap(name => register.parts[name] ? [addressOf(register.parts[name]!.file)] : []) : []);
+  const iron = register.parts['floor.iron'];
+  const settingsIron = (address: string): boolean => laterFloors.has(address) && iron !== undefined
+    && address === addressOf(iron.file) && pages?.() === 'settings';
   // The seal's sprigs and the divider's arms carry no text or controls.
   // Start them with Title, but let the player press Ride before they arrive.
   const ornaments = new Set(import.meta.env.LOCAL_PLAY && behind && pageTold === 'title'
@@ -693,12 +699,19 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   const mountTiles = new Set(behind && pages ? Object.entries(register.parts)
     .filter(([name]) => name.startsWith('portrait.mount_')).map(([, part]) => addressOf(part.file)) : []);
   const spareLooks = new Set<string>();
+  // Main shares its hold with Title. Read the live page even before a new
+  // hold, so the saved land's thumbnail never blocks its named Resume card.
+  const resumeCard = (address: string): boolean => {
+    if (!landCards.has(address)) return false;
+    const page = pages?.();
+    return page === 'main_menu' || page === 'resume_panel';
+  };
   // The land plaques work without their flags and terrain. Leaving the
   // map must not make Level Select or Ride Out wait for those paintings.
   const background = (address: string): boolean => address === faceButton || optionalArt.has(address) || optionalTiles.has(address) || mountTiles.has(address)
-    || (landCards.has(address) && (pageTold === 'world_map' || pageTold === 'land_view' || pageTold === 'loadout'))
+    || resumeCard(address) || (landCards.has(address) && (pageTold === 'world_map' || pageTold === 'land_view' || pageTold === 'loadout'))
     || (spareLooks.has(address) && pages?.() === 'loadout')
-    || ((laterFloors.has(address) || ornaments.has(address)) && openingPage())
+    || settingsIron(address) || ((laterFloors.has(address) || ornaments.has(address)) && openingPage())
     || (behind && pages !== null && (address === FIRST_MAP_GROUND || address.startsWith('assets/ui/world-map/')));
   const textures = new Map<string, Texture>();
   // The opening ground, rider, wordmark and closed chest have embedded previews. Keep them outside
@@ -953,7 +966,10 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     const open = landed();
     const missing = addresses.filter(address => open.has(address) && !textures.has(address) && !faults.includes(address));
     const taken = Promise.all([faceComes, ...missing.map(address => {
-      if (optionalArt.has(address) || (ornaments.has(address) && openingPage())) { void load(io, address); return; }
+      if (optionalArt.has(address) || resumeCard(address) || settingsIron(address) || (ornaments.has(address) && openingPage())) {
+        void load(io, address);
+        return;
+      }
       const tile = optionalTile(address);
       if (tile && coming.has(address)) return;
       // Only a new request can be optional. Never demote a load the ride already needs.
@@ -977,8 +993,8 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     if (io === null) return [];
     const open = landed();
     return addresses.filter((address) => open.has(address) && !textures.has(address) && !faults.includes(address)
-      && !optionalArt.has(address)
-      && !(ornaments.has(address) && openingPage() && coming.has(address))
+      && !optionalArt.has(address) && !resumeCard(address)
+      && !((settingsIron(address) || (ornaments.has(address) && openingPage())) && coming.has(address))
       && !(previews.has(address) && coming.has(address))
       && !(optionalTile(address) && coming.has(address)));
   };
@@ -1384,7 +1400,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     }
     return textures.get(fallback) ?? previews.get(fallback);
   };
-  return { register, cardBorders: () => borders, mutationSheet: () => mutations, texture, openingChest, deferEvolutions, face: () => face, stamp: () => stamp, ready, faults: () => faults, retryMenu, retryEnding, hold, turn: () => turns, words: wordsHeld, watch, ask, takePicture, rewardMount, menuPicture, asked, late: () => late, card, take, warmRide, rest, short, bring, toBring, whole: () => rested, lacks, tally, faced: () => faced, shows, beat, handed: () => ({ ...handedSo }) };
+  return { register, settingsIron, cardBorders: () => borders, mutationSheet: () => mutations, texture, openingChest, deferEvolutions, face: () => face, stamp: () => stamp, ready, faults: () => faults, retryMenu, retryEnding, hold, turn: () => turns, words: wordsHeld, watch, ask, takePicture, rewardMount, menuPicture, resumeCard, asked, late: () => late, card, take, warmRide, rest, short, bring, toBring, whole: () => rested, lacks, tally, faced: () => faced, shows, beat, handed: () => ({ ...handedSo }) };
 }
 
 /**
@@ -2773,6 +2789,18 @@ export class ScreenPainter {
     }
     if (texture === undefined) {
       if (!this.quiet) this.kit.ask?.(art.address, art.outfitTile);
+      // Borrow the familiar rider, never another land. The real painting
+      // replaces it on the kit's next stamp without changing the hit area.
+      if (this.kit.resumeCard?.(art.address)) {
+        const rider = this.kit.register.parts['art.title.rider'];
+        const preview = rider && this.kit.texture(addressOf(rider.file));
+        if (preview) {
+          const portrait = artSprite(preview, item.rect, false);
+          portrait.label = addressOf(rider.file);
+          portrait.alpha = item.alpha;
+          return portrait;
+        }
+      }
       // An opened land must not look like black fog while its terrain streams.
       // Use only the matching resident card, never another request or a full-screen backdrop.
       const card = art.mapThumbnail && this.kit.register.parts[art.mapThumbnail];
@@ -2793,6 +2821,21 @@ export class ScreenPainter {
       const { x, y, width, height } = item.rect;
       const side = Math.min(width, height);
       if (!ITEM_IDS.has(id) || side <= 0) return null;
+      // The reveal already spells out the weapon. Prefer its resident element to initials.
+      if (art.weaponDiscovery) {
+        const element = factsOf(id)?.element.toLowerCase();
+        const part = element && this.kit.register.parts['icon.element.' + element];
+        if (part) {
+          const address = addressOf(part.file);
+          const emblem = this.kit.texture(address);
+          if (emblem) {
+            const sprite = artSprite(emblem, item.rect, false);
+            sprite.label = address;
+            sprite.alpha = item.alpha;
+            return sprite;
+          }
+        }
+      }
       const name = nameOf(id);
       const words = name.split(/\s+/);
       // Both would read SF. Use the weapon noun while their tiles are pending.
@@ -3046,8 +3089,13 @@ export class ScreenPainter {
       const texture = this.kit.texture(floor.address);
       const ground = texture ? this.tiles(floor.part, floor.address, texture, floor.tiles, item.alpha)
         : floor.part === 'floor.parchment' ? this.palePaper(floor.rect, item.alpha) : null;
-      if (!ground) return [];
-      made.push(...ground);
+      if (ground) made.push(...ground);
+      else if (this.kit.settingsIron?.(floor.address)) {
+        // Match the iron tile's mean colour under the light labels. Keep
+        // the ordinary frame and inner shadow until the texture arrives.
+        const r = floor.rect;
+        made.push(new Graphics().rect(r.x, r.y, r.width, r.height).fill({ color: 0x25211e, alpha: item.alpha }));
+      } else return [];
     }
     const g = new Graphics();
     const r = floor.rect;
