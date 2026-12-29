@@ -28,6 +28,15 @@ const flanks: Record<string, Patch> = {
     [[2,0], [-3,6], [-5,4], [-3,5], [-2,2], [0,2], [-1,3], [-2,6], [9,-9], [7,-2]]],
 };
 
+// MO4-1: eye and exposed ruff on the cropped keys. Steel and the cape
+// can cover the entire thigh patch together as the wolf stretches out.
+const wolfPins: readonly (readonly [number, number, number, number, number])[] = [
+  [117,25,97,17,.93], [118,23,97,16,.94], [122,24,101,16,.94],
+  [127,24,106,17,.92], [124,22,104,16,.91], [119,23,98,17,.98],
+  [109,21,90,15,1.04], [111,23,91,17,1.07],
+  [92,11,76,26,-.68], [62,13,48,32,-.94],
+];
+
 // MO5-3: eye from brow, exposed near foreleg from paw, and its turn.
 // The planted leg folds back under the chest, then reaches on the rear.
 const bearPins: readonly (readonly [number, number, number, number, number])[] = [
@@ -114,6 +123,17 @@ export function earnedBlight(_sink: WorldSink, frames: FrameBook, part: string, 
   const pose = start + Number(key.slice(-1)) - 1;
   const offset = patches[2][pose];
   if (!offset) return false;
+  if (part === 'ride-mount_war_wolf' && rank === 3) {
+    const [x, y, u, v, slope] = wolfPins[pose]!;
+    const skin = 'mount-destrier/blight-3-horse-halt-1';
+    if (frames(skin)) {
+      const angle = slope + Math.atan2(52, 80);
+      stamp(skin, u, v, 18, 18 * 87 / 108, angle, .5, 44 / 87, 0xbaff62);
+      stamp(skin, u, v, 12, 12 * 87 / 108, angle + Math.PI - .62, .5, 44 / 87);
+    }
+    stamp('fx-rings/spark', x, y, 9, 8, 0, .5, .5, 0x071a08);
+    stamp('fx-rings/spark', x, y, 7, 6, 0, .5, .5, 0x63ff26);
+  }
   if (part === 'ride-mount_gryphon' && rank === 3) {
     const [x, y, thigh, wrist] = gryphonPins[pose]!;
     stamp('fx-rings/spark', x, y, 10, 9, 0, .5, .5, 0x071a08);
