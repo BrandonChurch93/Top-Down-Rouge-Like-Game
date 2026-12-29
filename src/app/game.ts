@@ -1842,9 +1842,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     let laid = plated ? plateView(whole, core.under().id) : bound(screen.id, room.file, state, facts, !core.fixed(), room.sibling, core.view(), core.flashing(), 'presenter', secondPad,
       fades || troubled ? false : driven ? 'driven' : stock => { stockHand = stock; });
     if (!plated && !core.fixed() && padThere && lastDevice === 'pad' && lay.family === 'computer'
-        && (screen.id === 'land_view' || screen.id === 'loadout')) {
+        && (screen.id === 'land_view' || screen.id === 'loadout' || screen.id === 'victory' || screen.id === 'defeat')) {
       const level = screen.id === 'land_view' ? (core.view() as { level?: number } | undefined)?.level : undefined;
-      laid = rideCaps(laid, core.bindings(), focus.peek(screen, controlsNow()), level);
+      laid = rideCaps(laid, screen.id, core.bindings(), focus.peek(screen, controlsNow()), level);
     }
     const uprightBound = stockHand ?? laid;
     // UNDER THE FALLEN PROMPT THE CLEAR PATCH STANDS ON THE RIDER (row O1381; src/ui/revive-patch.ts, floor reader
