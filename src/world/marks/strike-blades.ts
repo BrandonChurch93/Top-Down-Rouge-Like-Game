@@ -15,7 +15,9 @@ export function bladesStrike(it: WorldItem, card: Card, sink: WorldSink, n: Pain
   // the entry edge; at the far rim the stone sinks back into the floor.
   const crest = Math.min(w.pale, half * 0.5);
   const remaining = it.endAt !== undefined && sink.now !== undefined ? it.endAt - sink.now : Infinity;
-  const span = (2 * (half - inset) - crest) * Math.min(1, remaining / 4);
+  // Interpolation can reach endAt while the last live box still hurts.
+  // Hold the last sinking pose until the simulation removes that box.
+  const span = (2 * (half - inset) - crest) * Math.min(1, Math.max(1, remaining) / 4);
   if (!(span > w.surround && pitch > w.surround * 2 && Number.isFinite(span + pitch))) return;
   const u = hx / half, v = hy / half, turn = Math.atan2(hy, hx);
   const rider = sink.riderBox?.();
