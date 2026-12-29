@@ -145,6 +145,22 @@ await build({
   define: { 'import.meta.env.LOCAL_PLAY': 'true' },
   build: { outDir: site, emptyOutDir: false, copyPublicDir: false, sourcemap: false },
   plugins: [playerPlans(), {
+    name: 'local-play-cue-notes',
+    enforce: 'pre',
+    transform(code, id) {
+      if (!id.endsWith('/src/data/sound.json')) return;
+      // Strip production briefs and provenance only in this player. Cue
+      // selection reads even the prose in name and plays_when at runtime.
+      const sound = JSON.parse(code);
+      for (const cue of Object.values(sound.cues)) {
+        delete cue.sounds_like;
+        delete cue.check;
+        delete cue.from_rows;
+        delete cue.old_cue;
+      }
+      return JSON.stringify(sound);
+    },
+  }, {
     name: 'local-play-only',
     config(config) {
       // Keep each screen's layouts with their packed data rather than making
