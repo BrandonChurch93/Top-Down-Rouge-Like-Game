@@ -36,6 +36,10 @@ const SHAPES = WINDOW_NAMES.filter((name) => name !== 'note');
 it.each([
   [SETTINGS_SCREEN, 'group_sound'],
   ['land_view', 'level_open'],
+  ['loadout', 'save_a'],
+  ['world_map', 'realm_save_a'],
+  ['victory', 'victory_first_clear'],
+  ['defeat', 'defeat_standard'],
   ['resume_panel', 'panel'],
   ['evolve_fuse_choice', 'choice_many_scrolling'],
 ])('gives touch a way back from a silent %s import without discarding a late answer', async (id, moment) => {
@@ -62,6 +66,24 @@ it.each([
   await Promise.resolve();
   expect(forms.get(...key)).not.toBeNull();
 });
+
+it('does not count looking ahead at a turned Loadout as waiting for the turn', () => {
+  const key = ['loadout', 'ride_turned_not_approved', 'upright_phone', 100] as const;
+  const forms = formsOf({ loaded: () => null, load: () => new Promise<LayoutFile>(() => {}) }, true);
+  for (let i = 0; i < 360; i++) { forms.picture(); forms.get(...key, 'ahead'); }
+  forms.get(...key);
+  expect(forms.owed(...key)).toBe(false);
+  for (let i = 0; i < 300; i++) { forms.picture(); forms.get(...key); forms.get(...key, 'ahead'); }
+  expect(forms.owed(...key)).toBe(true);
+});
+
+it('never times out a pending layout on a driven page', () => {
+  const key = ['loadout', 'save_a', 'upright_phone', 100] as const;
+  const forms = formsOf({ loaded: () => null, load: () => new Promise<LayoutFile>(() => {}) });
+  for (let i = 0; i < 360; i++) { forms.picture(); forms.get(...key); }
+  expect(forms.owed(...key)).toBe(false);
+});
+
 const SIZES = textScales().map((scale) => pctOf(scale));
 const source = (path: string): string => readFileSync(new URL(path, import.meta.url), 'utf8');
 

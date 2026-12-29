@@ -109,8 +109,8 @@ export interface FormsIo {
 export interface Forms {
   /** Warm stopped screens after control. Drawing still waits on get() for the actual moment and its siblings. */
   warmStopped(family: Family, textPct: number): void;
-  /** The layout where it is held; else null, and it is asked for unless it is on its way or waits on its clock. */
-  get(id: string, moment: string, family: Family, textPct: number): LayoutFile | null;
+  /** Ask once, sharing any pending load. Ahead-of-time reads don't count as time spent waiting for controls. */
+  get(id: string, moment: string, family: Family, textPct: number, use?: 'show' | 'ahead'): LayoutFile | null;
   /**
    * Ask for everything a ride can show for a family at a Text size, and the widths' table. `now`: a failed file's
    * clock is not waited for (a press of the player, a turn of the window). The answer ends true where all of it
@@ -128,7 +128,7 @@ export interface Forms {
   picture(): void;
   /**
    * A layout DID NOT COME (row O1494 (C)): it is not held, it is not on its way, and its last asking failed, so it
-   * waits on its clock. Live screens in DEMAND_BACK can also offer Back during a prolonged unanswered import.
+   * waits on its clock. A live screen can also offer Back during a prolonged unanswered import.
    */
   owed(id: string, moment: string, family: Family, textPct: number): boolean;
   /**
@@ -142,7 +142,6 @@ export interface Forms {
 type RequestKind = 'preload' | 'demand' | 'retry';
 interface Ask { coming: Promise<boolean> | null; tries: number; left: number; preloadOnly: boolean; demandWait?: { last: number; start: number } }
 const DEMAND_WAIT = 300;
-const DEMAND_BACK = new Set([SETTINGS_SCREEN, 'land_view', 'resume_panel', 'evolve_fuse_choice']);
 const TABLE = 'the widths\' table';
 
 const browserIo: FormsIo = { loaded: loadedLayout, load: loadLayout, table: widths };
@@ -220,12 +219,12 @@ export function formsOf(given: Partial<FormsIo> = {}, deferStopped = false): For
       void next();
       void next();
     },
-    get(id, moment, family, textPct) {
+    get(id, moment, family, textPct, use = 'show') {
       const held = io.loaded(id, moment, family, textPct);
       if (held !== null) return held;
       const pending = askForm(id, moment, family, textPct, 'demand');
-      if (pending && deferStopped && DEMAND_BACK.has(id)) {
-        // Count only consecutive pictures asking to show this layout, never the background warm-up.
+      if (pending && deferStopped && use === 'show') {
+        // Only consecutive pictures blocked on this layout count. Core decides which screens can go back.
         const at = asks.get(layoutPath(id, moment, family, textPct))!;
         if (!at.demandWait || at.demandWait.last < frame - 1) at.demandWait = { start: frame, last: frame };
         else at.demandWait.last = frame;
