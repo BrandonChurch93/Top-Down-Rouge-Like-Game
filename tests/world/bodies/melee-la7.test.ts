@@ -1,4 +1,9 @@
-import { expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { expect, it, onTestFinished } from 'vitest';
+import { recoilChart } from '../../../src/scenes/level/recoil';
+import { bendWeight, recoilBounds } from '../../../src/scenes/level/bend';
+import { fieldPainter } from '../../../src/world/bodies/field-motion';
+import { drop, hold, type PackJson } from '../../../src/world/sheets/pack';
 import { sharedStatus } from '../../../src/sim/contract/index';
 import { bodyId, enemies } from '../../../src/sim/enemies/index';
 import { glamourCopies } from '../../../src/world/bodies/glamour-copy';
@@ -36,6 +41,32 @@ function encounter(name: string, level: number, form: 'regular' | 'event' = 'reg
   expect(bend()!.dx * tell.dir.x).toBeLessThan(0);
   return { bed, e, bend, copy };
 }
+
+it('points the crouched Gloam Hound muzzle toward the locked Cut-in, not back up the lane', () => {
+  const pack = JSON.parse(readFileSync('public/assets/la7/pack.json', 'utf8')) as PackJson;
+  hold(pack);
+  onTestFinished(() => drop(pack));
+  const { bed, e } = encounter('Gloam Hound', 1);
+  const a = e.act!;
+  // Same late tell and facing, opposite slopes. No floor mark shows this lock.
+  const nose = (angle: number) => {
+    const { sink } = recorder(0, bed.state.clock.tick);
+    let y: number | undefined;
+    sink.picture = (key, _x, foot, w, h, rot, _rgb, _alpha, ax, ay, _add, _cut, bend) => {
+      if (!key.endsWith('gloam_hound_tell') || !bend) return;
+      // The nose in the 192 x 150 crouch sits at the right edge, above the front paw.
+      const row = (.81 - ay!) * h;
+      const tip = bend.pins
+        ? recoilBounds(recoilChart(bend, w, h, rot, ax!, ay!, .95, .76, .99, .81)).y1
+        : (.95 - ax!) * w * Math.sin(rot) + row * Math.cos(rot) + bendWeight(bend, row) * bend.dy;
+      y = (foot + tip) / h;
+    };
+    fieldPainter(e.body)!(item('enemy', { look: e.body, form: e.form, facing: -1, size: e.radius,
+      state: a.state, stateSince: a.since, until: a.until, card: a.card, angle }), sink);
+    return y!;
+  };
+  expect(nose(2)).toBeGreaterThan(nose(-2));
+});
 
 it.each(['Redcap Cutthroat', 'Gloam Hound'])('carries the event %s from its loaded tell through impact', name => {
   const { bed, e, bend } = encounter(name, 1, 'event');
