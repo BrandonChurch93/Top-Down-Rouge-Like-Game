@@ -201,6 +201,13 @@ export function dustCloudPuffs(item: WorldItem, book: FrameBook, lifeTicks: numb
         const pa = s(15) * TURN;
         x += Math.cos(pa) * w * D.part * thrown(gone);
         y += Math.sin(pa) * w * D.part * thrown(gone) * D.flat;
+        // The last wisps part in place. Only their soft fringes can
+        // cross the shelter edge; the fan above can carry them away.
+        const distance = Math.hypot(x - item.x, y - item.y);
+        if (distance > R) {
+          x = item.x + (x - item.x) * R / distance;
+          y = item.y + (y - item.y) * R / distance;
+        }
       }
       strength *= Math.max(came, back) * (1 - gone);
     }
