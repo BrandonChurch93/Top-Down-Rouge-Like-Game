@@ -118,16 +118,17 @@ export function pharaohAttack(it: WorldItem, sink: WorldSink, key: string, x: nu
     return sightGuard(it, sink, x, y, w, h, rot, bend);
   if (it.card === 'D6') return sandGlasses(it, sink, key, x, y, w, h, rot, bend);
   const door = it.card === 'D7', tell = it.state === 'tell';
-  if ((!door && it.card !== 'D1') || (!tell && it.state !== 'strike')) return;
+  const crossed = it.card === 'D5';
+  if ((!door && !crossed && it.card !== 'D1') || (!tell && it.state !== 'strike')) return;
   const phase = key.includes('_phase3') ? 2 : key.includes('_phase2') ? 1 : 0;
-  if (door !== (phase === 2) || !key.endsWith(tell ? '_tell' : '_strike')) return;
+  if ((door || crossed) !== (phase === 2) || !key.endsWith(tell ? '_tell' : '_strike')) return;
   const elapsed = (sink.now ?? it.stateSince) - it.stateSince;
   const span = it.until - it.stateSince;
   if (elapsed < 0 || elapsed >= span) return;
   const quiet = (it.flags & FLAG.reduceMotion) !== 0;
   const t = quiet ? 1 : elapsed / span;
   let slide = ease((t - .1) / .65), axis = it.angle, lit = false, bands = 0;
-  if (!tell) {
+  if (!tell && !crossed) {
     const first = door ? firstOff : 0;
     const lock = door ? secondOn
       : ticksOf(enemyCardNumber(SIGHT, 'Keys', 'time_s'));
@@ -144,11 +145,22 @@ export function pharaohAttack(it: WorldItem, sink: WorldSink, key: string, x: nu
     slide = quiet || !lit ? 1 : 1 - .58 * Math.sin(Math.PI * ease(kick));
   }
   const scale = Math.abs(w) / 285, c = Math.cos(rot), s = Math.sin(rot);
-  const length = door ? 51 : 34;
-  for (const [u, v, tipX, tipY] of rails[phase][tell ? 'tell' : 'strike']) {
+  const length = door || crossed ? 51 : 34;
+  for (const [i, [u, v, tipX, tipY]] of rails[phase][tell ? 'tell' : 'strike'].entries()) {
+    if (crossed) {
+      // The first and second stones keep the floor's single and twin inlays.
+      // Drop each cap independently when its clipped chord is spent.
+      const beat = i === 0 ? 1 : 2;
+      const cap = it.crossedCaps?.[beat];
+      if (!cap) continue;
+      axis = cap.axis;
+      lit = cap.live;
+      bands = beat - 1;
+      slide = tell && !quiet ? ease((t - i * .4) / .5) : 1;
+    }
     const dx = ((u + (tipX - u) * slide) / 285 - .5) * w;
     const dy = ((v + (tipY - v) * slide) / 320 - 1) * h;
-    const lift = door && bend && bend.from !== bend.to
+    const lift = (door || crossed) && bend && bend.from !== bend.to
       ? Math.max(0, Math.min(1, (dy - bend.from) / (bend.to - bend.from))) : 0;
     const px = x + c * dx - s * dy + lift * (bend?.dx ?? 0);
     const py = y + s * dx + c * dy + lift * (bend?.dy ?? 0);

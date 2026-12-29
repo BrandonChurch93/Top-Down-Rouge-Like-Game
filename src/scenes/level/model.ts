@@ -5022,6 +5022,7 @@ export class SceneModel {
     it.arbiterWall = undefined;
     it.horizonBarrage = undefined;
     it.sandGlasses = undefined;
+    it.crossedCaps = undefined;
     it.firstLightSpent = undefined;
     it.terraceBearing = undefined;
     it.firstLightPreview = undefined;
@@ -7115,6 +7116,15 @@ export class SceneModel {
       }
       if (it.look === 'enemy_la4_gold_thief_on_a_sand_strider' && fight?.enemyId === e.id)
         it.sandPlunge = sandPlungeOf(state);
+      if (it.card === 'D5' && it.look === 'enemy_la4_pharaoh_of_dust' &&
+          (it.state === 'tell' || it.state === 'strike')) {
+        it.crossedCaps = {};
+        for (const h of state.hazards) {
+          if (h.ownerId !== e.id || h.card !== 'D5' || h.phase === 'spent' || seenSpent(h) ||
+              h.shape.kind !== 'box' || (h.strikeBeat !== 1 && h.strikeBeat !== 2)) continue;
+          it.crossedCaps[h.strikeBeat] = { axis: Math.atan2(h.shape.hy, h.shape.hx), live: h.phase === 'live' };
+        }
+      }
       if (it.card === 'D6' && it.look === 'enemy_la4_pharaoh_of_dust' &&
           (it.state === 'tell' || it.state === 'strike')) {
         it.sandGlasses = {};

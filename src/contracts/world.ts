@@ -110,6 +110,8 @@ export interface BossCues {
   arbiterRelease?: number | undefined;
   arbiterWall?: readonly number[] | undefined;
   horizonBarrage?: readonly number[] | undefined;
+  /** D5: only the remaining clipped diagonals, indexed by firing beat. */
+  crossedCaps?: Partial<Record<1 | 2, { axis: number; live: boolean }>> | undefined;
   /** D6: each fitted glass waits, pours, then disappears with its own disk. */
   sandGlasses?: { near?: 'tell' | 'live'; far?: 'tell' | 'live' } | undefined;
   /** The one-hit cap has cleared both pairs before First Light's strike ends. */

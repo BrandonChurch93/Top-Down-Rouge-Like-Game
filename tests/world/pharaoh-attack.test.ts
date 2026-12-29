@@ -1,9 +1,52 @@
+import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
+import { SceneModel } from '../../src/scenes/level/model';
+import { fieldPainter } from '../../src/world/bodies/field-motion';
+import { hold, drop, type PackJson } from '../../src/world/sheets/pack';
 import { pharaohAttack } from '../../src/world/bodies/pharaoh-attack';
 import { FLAG } from '../../src/world/sheets/words';
-import { enter, lordFixture, toPhase, until } from '../sim/boss/lords/helpers';
+import { enter, hazards, lordFixture, own, tick, toGate, toPhase, until } from '../sim/boss/lords/helpers';
 import { inRange, toTell } from '../sim/boss/lords/lord-suite';
 import { item, recorder } from './marks/raster';
+
+it('hands the safe second gate to the two D5 caps and lights only the firing diagonal', ({ onTestFinished }) => {
+  const pack = JSON.parse(readFileSync('public/assets/la4/pack.json', 'utf8')) as PackJson;
+  hold(pack);
+  onTestFinished(() => drop(pack));
+  const f = lordFixture({ land: 4, rider: true });
+  const boss = enter(f);
+  toPhase(f, 2);
+  toGate(f);
+  const scene = new SceneModel();
+  const { state, ctx } = f;
+  const paint = fieldPainter('enemy_la4_pharaoh_of_dust')!;
+  const beats = new Set<string>();
+  while (['break', 'tell', 'strike'].includes(own(f).step)) {
+    const now = state.clock.tick;
+    state.run.gateTick = now;
+    scene.tick(state, ctx.takeEvents());
+    const row = scene.list(state, 0).find(i => i.kind === 'enemy' && i.id === boss.id)!;
+    const { sink, parts } = recorder(.012, now);
+    sink.picture = () => {};
+    paint(row, sink);
+    const rays = hazards(f).filter(h => h.card === 'D5');
+    const lit = rays.filter(h => h.phase === 'live');
+    const light = parts.filter(p => p.shape === 'diamond' && p.colour === 0xfffcdf);
+    expect(light).toHaveLength(lit.length);
+    for (const ray of rays) {
+      const box = ray.shape;
+      if (box.kind !== 'box') throw Error('missing diagonal');
+      const axis = Math.atan2(box.hy, box.hx);
+      const bands = parts.filter(p => p.shape === 'box' && p.rot === axis &&
+        p.colour === (ray.phase === 'live' ? 0xffe4a1 : 0x237876));
+      expect(bands).toHaveLength(ray.strikeBeat!);
+      if (ray.phase === 'live') expect(light[0]!.rot).toBeCloseTo(axis);
+    }
+    beats.add(row.state === 'strike' ? String(lit[0]?.strikeBeat ?? 'gap') : row.state!);
+    tick(f);
+  }
+  expect([...beats]).toEqual(['break', 'tell', '1', 'gap', '2']);
+});
 
 it('keeps both sights parallel on D1 and turns both D7 caps only between beam pairs', () => {
   for (const phase of [1, 2, 3]) {
