@@ -130,14 +130,18 @@ export function momentOf(view: StableView, moments: readonly string[] = []): str
   return own !== null && moments.includes(own) ? own : listed(view);
 }
 
-// Every owned alternative uses the same Equip layout. Resolve it without
-// pressing the tile: the first real press still owns the New badge.
-export function equipForm(view: StableView, moments: readonly string[]): string | null {
+// All earned mounts share one Equip layout and all lines one preview.
+// Resolve both without pressing a tile or spending the New badge.
+export function stallForms(view: StableView, moments: readonly string[]): string[] {
   const ridden = riddenOf(view);
-  const other = MOUNTS.find(m => m !== ridden && isWon(view, m));
-  if (!other) return null;
-  const picked = formOf(view) === 'won' ? null : other.id;
-  return momentOf({ ...view, picked }, moments);
+  if (!MOUNTS.some(m => m !== ridden && isWon(view, m))) return [];
+  const stepper = clothsOf(view).length > 1;
+  const forms = ['earned_mount', 'mutation_preview'].map(name =>
+    stepper && moments.includes(name + BUILT) ? name + BUILT : name);
+  // A preview can be the first stall after a win. The plain painting
+  // supplies its mount box, even before the last active line is cleared.
+  forms.push(stepper ? STEPPER : 'stall_save_a');
+  return forms.filter(name => moments.includes(name));
 }
 /** The planning's moment of a view. */
 function listed(view: StableView): string {
