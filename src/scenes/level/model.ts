@@ -11,7 +11,7 @@ import { hashUnit } from '../../core/rng';
 import { MagnetPull } from './magnet-pull';
 import { atan2 } from '../../core/math';
 import { CLOCKWISE, ZOOM_NONE, seenSpent, clipCentre, clipWalls, solidGap, enemyById, entryMarksOf, gateClosed, groundsOf, hudOverGround, isHoled, leftOf, makerOf, markFamilyOf, markFrontOf, parseLevelId, stepHz, stepSeconds, sweepTurnOf, thingOf, ticksOf, wayForward, wholeOf } from '../../sim/contract/index';
-import { aimable, animScale, nearest, num } from '../../sim/weapons/frame';
+import { aimable, animScale, inSector, nearest, num } from '../../sim/weapons/frame';
 import type { AnyShape, Barrier, BossFight, Bounds, ChestSource, Enemy, EnemyForm, FightGround, Hazard, HazardMark, HazardShape, Json, Shape, SimEvent, Solid, SolidClass, SolidShape, State, WeaponShape } from '../../sim/contract/index';
 import { sharedStatus } from '../../sim/contract/index';
 import {
@@ -6714,6 +6714,15 @@ export class SceneModel {
           it.x = rx; it.y = ry;
         } else if (it.shape === 'sector' && (it.look === 'greatsword' || it.look === 'frost_horn')) {
           it.x = it.x2 = rx; it.y = it.y2 = ry;
+          // First Light leaves the exposed visor at blade height. Keep the cut
+          // above the kneeling Archon, but let the visor show through its flare.
+          const fight = state.boss;
+          if (!reach && it.look === 'greatsword' && state.meta.level.land === 8 && fight?.phase === 3 && fight.open) {
+            const archon = state.enemies.find(e => e.id === fight.enemyId);
+            if (archon?.act?.card === 'R6' && inSector(archon, rx, ry, it.size, it.angle - it.arc, it.angle + it.arc)) {
+              it.thins = 1 - solidSeenThroughShare();
+            }
+          }
         } else if (it.shape === 'ring' && it.look === MAELSTROM_LOOK) {
           // Each band starts with a new shape id and no previous centre to interpolate.
           it.x = it.x2 = rx; it.y = it.y2 = ry;
