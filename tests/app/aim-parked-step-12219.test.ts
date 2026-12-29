@@ -8,7 +8,7 @@ import { STEER_GRID } from '../../src/sim/contract/index';
 import { settingNumber } from '../../src/data/index';
 import { LIVE_SCREENS } from '../../src/ui/flow';
 import type { Composed } from '../../src/ui/compose';
-import { handLimit, SEED } from './helpers';
+import { handLimit, SEED, toDefeat } from './helpers';
 
 const sink = vi.hoisted(() => ({
   shown: null as Composed | null, held: null as Texture | null, submits: 0, presenting: false,
@@ -315,6 +315,66 @@ it('mouse Collect keeps the live Lance aim until the first free point', async ()
       return;
     }
     throw Error('No fresh Lance strike after Collect');
+  } finally { close(); }
+});
+
+it('uses the first field move after Retry and Ride Out, not the menu click, for the first live cut', async () => {
+  const { game, c, saves, win, frame, send, close } = await desktop();
+  try {
+    async function click(id: string) {
+      await game.draw();
+      for (let i = 0; i < 180; i++) {
+        const hit = game.controls().find(b => b.id === id && b.enabled);
+        if (hit) {
+          const x = hit.x + hit.width / 2, y = hit.y + hit.height / 2;
+          send('move', 1, x, y, false);
+          send('down', 1, x, y); send('up', 1, x, y);
+          return;
+        }
+        frame();
+      }
+      throw Error('No ' + id + ' on ' + c.screen().id);
+    }
+    await saves.retry();
+    game.seedNextRun(SEED);
+    await game.draw(); frame();
+    await click('menu.title.ride');
+    for (let n = 0; n < handLimit() && (c.state()?.clock.tick ?? 0) < 6; n++) {
+      if (c.asking() || game.world().entering) await game.draw();
+      frame();
+    }
+    const old = c.state()!;
+    toDefeat(c);
+    await saves.retry();
+    await click('run.result.retry');
+    expect(c.screen().id).toBe('loadout');
+    await click('menu.loadout.ride_out');
+    for (let n = 0; n < handLimit() && (!c.state() || c.state() === old || game.world().entering); n++) {
+      frame(); await game.draw();
+    }
+    await game.draw();
+    const state = c.state()!;
+    expect(state).not.toBe(old);
+    expect(state.clock.tick).toBe(0);
+    expect(LIVE_SCREENS).toContain(c.screen().id);
+    expect(c.faceLaid()).toBeNull();
+    send('move', 1, 1020, 145, false);
+    win.dispatchEvent(Object.assign(new Event('keydown', { cancelable: true }),
+      { code: 'KeyA', repeat: false, shiftKey: false }));
+    for (let i = 0; i < 150; i++) {
+      frame();
+      const cut = state.shapes.find(s => s.weapon === 'greatsword' && s.phase === 'live');
+      if (cut?.shape.kind !== 'sector') continue;
+      expect(state.rider.vel.x).toBeLessThan(0);
+      expect(state.rider.faceTold).toBe(1);
+      expect(state.rider.faceToldDir!.y).toBeLessThan(0);
+      const { view, rider } = state;
+      const angle = Math.atan2(view.y + view.h * (145 / win.innerHeight - .5) - rider.pos.y,
+        view.x + view.w * (1020 / win.innerWidth - .5) - rider.pos.x);
+      expect(Math.cos(cut.shape.dir - angle)).toBeGreaterThan(Math.cos(cut.shape.halfAngle));
+      return;
+    }
+    throw Error('No live cut after Retry');
   } finally { close(); }
 });
 

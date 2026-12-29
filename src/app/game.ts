@@ -965,6 +965,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       // even an echo must leave that origin alone: small moves can still add up.
       if (previous) uncountedAt = previous;
       if (moved) aimBeforeLoss = undefined;
+    } else if (previous && moved && e.isPrimary && core.state()?.clock.tick === 0 && freeFaceMove(at, e)) {
+      // Ride Out can show the field before the first input step. Measure
+      // the free move from the parked cursor, not from its destination.
+      voice.liveAt(previous);
     } else if (first && !previous && e.isPrimary && freeFaceMove(at, e)
         && !touchLanded && !padUsed && thumbs.rides() === null && thumbs.aims() === null) {
       // Enter can start a ride before the browser has ever reported a mouse position.
