@@ -1,5 +1,5 @@
 import type { WorldItem, WorldSink } from '../../contracts/world';
-import { SPENT, type PaintNumbers } from './numbers';
+import { REDUCE_MOTION_BIT, SHOCK_TICKS, SPENT, type PaintNumbers } from './numbers';
 import type { Widths } from './paint';
 import type { Card } from './shapes';
 
@@ -25,6 +25,29 @@ export function diamond(sink: WorldSink, x: number, y: number, angle: number, lo
   facet(-1, .43, -.22, 0x78b6d7);
 }
 
+// The two guide crystals stay on the same rails from lock to collapse.
+// The rest of the crown is spaced around the arc, well away from the gap.
+export function rimeRails(it: WorldItem, card: Card, sink: WorldSink, n: PaintNumbers, w: Widths): void {
+  if (card.kind !== 'wedge') return;
+  const mid = (card.r + card.hole) / 2;
+  const wide = SHOCK_TICKS.headAcrossL / 2;
+  const inset = wide + w.surround + Math.max(0, w.dark + w.pale - n.outsetL);
+  let radius = mid, length: number = SHOCK_TICKS.headLongL;
+  if (it.form === 'live' && !(it.flags & REDUCE_MOTION_BIT) &&
+      sink.now !== undefined && it.liveAt !== undefined && it.endAt !== undefined) {
+    const t = Math.max(0, Math.min(1, (sink.now - it.liveAt) / Math.max(1, it.endAt - it.liveAt)));
+    const dive = Math.min(1, 4 * t), collapse = Math.max(0, 4 * t - 3);
+    length *= 1 + .5 * dive - .85 * collapse;
+    radius -= dive * Math.max(0, mid - card.hole - length - inset);
+  }
+  for (const side of [-1, 1]) {
+    const a = card.dir + side * card.half;
+    const u = Math.cos(a), v = Math.sin(a);
+    diamond(sink, card.x + radius * u + side * inset * v, card.y + radius * v - side * inset * u,
+      a + Math.PI, length, wide);
+  }
+}
+
 export function diamondsStrike(it: WorldItem, card: Card, sink: WorldSink, n: PaintNumbers, w: Widths): void {
   if (!it.lordMark || it.form !== 'live' || it.seen === SPENT.word) return;
   if (it.card === 'F4' && card.kind === 'lane' && it.liveBox) {
@@ -48,6 +71,7 @@ export function diamondsStrike(it: WorldItem, card: Card, sink: WorldSink, n: Pa
   if (!(size > inset) || !Number.isFinite(radius + card.x + card.y + card.dir)) return;
   const span = card.half - Math.asin((size + inset) / radius);
   if (!(span > 0)) return;
+  rimeRails(it, card, sink, n, w);
   const count = Math.ceil(2 * span * radius / (4 * size));
   for (let i = 0; i < count; i++) {
     const angle = card.dir + span * ((2 * i + 1) / count - 1);
