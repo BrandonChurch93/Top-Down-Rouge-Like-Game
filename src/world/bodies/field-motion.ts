@@ -53,7 +53,7 @@ import { eliteLA2 } from './elite-la2';
 import { eliteLA3 } from './elite-la3';
 import { eliteLA4 } from './elite-la4';
 import { eliteLA5 } from './elite-la5';
-import { eliteLA6 } from './elite-la6';
+import { eliteLA6, spreadBlades } from './elite-la6';
 import { eliteLA7, spearVault, vaultFeathers } from './elite-la7';
 import { bareHalberd, chimeReforming, chimeReleased, chimeStaff, eliteLA8, turnHalberd } from './elite-la8';
 import { bareThornBow, rangedLA2 } from './ranged-la2';
@@ -432,7 +432,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     const strike = striking(item.state);
     // A single-tick release can pass between draws, or go straight from tell to recovery.
     const release = releasing(item, item.state, item.stateSince, now) || plantedCross(item, item.state);
-    if ((strike || release) && !openBoss && canAct && !(item.flags & FLAG.leaving)) {
+    if ((strike || release) && !spreadBlades(item) && !openBoss && canAct && !(item.flags & FLAG.leaving)) {
       const strikeKey = key + '_strike';
       const cut = frameInfo(strikeKey);
       if (cut && cut.w > 0 && cut.h > 0) {
