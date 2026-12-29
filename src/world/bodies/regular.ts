@@ -12,7 +12,7 @@ import { APART_SHARE, clipsOf, frameOf, keyShareOf, poseAt, sweepClipsOf } from 
 import { mixRgb } from './colour';
 import { chestOver } from './looter';
 import { FLASH, flashFrom } from './flash';
-import { glassStands, holdEndAt, iceOverMark, iceTint, iceVeil, layIce, noteBody } from './ice';
+import { glassForBody, glassStands, holdEndAt, iceTint, iceVeil, layIce, noteBody } from './ice';
 import { ELITE_CLASS, HIT_LOOK, bodyOfPlan, drawnLengthL, edgeAndShadow, eliteClipTable, eliteRim, flierClipTable, heavyClipTable, hitLookOf, reducedHitTint, regularClipTable, veteranRing } from './plan';
 import { sightOver } from './sight';
 
@@ -354,7 +354,8 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
     const bx = gx + mx * scale * facing, by = iy + my * scale, bw = f.wL * scale, bh = f.hL * scale;
     // Under the painted ice (ice.ts, GLASS: the pieces in this painter's book) every held body stands in it:
     // the cluster behind it, the wash over its own shape, the panes and the row before it.
-    const within = frozen && (lines !== null || glassStands(frames));
+    const glass = frozen ? glassForBody(sink, frames, bx, by, bw, bh, item.id) : null;
+    const within = frozen && (lines !== null || glass !== null);
     // the side its back is on: the first pane stands there, away from the face
     const back = facing < 0 ? 1 : -1;
     // A LONG HOLD TELLS ITS END (ice.ts, HOLD_END): where the item says the hold's first tick and its end, the ice
@@ -362,7 +363,7 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
     // the contract names the two (asked of the lead for kit/REQUESTS.md on Dec 9, 2026, 8:08 PM MT).
     const said = item as HoldSaid;
     const end = frozen ? holdEndAt(said.heldSince, said.heldUntil, sink.now ?? 0, (item.flags & FLAG.reduceMotion) !== 0) : null;
-    if (within) layIce(sink, bx, by, bw, bh, item.id, alpha, 'under', frames, back, end);
+    if (within) layIce(sink, bx, by, bw, bh, item.id, alpha, 'under', glass, back, end);
     if (item.emptyBanner && alpha >= 1) {
       paintEmptyBanner(item, sink, `${body.part}/${key}`, gx, iy, f.wL * scale * facing,
         f.hL * scale * (1 + pose.squash), rot, f.ax, f.ay);
@@ -433,13 +434,13 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
     // the box the body stood in: ice.ts, thawMarkOf) finds the body it is of.
     const stunned = (item.flags & FLAG.stunned) !== 0;
     // and whether it stands a held body IN its ice (the half under it laid above): the thaw's plain fade reads it
-    noteBody(sink, item.id, bx, by, bw, bh, alpha, stunned, lines !== null || glassStands(frames), (item.flags & FLAG.reduceMotion) === 0);
+    noteBody(sink, item.id, bx, by, bw, bh, alpha, stunned, frozen ? within : lines !== null || glassStands(frames), (item.flags & FLAG.reduceMotion) === 0);
     if (stunned) {
       if (within) {
         // the wash: at half in the painted ice (ice.ts, GLASS.wash, the lay BOTH), the code ice's veil round a rimmed body in the code ice
         // over a danger mark, where the cluster gives way, at the whole strength (GLASS.washOnMark): the one answer a body a tick
-        const overMark = glassStands(frames) && iceOverMark(sink, frames, bx, by, bw, bh, item.id);
-        const veil = iceVeil(frames, overMark);
+        const overMark = glass?.overMark ?? false;
+        const veil = iceVeil(glass, overMark);
         if (!tinted) lay('flash-', gx, iy, veil.rgb, veil.alpha * alpha);
         // THE FIFTH WAY of the trial (the lead's order of Dec 6, 2026, 7:53 AM MT: "the tint AND the key added at the
         // wash's opacity"): a baked body wears its veil as its own colour, above, and no wash; the colour alone reads
@@ -451,7 +452,7 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
         // there, where its cluster gives way, at the wash's whole strength (ice.ts, iceVeil); clear of a mark a held
         // baked body is its one picture in the ice's colour and adds no draw.
         else if (overMark) one(key, gx, iy, iceTint(), veil.alpha * alpha, 0, 0, true);
-        layIce(sink, bx, by, bw, bh, item.id, alpha, 'over', frames, back, end);
+        layIce(sink, bx, by, bw, bh, item.id, alpha, 'over', glass, back, end);
       } else if (frozen) layIce(sink, bx, by, bw, bh, item.id, alpha, 'whole', null, -1, end);
     }
   };
