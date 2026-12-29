@@ -114,6 +114,7 @@ it.each([
   ['Citadel', 'la6', 'ash_thrall'],
   ['Glade', 'la7', 'redcap_cutthroat'],
   ['Highdawn', 'la8', 'marble_acolyte'],
+  ['Mire', 'la3', 'bog_drowned'],
 ])('skips %s perimeter strips on warm and first ride, restoring them for the courtyard', async (_, pack, enemy) => {
   const land = JSON.parse(readFileSync(join(ROOT, 'public/assets', pack, 'pack.json'), 'utf8')) as PackJson;
   const field = pack.toUpperCase() + '.1';
@@ -130,6 +131,7 @@ it.each([
       expect(frameInfo('walls-la7/braid')).not.toBeNull();
       expect(frameInfo('field-la7/lob-cap')).not.toBeNull();
     }
+    if (pack === 'la3') expect(frameInfo('floor-la3/boards_0')).not.toBeNull();
     for (const key of [`floor-${pack}/base`, `props-${pack}/small`, `walls-${pack}/gate`,
       `arena-${pack}/rim_0`, `field-${pack}/enemy_${pack}_${enemy}`]) {
       expect(frameInfo(key), key).not.toBeNull();
