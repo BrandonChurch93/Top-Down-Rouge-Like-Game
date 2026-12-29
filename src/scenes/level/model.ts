@@ -2619,6 +2619,8 @@ export class SceneModel {
         this.startGoing(state, e.id, e.tick);
         break;
       case 'enemyBeat':
+        if (e.beat === 'staffBroken' && e.pos)
+          this.add('burst', 'chime.shatter', e.tick + this.stoodBefore, this.deathBurst, e.pos.x, e.pos.y, 0, 0, this.loose, 0, 0, false);
         // The end of an escape through a gate (gate-leaving.ts; O1082): he is drawn on from where he stood.
         if (e.beat === BEAT_ESCAPE) this.gateLeavers.start(e.id, e.tick, this.goingBy.speedLs);
         break;

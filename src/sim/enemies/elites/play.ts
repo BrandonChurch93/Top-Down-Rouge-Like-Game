@@ -880,7 +880,7 @@ function unplant(state: State, host: Host, bag: EliteBag): void {
  * "Silent": the recovery sends no beat of the attack; the moment is the body's own, 'staffBroken' (contract
  * 3, V2, events.ts ENEMY_BEATS; SOUND.md L079).
  */
-function shatter(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, card: Card): void {
+function shatter(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, card: Card, planted: Vec): void {
   const tick = state.clock.tick;
   const k = keys(e);
   for (const rec of bag.hz) {
@@ -894,7 +894,7 @@ function shatter(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, ca
   host.unlink(e);
   forget(state, bag);
   unplant(state, host, bag);
-  ctx.emit({ type: 'enemyBeat', id: e.id, body: e.body, beat: 'staffBroken' });
+  ctx.emit({ type: 'enemyBeat', id: e.id, body: e.body, beat: 'staffBroken', pos: { ...planted } });
   bag.st = 'recover';
   bag.until = tick + card.prop!.recovery;
   bag.guard = card.open ? 'down' : 'up';
@@ -2651,7 +2651,7 @@ export const elites: Hand = {
     const landed = Math.min(amount, bag.part.hp);
     bag.part.hp -= landed;
     part.hp = bag.part.hp;
-    if (bag.part.hp <= 0) shatter(state, ctx, holder, host, bag, card);
+    if (bag.part.hp <= 0) shatter(state, ctx, holder, host, bag, card, part.pos);
     return landed;
   },
 };

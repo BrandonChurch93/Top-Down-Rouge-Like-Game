@@ -234,7 +234,7 @@ export type SimEventBody =
    */
   | { type: 'attackBeat'; id: number; hazard: number; body: DataId; attack: string; class: DamageClass | 'none'; beat: AttackBeat; pos: Vec; liveAt?: Tick }
   /** V2: a body's own moment that is no attack. `id` is the body's number and is never left out. */
-  | { type: 'enemyBeat'; id: number; body: DataId; beat: EnemyBeat }
+  | { type: 'enemyBeat'; id: number; body: DataId; beat: EnemyBeat; pos?: Vec }
   /**
    * V2, V7: a hazard is over: a shot ended, hit or missed; a lasting thing is gone. The enemies send it for
    * their hazards, a boss for its own. `id` is the owner's body number and `body` its data id, so that the

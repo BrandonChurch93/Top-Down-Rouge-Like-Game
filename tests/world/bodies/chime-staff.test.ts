@@ -8,6 +8,8 @@ import { eliteSlots } from '../../../src/sim/director/plan-of-level';
 import { enemies } from '../../../src/sim/enemies/index';
 import { rider } from '../../../src/sim/rider/index';
 import { eliteRim, HIT_LOOK, reducedHitTint } from '../../../src/world/bodies/plan';
+import { chimeShatter } from '../../../src/world/bodies/elite-la8';
+import { register, unregister } from '../../../src/world/index';
 import { drop, frameInfo, hold, type PackJson } from '../../../src/world/sheets/pack';
 import type { WorldSink } from '../../../src/contracts/world';
 import { makeBed, VIEW_OF_ONE } from '../../sim/enemies/driver';
@@ -18,8 +20,9 @@ it('outlines the planted Highdawn staff, shows its hit and clears it before the 
   const key = 'field-la8/chime_staff';
   const look = 'enemy_la8_chime_caller';
   hold(pack);
+  register('burst', 'chime.shatter', '', chimeShatter);
   try {
-    for (const end of ['break', 'death', 'warning']) {
+    for (const end of ['break', 'death', 'warning', 'echoBreak', 'echoHit']) {
       const bed = makeBed(undefined, VIEW_OF_ONE, 'LA8.10');
       const { state, ctx } = bed;
       rider.init(state, ctx);
@@ -63,6 +66,35 @@ it('outlines the planted Highdawn staff, shows its hit and clears it before the 
       expect(draw('off').masks).toEqual(edge);
       for (const m of edge) expect(Math.hypot(m[1] - staff.pos.x, m[2] - staff.pos.y)).toBeCloseTo(.01 * rim.darkPx, 6);
       expect(masks.at(-1)!.slice(1, 8)).toEqual([staff.pos.x, staff.pos.y, cut.wL, cut.hL, 0, reducedHitTint().rgb, HIT_LOOK.onAlpha]);
+      if (end === 'echoBreak' || end === 'echoHit') {
+        bed.step(arc.liveAt - state.clock.tick);
+        expect(staff.targetable).toBe(false);
+        expect(draw().bar).toBeUndefined();
+        bed.step(arc.endAt - state.clock.tick);
+        const echo = state.hazards.find(h => h.ownerId === caller.id && h.phase === 'tell')!;
+        expect(echo.shape).toMatchObject({ kind: 'sector', ...staff.pos });
+        expect(staff.targetable).toBe(true);
+        expect(draw().bar).toBeCloseTo(bar!);
+        bed.step(echo.liveAt - state.clock.tick - 1);
+        const hp = state.rider.hp;
+        if (end === 'echoBreak') hit(staff.hp);
+        model.tick(state, ctx.takeEvents());
+        const dust = model.list(state, 0).find(r => r.look === 'chime.shatter');
+        if (end === 'echoBreak') {
+          expect(echo.phase).toBe('spent');
+          expect(dust).toMatchObject({ kind: 'burst', ...staff.pos });
+          const { sink, parts } = recorder();
+          expect(layItem(dust!, sink)).toBe(true);
+          expect(parts.some(p => p.colour === 0xffdf90)).toBe(true);
+          expect(parts.every(p => p.shape === 'diamond' && p.y < staff.pos.y && p.y >= staff.pos.y - cut.hL)).toBe(true);
+          expect(draw().bar).toBeUndefined();
+        } else expect(dust).toBeUndefined();
+        bed.step();
+        rider.takeHits(state, ctx);
+        if (end === 'echoBreak') expect(state.rider.hp).toBe(hp);
+        else expect(state.rider.hp).toBeLessThan(hp);
+        continue;
+      }
       if (end === 'break') hit(staff.hp);
       if (end === 'death') enemies.kill(state, ctx, caller.id, null);
       if (end === 'warning') {
@@ -75,6 +107,7 @@ it('outlines the planted Highdawn staff, shows its hit and clears it before the 
       expect(draw()).toEqual({ masks: [], art: [], bar: undefined });
     }
   } finally {
+    unregister('burst', 'chime.shatter', '');
     drop(pack);
   }
 });

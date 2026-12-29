@@ -1,5 +1,6 @@
 import type { WorldItem, WorldSink } from '../../contracts/world';
 import { FLAG } from '../sheets/words';
+import { frameInfo } from '../sheets/pack';
 import type { FrameBook } from './regular';
 import { eliteRim, HIT_LOOK, hitLookOf, reducedHitTint } from './plan';
 
@@ -57,6 +58,20 @@ export function chimeStaff(it: WorldItem, sink: WorldSink, frames: FrameBook): v
     const half = .19*h;
     sink.add('box', x, y - .68*h, 2*half + .036, .062, 0, 0x211710, 1);
     sink.add('box', x - half*(1-it.value), y - .68*h, 2*half*it.value, .032, 0, 0xffcd69, 1);
+  }
+}
+
+/** Both bells break in place. No ring, floor mark or intact recall on a counter. */
+export function chimeShatter(it: WorldItem, sink: WorldSink): void {
+  const cut = frameInfo('field-la8/chime_staff');
+  if (!cut || it.t >= 1) return;
+  const t = it.flags & FLAG.reduceMotion ? .35 : it.t;
+  for (const v of [.904, .81]) for (let i = 0; i < 7; i++) {
+    const a = i*2*Math.PI/7 + v*10;
+    const d = cut.hL*(.046 + (.14 + .06*(i%2))*t);
+    const x = it.x + Math.cos(a)*d, y = it.y - v*cut.hL + Math.sin(a)*d + cut.hL*.24*t*t;
+    sink.add('diamond', x, y, cut.hL*.095, cut.hL*.06, a, 0x523015, 1-it.t);
+    sink.add('diamond', x, y, cut.hL*.073, cut.hL*.04, a, 0xffdf90, 1-it.t);
   }
 }
 
