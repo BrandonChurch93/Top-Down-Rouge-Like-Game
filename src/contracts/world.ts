@@ -1379,7 +1379,7 @@ export interface WorldItem extends Readonly<BossCues> {
   readonly dropLand?: string | undefined;
   /** Mortarman clusters sharing this passable footprint, including this one. */
   readonly passingClusters?: number | undefined;
-  /** A Runner's live Caltrop Spill or a Marksman's live Fall Back patch. */
+  /** Live Caltrop Spill, Fall Back or Acid Backwash patch. */
   readonly spillLand?: string | undefined;
   /** Only the strong Runner's live Cart Fishtail, never a lord's R4. */
   readonly swingLand?: string | undefined;

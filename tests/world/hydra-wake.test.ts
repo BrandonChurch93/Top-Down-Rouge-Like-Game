@@ -7,6 +7,7 @@ import { buildModules, createSim, firstRideStart } from '../../src/sim/index';
 import { fightOf } from '../sim/boss/role-helpers';
 import { StandRider } from '../sim/integration/bed';
 import { paintAcidBackwash } from '../../src/world/acid-backwash';
+import { hazard } from '../../src/world/marks/paint';
 import { recorder, inPart } from './marks/raster';
 import { FLAG } from '../../src/world/sheets/words';
 
@@ -44,6 +45,13 @@ it('rides across the fan and locks the Hydra retreat into the acid', () => {
       if (tick === arrival) {
         expect(cue).toBeUndefined();
         const pool = acidPool(state, body)!;
+        const row = rows.find(q => q.id === pool.id && q.kind === 'hazard' && !q.line && !q.edges)!;
+        const { sink, parts } = recorder(.01, tick);
+        hazard(row, sink);
+        expect(row.mark).toBe('patch');
+        expect(Math.hypot(row.x - ring.x, row.y - ring.y) + row.size).toBeCloseTo(ring.r);
+        const drop = parts.find(p => p.colour === 0xff65af)!;
+        expect(Math.hypot(drop.x - row.x, drop.y - row.y) + drop.sx).toBeLessThan(row.size);
         expiry = tick + ctx.ticks(ctx.data.number('hydra.acid.life_s'));
         expect(pool).toMatchObject({ liveAt: tick, endAt: expiry, phase: 'live' });
       }
