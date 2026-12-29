@@ -119,8 +119,12 @@ export function lanceThrust(book: FrameBook, settings: SettingsOf, laneWidthL: n
       // the light, added: not laid under `flashing` reduced or off (flare.ts; game-plan/GAME-PLAN-settings.md l.36); with `on` at its share, the paint raised (FLARE)
       if (share > 0) sink.picture(name, x, y, wL, f.hL * k, rot, WHITE, a * LANCE.glow * share, f.ax, f.ay, true);
     };
-    // the afterimage under the thrust: the whole of the lane the point has passed, stronger as the thrust thins
-    lay(`${LANCE_PART}/after`, after, item.x + ux * reach, item.y + uy * reach, reach, late * LANCE.after * brightness);
+    // A mounted Charge can put the steel outside its damaging capsule. In
+    // that case show the ground track on contact, not just during recovery.
+    const offset = grip && item.look === 'unbroken_charge'
+      ? Math.abs((grip.x - item.x) * uy - (grip.y - item.y) * ux) : 0;
+    const track = Math.max(late, clamp01(offset / item.size - 1));
+    lay(`${LANCE_PART}/after`, after, item.x + ux * reach, item.y + uy * reach, reach, track * LANCE.after * brightness);
     // the streak from the knight to where the point begins, stretched along the lane; then the point
     lay(`${LANCE_PART}/thrust-body`, body, px - ux * tipL, py - uy * tipL, out - tipL, light);
     lay(`${LANCE_PART}/thrust-tip`, tip, px, py, tipL, light);
