@@ -314,6 +314,6 @@ export function stormFalcon(book: FrameBook, settings: SettingsOf, facts: Falcon
     }
     const way = home > 0 ? Math.atan2(dy, dx) : item.falconApproach ?? Math.atan2(-dy, -dx);
     const lift = height * (FALCONS.low - FALCONS.strikeLow);
-    layBird(sink, w, sx + dx * home, sy + (dy - lift) * home, k, way, left);
+    layBird(sink, w, sx + dx * home, sy + (dy - lift) * home, k, way, item.state === 'return' ? 1 : left);
   };
 }
