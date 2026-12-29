@@ -9,6 +9,8 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { fusions, relics, settingNumber, weapons } from '../../../src/data/index';
 import { ALWAYS_OPEN, partnerRelic } from '../../../src/sim/cards/pool';
+import { stagesTold } from '../../../src/sim/cards/told';
+import { mutationAfter, recipeAfter } from '../../../src/sim/weapons/recipes';
 import { buildModules, createSim, firstRideStart } from '../../../src/sim/index';
 import type { Ctx, DataId, Modules, Recipe, Sim, State } from '../../../src/sim/index';
 import { chestOf } from '../../../src/ui/binders/chest';
@@ -110,6 +112,17 @@ const titles = (elements: LayoutElement[]): string[] => visible(elements).filter
  */
 function check(sim: Sim, recipes: Recipe[], extra: (string | null)[], title: string): number[] {
   const seenExtra = recipes.map(() => 0);
+  // Only the mount stages the recipe itself earns belong on its choice card.
+  const before = mutationAfter(sim.state.build).build;
+  const allowed = recipes.map((recipe, at) => {
+    const after = recipeAfter(before, sim.state.clock.tick, recipe).build;
+    const [a, b] = stagesTold(mutationAfter(after).events);
+    const lines = [...wordsOf(recipe), extra[at]];
+    if (a) lines.push(b
+      ? words('run.chest.choice_mount_two', { stage: nameOf(a.id), stage_b: nameOf(b.id) })
+      : words('run.chest.choice_mount_one', { stage: nameOf(a.id) }));
+    return lines;
+  });
   for (const file of FILES) {
     const elements = bound(sim.state, file);
     expect(titles(elements)).toEqual([title]);
@@ -119,11 +132,10 @@ function check(sim: Sim, recipes: Recipe[], extra: (string | null)[], title: str
     const fileCards = new Set(visible(file.elements).filter((el) => el.name.startsWith('card ')).map((el) => el.name)).size;
     expect([...new Set(cards.map((c) => c.at))]).toEqual((fileCards < RUN_TELLS ? recipes.slice(0, fileCards) : recipes).map((_, i) => i));
     for (const card of cards) {
-      const [name, badge, uses, does] = wordsOf(recipes[card.at]!) as [string, string, string, string];
       const line = extra[card.at]!;
       // (A file too narrow for whole cards sets a card's words apart, without its name: the name is asked below.)
       expect(card.said.length).toBeGreaterThan(0);
-      for (const said of card.said) expect([name, badge, uses, does, line]).toContain(said);
+      for (const said of card.said) expect(allowed[card.at]).toContain(said);
       if (line !== null && card.said.includes(line)) seenExtra[card.at]! += 1;
     }
     // Each shown choice says its name and its kind somewhere on the file.
