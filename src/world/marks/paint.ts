@@ -669,7 +669,7 @@ export interface Fuses { readonly count: number; readonly left: number }
  * l.137: "wash, fill, surround, pale lines, dark edge, pale edge"): the ash first, then every dark part
  * of the cords, their pale, their stitches, and the bead with its flare last.
  */
-function fuseMarks(card: Extract<Card, { kind: 'round' }>, fuses: Fuses, sink: WorldSink, n: PaintNumbers, w: Widths): void {
+function fuseMarks(card: Extract<Card, { kind: 'round' }>, fuses: Fuses, sink: WorldSink, n: PaintNumbers, w: Widths, beadOnly = false): void {
   const { count } = fuses;
   const cord = w.pale * FUSE.cordOfPale;
   const all = cord + w.surround * 2;
@@ -711,7 +711,8 @@ function fuseMarks(card: Extract<Card, { kind: 'round' }>, fuses: Fuses, sink: W
   };
   // The ash: where a mark is burnt, from its burning end (under the bead) or its near cap to its far cap.
   const ash = all * FUSE.ashOfCord;
-  if (ash > 0) {
+  const cords = beadOnly ? 0 : count;
+  if (ash > 0 && !beadOnly) {
     // The ash lies where the cord stood, tip to tip (the fuse's finding C5, MARKS 203): beyond the middle of
     // the cord's cap it runs on to where the cap's tip was, less its own round end, so that the bare rim
     // between two burnt marks is the gap between two standing ones. One short piece, the same at every moment.
@@ -733,7 +734,7 @@ function fuseMarks(card: Extract<Card, { kind: 'round' }>, fuses: Fuses, sink: W
     }
   }
   // The cords' dark: the surround whole along each, round at its ends.
-  for (let k = 0; k < count; k++) {
+  for (let k = 0; k < cords; k++) {
     const s = stands(k);
     if (!(s > 0)) continue;
     pieces(dark, from(k), run * s, 1, all);
@@ -747,7 +748,7 @@ function fuseMarks(card: Extract<Card, { kind: 'round' }>, fuses: Fuses, sink: W
   const long = Math.sin(slant) > 0 ? (cord + w.surround) / Math.sin(slant) : 0;
   // How far a stitch reaches along the cord from its own middle: a whole mark's last one ends before the cap.
   const reach = (long * Math.abs(Math.cos(slant)) + stitch * Math.sin(slant)) / 2;
-  for (let k = 0; k < count; k++) {
+  for (let k = 0; k < cords; k++) {
     const s = stands(k);
     if (!(s > 0)) continue;
     pieces(pale, from(k), run * s, 1, cord);
@@ -2007,6 +2008,16 @@ export function edgesLess(it: WorldItem, sink: WorldSink, read: readonly LaidBox
   // The fade's length, and the boxes near enough to cut a line of this mark or to fade one.
   const length = EDGE_FADE.inLines * (w.dark + w.pale);
   const boxes = read.filter((b) => reaches(b, card, n.outsetL, length));
+  // A Cinder Hatchet burst can cover the moving end inside the Crucible
+  // rim. Restore only that burning tip over weapons, not ash or floor wash.
+  if (!spent && it.state === 'crucibleFuse' && card.kind === 'round') {
+    const fuse = fusesOf(it, card, sink);
+    if (fuse && fuse.left > 0 && fuse.left < fuse.count) {
+      const by = [...cuts, ...boxFade(boxes, 0, 0)[0]!.cutters];
+      const into = by.length ? cutSink(sink, allOf(by), tol, lap, lap * STRIP.lapMost, barOf(w)) : sink;
+      fuseMarks(card, fuse, into, n, w, true);
+    }
+  }
   // Courtyard pillars cover the floor but don't stop the Warlock's orb.
   // Carry just its moving lock across them, with the same body and bar cuts.
   if (!spent && it.card === 'Tri-Orb Barrage, Brimstone Warlock' && it.form === 'tell' && card.kind === 'lane') {
