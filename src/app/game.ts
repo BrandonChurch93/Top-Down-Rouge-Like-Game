@@ -923,7 +923,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   let facePoint: MouseSample | null = null;
   let chestAim: MouseSample | null = null;
   let pauseAim: MouseSample | null | undefined;
-  let resumeMouse: { pause?: object; rise?: object; chest?: object; lift?: MouseSample['client']; drag?: number } | null = null;
+  // An undefined lift is not ready. Null records a free first-ever move after a key.
+  let resumeMouse: { pause?: object; rise?: object; chest?: object; lift?: MouseSample['client'] | null; drag?: number } | null = null;
   // Undefined until a free move after the pick; null if that move was the first mouse report.
   let pickOrigin: MouseSample['client'] | null | undefined;
   function closingPick(): boolean {
@@ -1009,11 +1010,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       // Ride Out can show the field before the first input step. Measure
       // the free move from the parked cursor, not from its destination.
       voice.liveAt(previous);
-    } else if (first && !previous && e.isPrimary && free && liveHead()
-        && !touchLanded && !padUsed && thumbs.rides() === null && thumbs.aims() === null) {
-      // Enter can start a ride before the browser has ever reported a mouse position.
-      // The first real move can have zero movementX/Y. It is not a parked menu cursor.
-      voice.firstMove();
+    } else if (first && !previous && free && unclaimed) {
+      // A keyboard-only player can start or resume without a parked cursor.
+      // Wait for the accepted close before taking aim, even with zero movementX/Y.
+      if (liveHead()) voice.firstMove();
+      else if (resumeMouse) resumeMouse.lift = null;
     }
     facePoint = { client, at };
   }
@@ -3323,10 +3324,13 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   // The Resume press and both old thumbs are spent. Only contacts that
   // began after the press on this very pause may dodge on its closing step.
   let escapeTouch: { pause: object; ids: Set<number> } | null = null;
-  function freeMouseLift() {
-    return aimBeforeLoss === undefined && !padUsed && !mouse.out && !turning && !stale
-      && !fingerLast && !mouse.held && core.store.setting(FACE_MODE) === MOUSE_FACE
-      ? resumeMouse?.lift : undefined;
+  function takeClosingAim(): boolean {
+    const lift = resumeMouse?.lift;
+    if (lift === undefined || aimBeforeLoss !== undefined || padUsed || touchLanded || mouse.out
+        || turning || stale || fingerLast || mouse.held || core.store.setting(FACE_MODE) !== MOUSE_FACE) return false;
+    if (lift === null) voice.firstMove();
+    else voice.liveAt(lift);
+    return true;
   }
   core.onResumeTouch = () => {
     const state = core.state();
@@ -3338,9 +3342,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     }
     // Resume clears stale input before this callback. A free move after
     // its lift may already be waiting, even when a movement key came last.
-    const lift = freeMouseLift();
-    if (lift && resumeMouse?.pause === state?.run.pause) {
-      voice.liveAt(lift);
+    if (resumeMouse?.pause === state?.run.pause && takeClosingAim()) {
       tellFace(true, true);
       return;
     }
@@ -3548,10 +3550,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (touchLanded || padUsed) resumeMouse = null;
     // Rise and Collect can fire on the closing step. Count only free
     // travel since the lift, not the approach to the button or a drag on it.
-    const lift = fresh && ((resumeMouse?.rise === state.run.overlay && core.riseOwed() && !stopStands())
-      || (resumeMouse?.chest === state.run.overlay && closingChest())) ? freeMouseLift() : undefined;
-    if (lift) voice.liveAt(lift);
-    const live = resuming || !!lift || ground() === 'ride';
+    const closingAim = fresh && ((resumeMouse?.rise === state.run.overlay && core.riseOwed() && !stopStands())
+      || (resumeMouse?.chest === state.run.overlay && closingChest())) && takeClosingAim();
+    const live = resuming || closingAim || ground() === 'ride';
     const deadL = mouseRamp(core.data).deadzoneL;
     // I5, addendum 065. Escape consumes the key, not the free mouse. Use its new point on
     // the first telling back, but count no travel under the warning, even between two readings.
@@ -3898,24 +3899,24 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       const accepted = intent(i);
       // Keyboard Collect and Rise have no lift. Keep the last field aim until the
       // cursor leaves its menu position; a held drag belongs to the menu.
-      if (accepted && i.kind === 'confirm' && (closingChest() || core.riseOwed()) && facePoint && !mouse.out && !fingerLast
+      if (accepted && i.kind === 'confirm' && (closingChest() || core.riseOwed()) && !mouse.out && !fingerLast
           && core.store.setting(FACE_MODE) === MOUSE_FACE) {
         const overlay = core.state()?.run.overlay;
         if (overlay?.kind === 'chest' || overlay?.kind === 'revive') {
-          aimBeforeLoss = overlay.kind === 'chest' ? chestAim : pauseAim ?? null;
+          if (facePoint) aimBeforeLoss = overlay.kind === 'chest' ? chestAim : pauseAim ?? null;
           if (mouse.held) dismissPointer = mousePointer ?? null;
-          else if (overlay.kind === 'revive') resumeMouse = { rise: overlay, lift: facePoint.client };
-          else resumeMouse = { chest: overlay, lift: facePoint.client };
+          else if (overlay.kind === 'revive') resumeMouse = { rise: overlay, lift: facePoint?.client };
+          else resumeMouse = { chest: overlay, lift: facePoint?.client };
         }
       }
-      if (accepted && keyboardResume && facePoint && !mouse.held && !mouse.out && !fingerLast
+      if (accepted && keyboardResume && !mouse.held && !mouse.out && !fingerLast
           && core.store.setting(FACE_MODE) === MOUSE_FACE) {
         const run = core.state()?.run;
         if (run?.pause && !run.overlay) {
           // Keyboard Resume has no pointer lift. Spend the menu hover as the origin
           // so only motion after the key can replace the last field aim.
-          resumeMouse = { pause: run.pause, lift: facePoint.client };
-          aimBeforeLoss = pauseAim ?? null;
+          resumeMouse = { pause: run.pause, lift: facePoint?.client };
+          if (facePoint) aimBeforeLoss = pauseAim ?? null;
         }
       }
       if (accepted && (pause || resume) && galleryKeys.size === 1 && stick.pointer !== null && keepsThumb(stick.pointer))

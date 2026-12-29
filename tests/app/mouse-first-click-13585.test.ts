@@ -75,6 +75,9 @@ it('takes the first free move after Enter on Rise Again with A held', () => ride
 
 it('takes the first free mouse move after Collect on the closing tick with A held', () => ride('collect'));
 it('takes the first free mouse move after keyboard Collect without a click', () => ride('claim'));
+it.each(['escape', 'confirm', 'raise', 'claim'] as const)('aims on the closing tick when the very first mouse move follows %s',
+  action => ride(action, 'first'));
+it('ignores a first mouse drag across Escape until a free move', () => ride('escape', 'drag'));
 it('steers on a fresh drag from the closing Collect button', () => ride('steerCollect'));
 it('steers on a fresh drag from the closing Rise Again button', () => ride('steerRise'));
 it('steers on a fresh drag from the chosen card before its flight', () => ride('steerPick'));
@@ -90,7 +93,9 @@ it('previews a mouse move during Reroll when the new hand unlocks without pickin
 
 it('cancels a drag off Reroll and leaves the held card playable after a fresh redraw', () => ride('drag'));
 
-async function ride(bare: boolean | 'resume' | 'escape' | 'confirm' | 'rise' | 'raise' | 'collect' | 'claim' | 'tool' | 'redraw' | 'banish' | 'hover' | 'drag' | 'steerCollect' | 'steerRise' | 'steerPick' | 'steerResume') {
+async function ride(bare: boolean | 'resume' | 'escape' | 'confirm' | 'rise' | 'raise' | 'collect' | 'claim' | 'tool' | 'redraw' | 'banish' | 'hover' | 'drag' | 'steerCollect' | 'steerRise' | 'steerPick' | 'steerResume',
+  mouseStart: 'hover' | 'first' | 'drag' = 'hover') {
+  const noPriorMouse = mouseStart !== 'hover';
   const [width, height, pct] = typeof bare === 'string' ? [1440, 810, 100] as const : [960, 540, 150] as const;
   expect(COMMITTED_FAULTS).toEqual([]);
   vi.stubGlobal('navigator', { userAgent: '' });
@@ -303,7 +308,7 @@ async function ride(bare: boolean | 'resume' | 'escape' | 'confirm' | 'rise' | '
       for (let n = 0; n < 60 && s.run.gateTick <= chest.inputFrom; n++) frame();
       const button = collect()!.hit;
       const x = cx(button), y = cy(button);
-      pointer('move', x, y); frame();
+      if (!noPriorMouse) { pointer('move', x, y); frame(); }
       const before = s.clock.tick;
       if (bare === 'claim') { key('Enter'); key('Enter', 'keyup'); }
       else { pointer('down', x, y); pointer('up', x, y); }
@@ -346,7 +351,7 @@ async function ride(bare: boolean | 'resume' | 'escape' | 'confirm' | 'rise' | '
         for (let n = 0; n < 1800 && !rise(); n++) frame();
         const button = rise()!.hit;
         const x = cx(button), y = cy(button);
-        pointer('move', x, y); frame();
+        if (!noPriorMouse) { pointer('move', x, y); frame(); }
         if (bare === 'rise') key('KeyA');
         const begin = c.replay()!.inputs.length;
         if (bare === 'raise') { key('Enter'); key('Enter', 'keyup'); }
@@ -377,7 +382,7 @@ async function ride(bare: boolean | 'resume' | 'escape' | 'confirm' | 'rise' | '
         const id = bare === 'escape' ? 'run.pause.settings' : 'run.pause.resume';
         const button = sink.rendered!.controls.find(k => k.id === id && k.enabled)!.hit;
         const x = cx(button), y = cy(button);
-        pointer('move', x, y); frame();
+        if (parked || !noPriorMouse) { pointer('move', x, y); frame(); }
         if (bare === 'escape' || bare === 'confirm') {
           if (bare === 'confirm') {
             // Keyboard focus starts on Build, then Stats, then Resume.
@@ -390,7 +395,7 @@ async function ride(bare: boolean | 'resume' | 'escape' | 'confirm' | 'rise' | '
         pointer('down', x, y); pointer('up', x, y);
         if (bare === 'steerResume') freshDrag(x, y);
       };
-      if (bare === 'confirm') key('KeyA');
+      if (bare === 'confirm' || mouseStart === 'drag') key('KeyA');
       await resume();
       if (bare === 'steerResume') {
         expect(state.run.pause).toBeNull();
@@ -398,6 +403,18 @@ async function ride(bare: boolean | 'resume' | 'escape' | 'confirm' | 'rise' | '
         return;
       }
       const begin = c.replay()!.inputs.length;
+      if (mouseStart === 'drag') {
+        pointer('down', 1240, 465);
+        pointer('move', 1300, 140, true);
+        pointer('up', 1300, 140);
+        frame();
+        expect(state.run.pause).toBeNull();
+        expect(c.replay()!.inputs.slice(begin).some(i => i.type === 'face' && i.side === 1)).toBe(false);
+        pointer('move', 1169, 340); frame();
+        expect(state.rider.faceTold).toBe(1);
+        expect(state.rider.pos.x).toBeLessThan(0);
+        return;
+      }
       pointer('move', 1169, 340);
       if (bare !== 'confirm') key('KeyA');
       for (let n = 0; n < 75; n++) frame();
