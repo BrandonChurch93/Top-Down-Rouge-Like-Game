@@ -5936,9 +5936,12 @@ export class SceneModel {
     // standing in the near arch throughout the tell. Plain leaps stay visible.
     const archer = fight?.stage === 'fight' && fight.own[MARKSMAN_KEY] ? marksmanOwn(fight) : null;
     const inTransit = archer?.unseen && archer.phase === 'strike' && archer.attack === 'fallback';
+    let snappedLanding = false;
     for (const e of state.enemies) {
       if (e.gone || sandBelow(e) || (inTransit && e.id === fight?.enemyId)) continue;
       bodies.push(e);
+      if (e.act?.state === 'tell' && e.act.since === now &&
+          (e.body === 'enemy_la7_giant_gloam_hound' || this.glamourSteps.get(e.id) === now - 1)) snappedLanding = true;
       if (e.form !== PART_FORM || e.owner !== 'boss') continue;
       const holder = e.parent ?? (fight ? fight.enemyId : undefined);
       const boss = holder === undefined || holder === e.id ? undefined : enemyById(state, holder);
@@ -5946,19 +5949,6 @@ export class SceneModel {
       const dx = lerp(e.prev.x, e.pos.x, a) - lerp(boss.prev.x, boss.pos.x, a);
       const dy = lerp(e.prev.y, e.pos.y, a) - lerp(boss.prev.y, boss.pos.y, a);
       if (dx * dx + dy * dy < boss.radius * boss.radius) heldParts.set(e.id, boss);
-    }
-    if (heldParts.size === 0) bodies.sort((p, q) => over(p, now) - over(q, now) || lerp(p.prev.y, p.pos.y, a) - lerp(q.prev.y, q.pos.y, a) || p.id - q.id);
-    else {
-      // The same three keys, a held part's two last being its boss's: his height, and his id before his own.
-      const heightOf = (e: Enemy): number => {
-        const by = heldParts.get(e.id) ?? e;
-        return lerp(by.prev.y, by.pos.y, a);
-      };
-      bodies.sort((p, q) => {
-        const bp = heldParts.get(p.id);
-        const bq = heldParts.get(q.id);
-        return over(p, now) - over(q, now) || heightOf(p) - heightOf(q) || (bp ?? p).id - (bq ?? q).id || (bp ? 0 : 1) - (bq ? 0 : 1) || p.id - q.id;
-      });
     }
     // The solids that stand (R93), among the bodies by their ground anchors (kinds.ts, solidAnchorY): each is
     // laid right before the first body that stands as low as its anchor or lower, so every body higher up
@@ -6092,6 +6082,31 @@ export class SceneModel {
         }
       }
     }
+    // With one standing layer, an unseen body only advances the same depth
+    // cursor as the next visible body or spark. Multiple layers can interleave
+    // at those stops; keep them all, and keep alternate anchors and copies.
+    const visiblePack = !snappedLanding && !copies?.size && !heldParts.size &&
+      !barrels.length && !rollsCount && !figuresCount;
+    if (visiblePack) {
+      let kept = 0;
+      for (const e of bodies) {
+        if (seen(lerp(e.prev.x, e.pos.x, a), lerp(e.prev.y, e.pos.y, a), e.radius)) bodies[kept++] = e;
+      }
+      bodies.length = kept;
+    }
+    if (heldParts.size === 0) bodies.sort((p, q) => over(p, now) - over(q, now) || lerp(p.prev.y, p.pos.y, a) - lerp(q.prev.y, q.pos.y, a) || p.id - q.id);
+    else {
+      // The same three keys, a held part's two last being its boss's: his height, and his id before his own.
+      const heightOf = (e: Enemy): number => {
+        const by = heldParts.get(e.id) ?? e;
+        return lerp(by.prev.y, by.pos.y, a);
+      };
+      bodies.sort((p, q) => {
+        const bp = heldParts.get(p.id);
+        const bq = heldParts.get(q.id);
+        return over(p, now) - over(q, now) || heightOf(p) - heightOf(q) || (bp ?? p).id - (bq ?? q).id || (bp ? 0 : 1) - (bq ? 0 : 1) || p.id - q.id;
+      });
+    }
     let figuresLaid = 0;
     const strength = figuresCount > 0 ? figureStrength() : 0;
     const layFigure = (f: { x: number; y: number; r: number; look: string; facing: 1 | -1; form: EnemyForm }): void => {
@@ -6201,7 +6216,7 @@ export class SceneModel {
       while (ofLaid < ofBody.length && (ofBody[ofLaid]!.level < level || (ofBody[ofLaid]!.level === level && ofBody[ofLaid]!.y < height))) layOf(ofBody[ofLaid++]!);
       layUpTo(level !== 0, height);
       const copy = copies?.get(e.id);
-      if (!seen(x, y, e.radius) && !(copy && seen(copy.x, copy.y, e.radius))) continue;
+      if (!visiblePack && !seen(x, y, e.radius) && !(copy && seen(copy.x, copy.y, e.radius))) continue;
       // His status marks that lie on the ground under him (kinds.ts, STATUS_UNDER; the lead's order of Dec 5,
       // 2026, 9:03 AM MT, (1)): listed right BEFORE him, as many as the facts he carries of them; each is
       // filled below, when his flags and his facing are known.
@@ -6707,7 +6722,7 @@ export class SceneModel {
       if (!hasBar(e) || barAtTopShows(state, e.id)) continue;
       const x = lerp(e.prev.x, e.pos.x, a);
       const y = lerp(e.prev.y, e.pos.y, a);
-      if (!seen(x, y, e.radius)) continue;
+      if (!visiblePack && !seen(x, y, e.radius)) continue;
       const look = bodyLook(e.body).id;
       // HOW HIGH (the lead's ruling of Dec 6, 2026, 12:57 AM MT, point 3; healthLift): at its rest the mark is
       // its own gap over the highest he is drawn as he walks and stands, and it HOLDS STILL there while he
@@ -6781,7 +6796,7 @@ export class SceneModel {
       if (lookFor('status', row, e.form) === null) continue;
       const x = lerp(e.prev.x, e.pos.x, a);
       const y = lerp(e.prev.y, e.pos.y, a);
-      if (!seen(x, y, e.radius)) continue;
+      if (!visiblePack && !seen(x, y, e.radius)) continue;
       const top = this.markTops.get(e.id) ?? bodyRestTop(bodyLook(e.body).id, e.form, e.radius);
       const it = this.item('status', e.id, x, y - top, e.radius);
       it.look = row;
