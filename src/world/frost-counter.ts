@@ -60,14 +60,9 @@ export function frostCounter(state: State, sink: WorldSink): void {
   }
 }
 
-/** A dark iron casing with a split, faceted frost core. Only the mine has
- * projecting teeth. The rolling ball turns by travel, not the frame clock. */
-function sphere(s: WorldSink, x: number, y: number, r: number, a: number, mine: boolean): void {
+/** A dark iron casing with a split, faceted frost core. */
+function sphere(s: WorldSink, x: number, y: number, r: number, a: number): void {
   const ice = iceBlock();
-  if (mine) for (let i = 0; i < 8; i++) {
-    const dir = i*turn/8;
-    shard(s, x + Math.cos(dir)*r, y + Math.sin(dir)*r, dir, r*.87, 1);
-  }
   s.add('disc', x, y, r, r, 0, ice.darkRgb, 1);
   s.add('disc', x, y, r*.88, r*.88, 0, iron, 1);
   s.add('disc', x, y, r*.76, r*.76, 0, ice.rgb, 1);
@@ -91,13 +86,31 @@ const slices = [
 ] as const;
 function bowl(s: WorldSink & Pick<PictureSink, 'part'>, x: number, y: number, r: number, a: number): void {
   const frame = frameInfo(ball);
-  if (!s.part || frame?.w !== 255 || frame.h !== 320) return sphere(s, x, y, r, a, false);
+  if (!s.part || frame?.w !== 255 || frame.h !== 320) return sphere(s, x, y, r, a);
   s.add('disc', x, y, r, r, 0, iceBlock().darkRgb, 1);
   const k = r / 13;
   for (const [left, top, right, bottom] of slices) {
     s.part(ball, x, y, frame.w*k, frame.h*k, a, 0xffffff, 1, 45.5/frame.w, 152.5/frame.h, false,
       x + (left-45.5)*k, y + (top-152.5)*k, x + (right-45.5)*k, y + (bottom-152.5)*k);
   }
+}
+
+// Bo3: arm the Mortarman's own frost ball with eight outward points.
+// The pane runs from bottom left to top right; bury its root in the
+// casing. The outer tip stays within the old tooth's reach (1.435r).
+function rimeMine(s: WorldSink, x: number, y: number, r: number): void {
+  const pane = frameInfo('body-ice/pane-1');
+  for (let i = 0; i < 8; i++) {
+    const a = i*turn/8;
+    const px = x + Math.cos(a)*r, py = y + Math.sin(a)*r;
+    if (!pane) shard(s, px, py, a, r*.87, 1);
+    else {
+      const k = r*.87 / Math.hypot(pane.w, pane.h);
+      s.picture('body-ice/pane-1', px, py, pane.w*k, pane.h*k,
+        a + Math.atan2(pane.h, pane.w), 0xffffff, 1, .5, .5);
+    }
+  }
+  bowl(s, x, y, r, 0);
 }
 
 // The bore sits forward of the feet, low when planted and raised on recoil.
@@ -170,7 +183,7 @@ export function frostBomb(state: State, it: Bomb, sink: WorldSink): boolean {
   } else if (it.look === 'keg_lob' && it.form !== 'shadow') {
     const from = muzzle(it.x2, it.y2, it.value || (x < it.x2 ? -1 : 1), true);
     const at = kegLobAt({ id: it.id, from, to: { x, y }, ringL: size, share: it.t });
-    sphere(sink, at.x, at.y, size*.22*at.scale, still ? 0 : at.rot, false);
+    sphere(sink, at.x, at.y, size*.22*at.scale, still ? 0 : at.rot);
   } else if (it.look === 'keg_roll' && size > 0) {
     // The scene supplies the leading point and the half-width of the lane.
     const cx = x - Math.cos(angle)*size, cy = y - Math.sin(angle)*size;
@@ -179,7 +192,7 @@ export function frostBomb(state: State, it: Bomb, sink: WorldSink): boolean {
   } else if (it.look === 'keg_set') {
     const r = size*.21;
     sink.add('disc', x, y, r*1.3, r*.58, 0, 0x101112, .45);
-    sphere(sink, x, y - r*.58, r, 0, true);
+    rimeMine(sink, x, y - r*.58, r);
   } else if (it.look === 'keg_blast') {
     // Bo1's shared burst outlives the next throw. Follow the shell's own
     // hit instead, even when two lobs lock the same point. Once spent,
