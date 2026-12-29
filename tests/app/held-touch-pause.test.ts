@@ -57,19 +57,20 @@ afterEach(() => {
   sink.shown = sink.rendered = null;
 });
 
-async function ride(withRevive = false, initialPad: 'denied' | null = null) {
+async function title(withRevive = false, initialPad: 'denied' | null | 0 = null) {
   expect(COMMITTED_FAULTS).toEqual([]);
+  let confirm = false;
   let axis: number | null | 'denied' = initialPad;
   vi.stubGlobal('navigator', { userAgent: '', getGamepads: () => {
     if (axis === 'denied') throw new DOMException('Gamepad access denied', 'SecurityError');
     return axis === null ? [] : [
       { connected: true, id: 'standard', index: 0, mapping: 'standard', axes: [axis, 0, 0, 0],
-        buttons: Array.from({ length: 17 }, () => ({ pressed: false, value: 0 })) },
+        buttons: Array.from({ length: 17 }, (_, i) => ({ pressed: i === 0 && confirm, value: Number(i === 0 && confirm) })) },
     ];
   } });
   const { createAppGame } = await import('../../src/app/game');
   const win = Object.assign(new EventTarget(), { innerWidth: 1920, innerHeight: 1080, devicePixelRatio: 1,
-    matchMedia: () => Object.assign(new EventTarget(), { matches: false }) });
+    matchMedia: (q: string) => Object.assign(new EventTarget(), { matches: initialPad === 0 && q === '(pointer: fine)' }) });
   const doc = Object.assign(new EventTarget(), { hidden: false, visibilityState: 'visible',
     documentElement: new EventTarget(), body: { appendChild() {} }, createElement: () => ({ style: {}, remove() {} }) });
   const canvas = Object.assign(new EventTarget(), { width: 1920, height: 1080, style: {}, clientWidth: 1920,
@@ -98,6 +99,44 @@ async function ride(withRevive = false, initialPad: 'denied' | null = null) {
   await game.draw();
   frame();
   expect(game.screen().id).toBe('title');
+  return { game, c, frame, saves, key, press, win, canvas,
+    hold: (down: boolean) => { confirm = down; frame(); },
+    pad: (x: number | null) => { axis = x; frame(); } };
+}
+
+it('controller-only Start held through the lesson cannot pick until a fresh Confirm release', async () => {
+  const { game, c, frame, saves, hold, pad } = await title(false, 0);
+  try {
+    hold(true);
+    for (let i = 0; i < handLimit() && c.ui().handMoment?.name !== 'rest'; i++) {
+      if (c.asking() || game.world().entering) await game.draw();
+      frame();
+    }
+    await saves.retry();
+    await game.draw();
+    for (let i = 0; i < 25; i++) frame();
+    expect(c.ui().handMoment?.name).toBe('rest');
+    expect(c.ui().lesson?.device).toBe('controller');
+    expect(c.state()!.stats.cards).toBe(0);
+    hold(false);
+    frame();
+    expect(c.ui().handMoment?.name).toBe('rest');
+    hold(true);
+    frame();
+    expect(c.ui().handMoment?.name).toBe('rest');
+    expect(c.state()!.stats.cards).toBe(0);
+    hold(false);
+    for (let i = 0; i < handLimit() && !LIVE_SCREENS.includes(game.screen().id); i++) frame();
+    expect(c.state()!.stats.cards).toBe(1);
+    expect(game.screen().id).toBe('hud');
+    pad(-1);
+    frame();
+    expect(c.state()!.rider.steer.x).toBeLessThan(0);
+  } finally { game.destroy(); }
+});
+
+async function ride(withRevive = false, initialPad: 'denied' | null = null) {
+  const { game, c, frame, saves, key, press, win, canvas, pad } = await title(withRevive, initialPad);
   press('Enter');
   expect(c.asking() || c.state() !== null).toBe(true);
   frame();
@@ -152,7 +191,7 @@ async function ride(withRevive = false, initialPad: 'denied' | null = null) {
   expect(current().x).toBeGreaterThan(0);
   expect(log().at(-1)).toEqual(current());
   return { game, c, live, frame, key, press, tap, finger, move, lift, log, current, zero, lean, dead,
-    pad: (x: number | null) => { axis = x; frame(); } };
+    pad };
 }
 
 it.each(['card:0', 'run.chest.not_now'])('interrupted recipe choice: %s waits for restoration and returns both thumbs', async action => {
