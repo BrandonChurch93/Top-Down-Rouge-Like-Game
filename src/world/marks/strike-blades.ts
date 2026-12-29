@@ -1,10 +1,13 @@
 import type { WorldItem, WorldSink } from '../../contracts/world';
+import type { PictureSink } from '../../scenes/level/table';
+import { frameInfo } from '../sheets/pack';
+import { cutting } from './hole';
 import type { PaintNumbers } from './numbers';
 import type { Widths } from './paint';
 import type { Card } from './shapes';
 
 /** R3. The signed half-vector already faces the advancing end of each row. */
-export function bladesStrike(it: WorldItem, card: Card, sink: WorldSink, n: PaintNumbers, w: Widths): void {
+export function bladesStrike(it: WorldItem, card: Card, sink: WorldSink & Pick<PictureSink, 'part'>, n: PaintNumbers, w: Widths): void {
   if (!it.lordMark || it.kind !== 'hazard' || it.card !== 'R3' || it.form !== 'live'
     || it.seen === 'spent' || card.kind !== 'lane' || !it.liveBox) return;
   const { x, y, hx, hy, w: width } = it.liveBox;
@@ -21,6 +24,8 @@ export function bladesStrike(it: WorldItem, card: Card, sink: WorldSink, n: Pain
   if (!(span > w.surround && pitch > w.surround * 2 && Number.isFinite(span + pitch))) return;
   const u = hx / half, v = hy / half, turn = Math.atan2(hy, hx);
   const rider = sink.riderBox?.();
+  const blade = 'field-la8/enemy_la8_the_dawn_archon';
+  const art = sink.part && frameInfo(blade);
   for (let row = -1; row <= 1; row++) {
     const length = span * (row === 0 ? 1 : 0.82);
     const breadth = Math.min(pitch * 0.8, length * 0.62);
@@ -31,6 +36,15 @@ export function bladesStrike(it: WorldItem, card: Card, sink: WorldSink, n: Pain
       const rx = (Math.abs(u) * length + Math.abs(v) * breadth) / 2;
       const ry = (Math.abs(v) * length + Math.abs(u) * breadth) / 2;
       if (cx + rx >= rider.x0 && cx - rx <= rider.x1 && cy + ry >= rider.y0 && cy - ry <= rider.y1) continue;
+    }
+    // The Archon's pale blade and gilt socket stand clear of the folded
+    // wing at (163,0)..(189,90). Clip before turning the point down-lane.
+    // At a cut edge keep the shape version that can be trimmed to the rim.
+    if (sink.part && art && !cutting(sink, cx, cy, Math.hypot(length, breadth) / 2)) {
+      sink.part(blade, cx, cy, art.w * breadth / 26, art.h * length / 90,
+        turn + Math.PI / 2, 0xffffff, 1, 176 / art.w, 45 / art.h, false,
+        cx - breadth / 2, cy - length / 2, cx + breadth / 2, cy + length / 2);
+      continue;
     }
     // Highdawn marble with a cool bevel and a narrow brass band at the heel.
     const lay = (shape: 'box' | 'tri', along: number, side: number, l: number, b: number, ink: number) =>
