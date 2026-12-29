@@ -218,8 +218,10 @@ function makeRecipe(build: Build, now: Tick, recipe: Recipe): SimEventBody[] {
     const rings = pyre.own['rings'];
     if (Array.isArray(rings) && rings.length) own['pendingPyre'] = { form: pyre.form, rings };
     const horn = carried(build, 'frost_horn')!;
-    const { startAt, gust } = horn.own;
-    if (typeof startAt === 'number' && Array.isArray(gust)) own['pendingHorn'] = { form: horn.form, startAt, gust };
+    const { startAt, gust, gustCast } = horn.own;
+    if (typeof startAt === 'number' && Array.isArray(gust)) {
+      own['pendingHorn'] = { form: horn.form, startAt, gust, ...(gustCast ? { gustCast } : {}) };
+    }
   } else if (ready.into === 'stormward_snares') {
     const iron = carried(build, 'iron_snares')!;
     const snares = iron.own['snares'];
