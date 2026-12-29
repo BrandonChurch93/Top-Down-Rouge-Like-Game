@@ -4039,8 +4039,11 @@ export class SceneModel {
         if (it.what === 'cluster' && barriers) {
           let count = 0;
           for (const b of barriers) {
-            if (b.what === 'cluster' && b.shape.x === sh.x && b.shape.y === sh.y &&
-                b.shape.r === sh.r && passesRider(b)) count++;
+            if (b.what !== 'cluster' || b.shape.r !== sh.r || !passesRider(b)) continue;
+            // A short nudge between throws offsets the art without separating the
+            // cores. Share the fade while each footprint covers the other's centre.
+            const dx = b.shape.x - sh.x, dy = b.shape.y - sh.y;
+            if (dx * dx + dy * dy <= sh.r * sh.r) count++;
           }
           if (count > 1) it.passingClusters = count;
         }
