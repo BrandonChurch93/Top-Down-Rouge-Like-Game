@@ -49,9 +49,9 @@ export class PointerVoice {
   /** The last reach from the knight told in this ride (rule 5). */
   private told: { x: number; y: number } | null = null;
 
-  /** A ride begins: silent, nothing held of the ride before. */
-  begin(): void {
-    this.awake = false;
+  /** Only a keyboard Restart may keep an already active pointer, never its old direction. */
+  begin(keepActive = false): void {
+    this.awake = keepActive && this.awake;
     this.from = null;
     this.resumed = false;
     this.padWas = false;
