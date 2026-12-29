@@ -4835,8 +4835,12 @@ export class SceneModel {
     it.spillLand = it.swingLand = it.contactLand = it.crestLand = undefined;
     it.quakeStar = undefined;
     it.glacierEdge = undefined;
-    it.rushLand = it.pounceAngle = it.liveCapsule = undefined;
-    if (!it.lordMark) it.liveBox = undefined;
+    // The shortened bite's rims need the same growing box as its fill.
+    // rush() rejects line items, so neither rim repeats the teeth.
+    if (!(it.rushLand === 'LA6' && it.card === 'G2' && it.liveBox)) {
+      it.rushLand = it.pounceAngle = it.liveCapsule = undefined;
+      if (!it.lordMark) it.liveBox = undefined;
+    }
     // The walls of a walled map that cut the line (lineCutOf): on this listing alone.
     // The locked ring's fence stands on it as on the first (hazard), beside the boxes where both cut.
     if (walled && this.lineWallCut) {
@@ -5936,7 +5940,8 @@ export class SceneModel {
           const front = lungeFront(fight, h);
           if (front?.kind === 'box') {
             it.liveBox = front;
-            if (this.landCode === 'LA3' && (h.attack === 'Giant Cut-in' || h.attack === 'Pounce Chain')) {
+            if ((this.landCode === 'LA3' && (h.attack === 'Giant Cut-in' || h.attack === 'Pounce Chain')) ||
+                (this.landCode === 'LA6' && h.attack === 'Pounce Chain')) {
               it.rushLand = this.landCode;
             }
           }
