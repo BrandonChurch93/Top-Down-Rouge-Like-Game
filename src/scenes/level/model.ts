@@ -142,6 +142,7 @@ import { heraldStilts, HERALD_STILTS } from '../../world/herald-stilts';
 import { boxInOwn, ICE_SPIKE_BOX_IN_KEY } from '../../sim/boss/bombardier-la5';
 import { TRAMPLE_KEY } from '../../sim/boss/bombardier-la7';
 import { bombardierOwn } from '../../sim/boss/bombardier';
+import { CHAIN_BLAST, CHAIN_BLAST_KEY, chainOwn } from '../../sim/boss/bombardier-la4';
 import { FALSE_MOORINGS } from '../../sim/boss/bombardier-la3';
 import { coming as marksComing, comingTopL } from '../../world/marks/paint';
 import { aimAt, hatchetGrip, muzzleAt } from '../../world/rider/index';
@@ -8572,7 +8573,15 @@ export class SceneModel {
       it.card = 'Lingering Bile, LA3 Flanker, Skirmisher and Sapper';
     }
     if (h.card === CINDER_FALL) it.cinderTop = this.camera.y - this.camera.h / 2;
-    if (h.attack === 'Chain Blast') it.state = 'cinderBurst';
+    if (h.attack === CHAIN_BLAST) {
+      it.state = 'cinderBurst';
+      // A kill removes the helper, not the armed ring. Leave its hot
+      // core at the locked centre until the burst or a real cancellation.
+      if (h.phase === 'tell' && this.fightNow?.own[CHAIN_BLAST_KEY]) {
+        const husk = chainOwn(this.fightNow).husks.find(k => k.hazard === h.id);
+        if (husk && !enemies.some(e => e.id === husk.id && !e.gone)) it.state = 'cinderCore';
+      }
+    }
     // R8 chooses at lock, not from the rider's position later in the tell.
     if (h.card === 'R8' && s.kind === 'sector' && h.own['dotted'] === true) it.lingeringSector = true;
     if (h.card === 'R6' && h.strikeBeat === 2 && h.phase === 'tell') it.firstLightPreview = printed?.preview === true;
