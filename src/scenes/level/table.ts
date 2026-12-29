@@ -137,9 +137,10 @@ export interface PictureSink extends PartSink {
    * `cutFoot`: the picture's own twelfth number (src/contracts/world.ts, WorldSink.picture), handed on with each
    * of its pieces: of the box only what lies over the cut is laid. Absent or 0: the box whole.
    * The optional bend is the whole frame's too: clip before bending, never move the seat
-   * or restart the displacement at a piece's edge.
+   * or restart the displacement at a piece's edge. For an unfooted silhouette,
+   * flat uses the frame's alpha alone, like shapeOf, inside the same crop.
    */
-  part?(frame: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number, ax: number | undefined, ay: number | undefined, add: boolean, x0: number, y0: number, x1: number, y1: number, cutFoot?: number, bend?: PictureBend): void;
+  part?(frame: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number, ax: number | undefined, ay: number | undefined, add: boolean, x0: number, y0: number, x1: number, y1: number, cutFoot?: number, bend?: PictureBend, flat?: boolean): void;
   /**
    * A frame's SHAPE in one colour, made at the draw (the lead's order of Dec 4, 2026, 1:21 PM MT, the flash of
    * a struck body made at the draw; flat-picture.ts): the frame's own alpha in the colour `rgb` at the

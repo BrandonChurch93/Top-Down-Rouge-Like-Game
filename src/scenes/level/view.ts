@@ -504,9 +504,9 @@ export class LevelView implements LevelScene {
     shapeOf: (frame, x, y, sx, sy, rot, rgb, alpha, ax, ay, add = false, bend) => this.picture(frame, x, y, sx, sy, rot, rgb, alpha, ax, ay, add, true, bend),
     // A piece of a picture that is cut at its foot (table.ts, layCut hands the picture's `cutFoot` on): of the
     // box only what lies over the cut.
-    part: (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, x0, y0, x1, y1, cutFoot, bend) => {
+    part: (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, x0, y0, x1, y1, cutFoot, bend, flat) => {
       if (cutFoot !== undefined && cutFoot > 0) this.cutFootOf(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, cutFoot, bend, x0, y0, x1, y1);
-      else this.piece(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, x0, y0, x1, y1, bend);
+      else this.piece(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, x0, y0, x1, y1, bend, flat);
     },
     // Of the list that is being laid (kit/REQUESTS.md R50; in-mark.ts).
     inMark: (x, y) => inMark(this.laying, x, y, this.shotClear),
@@ -603,11 +603,11 @@ export class LevelView implements LevelScene {
       s.shapeOf(frame, x, y, sx, sy, rot, litColour(rgb, this.litMore), alpha, ax, ay, true, bend);
       this.unhush(held);
     };
-    sink.part = (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, x0, y0, x1, y1, cutFoot, bend) => {
-      s.part(frame, x, y, sx, sy, rot, of(tint), alpha, ax, ay, add, x0, y0, x1, y1, cutFoot, bend);
+    sink.part = (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, x0, y0, x1, y1, cutFoot, bend, flat) => {
+      s.part(frame, x, y, sx, sy, rot, of(tint), alpha, ax, ay, add, x0, y0, x1, y1, cutFoot, bend, flat);
       if (!again(add)) return;
       const held = this.hush();
-      s.part(frame, x, y, sx, sy, rot, litColour(tint, this.litMore), alpha, ax, ay, true, x0, y0, x1, y1, cutFoot, bend);
+      s.part(frame, x, y, sx, sy, rot, litColour(tint, this.litMore), alpha, ax, ay, true, x0, y0, x1, y1, cutFoot, bend, flat);
       this.unhush(held);
     };
     this.litSinkMade = sink;
