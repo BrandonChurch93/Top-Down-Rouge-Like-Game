@@ -445,6 +445,8 @@ export interface Core {
   shut(control: string): boolean;
   /** How the save stands (its own word; none without a save): what `shut` answers by, so a screen is composed again when it changes. */
   saveStands(): string | null;
+  /** An explicit Save and Leave checkpoint is still outstanding, even if navigation was cancelled. */
+  leavePending(): boolean;
   /**
    * The banner that stands here (`banner`) is the storage's in its CHANGED STATE (exact rules l.131, H7; the
    * lead's ruling sb47 of Dec 11, 2026, the keeper's rows O2851 with O2978): a Retry found the stored profile
@@ -900,6 +902,7 @@ export function createCore(options: CoreOptions): Core {
    */
   type Departure = { saved: boolean | null; cancelAt: number };
   let parting: Departure | null = null;
+  let lastDeparture: Departure | null = null;
   /** The ride on hand was taken up from the save (Resume): it holds no record of the inputs before, and gives no replay file. */
   let takenUp = false;
   /** The ride the save offers as the screens tell it, with the save's mark it was read at (`toldRun`). */
@@ -1831,6 +1834,8 @@ export function createCore(options: CoreOptions): Core {
     if (saves === null || sim === null || !leaveSaves()) return 'none';
     const asked: Departure = { saved: null, cancelAt: performance.now() + LEAVE_CANCEL_AFTER_MS };
     parting = asked;
+    // The save queue answers in order. Cancel detaches the screen, not the last requested write.
+    lastDeparture = asked;
     void saves.checkpoint(sim.saved(), PAUSED).then((answer) => { asked.saved = answer.saved; }, () => { asked.saved = false; });
     return 'screen';
   }
@@ -4704,6 +4709,7 @@ export function createCore(options: CoreOptions): Core {
     riseOwed: () => !playback && riseTaken !== null && held[0] === riseTaken,
     shut: (control) => shut(control),
     saveStands: () => (saves === null ? null : saves.status()),
+    leavePending: () => lastDeparture?.saved === null,
     saveChanged: () => bannerHere() !== undefined && changedNow(),
     banner: () => bannerHere() ?? null,
     bindings: () => handed(),

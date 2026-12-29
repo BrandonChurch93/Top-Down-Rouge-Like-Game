@@ -2929,10 +2929,12 @@ export class SceneModel {
             pose.lanceAngle = Math.atan2(lane.y1 - lane.y0, lane.x1 - lane.x0);
             this.riderMotion(pose, state);
             const key = frameInfo('rider/knight');
-            const grip = (key && lanceGrip(pose, { now }, key)) || hatchetGrip(pose, now);
-            // At zero interpolation the knight is at prev, but the capsule starts at pos.
+            fanGrip = (key && lanceGrip(pose, { now }, key)) || hatchetGrip(pose, now) || fanGrip;
+          }
+          if (fanGrip) {
+            // Both mounted gloves release at prev, while the capsule starts at pos.
             const { prev, pos } = state.rider;
-            if (grip) fanGrip = { x: grip.x + prev.x - pos.x, y: grip.y + prev.y - pos.y };
+            fanGrip = { x: fanGrip.x + prev.x - pos.x, y: fanGrip.y + prev.y - pos.y };
           }
         }
         if (fanGrip) it.hatchetGrip = fanGrip;

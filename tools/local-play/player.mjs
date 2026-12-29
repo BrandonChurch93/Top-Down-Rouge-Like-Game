@@ -9,11 +9,11 @@ let game, saves;
 // Best effort only: embedded browsers can suppress the native dialog. The
 // in-game storage warning, export and update confirmation stay independent.
 function protectProgress(event) {
-  // A confirmed purchase can still be waiting behind a browser lock reply
-  // while storage is healthy. Don't prompt for routine ride checkpoints.
+  // Explicit saves and purchases may still be in flight while storage is healthy.
+  // Don't prompt for routine ride checkpoints or a completed Save and Leave.
   const status = saves.status();
   const atRisk = status === 'cannotSave' ? saves.hasRun() || saves.hasPendingWrites()
-    : status === 'saved' && saves.hasPendingWrites('campaign');
+    : status === 'saved' && (saves.hasPendingWrites('campaign') || game?.core.leavePending());
   if (!atRisk && saves.temporaryExport() === null) return;
   event.preventDefault();
   event.returnValue = true;
