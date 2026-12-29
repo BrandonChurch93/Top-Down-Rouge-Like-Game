@@ -256,6 +256,20 @@ export function bigPainter(body: BigBody, frames: FrameBook, moment: (item: Worl
         sink.add('diamond', gx, gy, grain, grain * 1.65, 0, i < 3 ? 0xf4ae7b : 0xffd5ac, fade);
       }
     }
+    if (body.id === 'enemy_la5_giant_snow_stalker' && pose.clip === 'cutin-tell') {
+      // The three trimmed jaws close as the chest drops. Send the breath
+      // down the locked lane even when the two-facing wolf aims up or down.
+      const [lip, row] = pose.frame === 'cutin-tell-1' ? [170 / 180, 69 / 94]
+        : pose.frame === 'cutin-tell-2' ? [178 / 190, 62 / 97] : [164 / 174, 67 / 96];
+      const dx = (lip - f.ax) * f.wL * scale * side, dy = (row - f.ay) * f.hL * scale * tall;
+      const mx = x + dx * Math.cos(rot) - dy * Math.sin(rot);
+      const my = y + dx * Math.sin(rot) + dy * Math.cos(rot);
+      const from = at.stateSince ?? now;
+      const t = Math.max(0, Math.min(1, (now - from) / Math.max(1, (at.until ?? now) - from)));
+      const length = scale * (.21 + .51 * t);
+      sink.picture('fx-steel/puff-2', mx, my, length, length * .43, item.angle,
+        0xb3ecff, own * (.48 + .32 * t), .08, .5, true);
+    }
     if (wheel) wheelEye(item, sink, pose.frame, f, scale, tall, rot, own, at.open);
     // The hit, as the bodies' painter lays it (src/world/bodies/plan.ts, hitLookOf, reducedHitTint): the key's whole
     // shape in the pulse's colour (./plan.ts, hitPulseRgb: the data's `HitFlash_rgb`, addendum 047, typed nowhere
