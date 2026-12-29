@@ -257,9 +257,12 @@ export function bossBodyCues(it: DrawItem, state: State, fight: BossFight, e: En
     // The second perch is vulnerable even while the six quills are winding up.
     // Follow their locked fan, not the rider crossing the Owl's facing line.
     if (role.phase === 'beat' && beat?.name === BARE_WING_VOLLEY &&
-        (beat.part === 'tell' || beat.part === 'strike' || beat.part === 'recovery')) {
-      it.card = BARE_WING_VOLLEY;
-      it.state = beat.part;
+        (beat.part === 'tell' || beat.part === 'strike' || beat.part === 'recovery' ||
+          (beat.part === 'stand' && fight.open))) {
+      // A counter can replace recovery after the body act was stamped.
+      // Take the won opening's clock immediately, without replaying release.
+      it.card = beat.part === 'stand' ? '' : BARE_WING_VOLLEY;
+      it.state = beat.part === 'stand' ? 'wingStagger' : beat.part;
       it.stateSince = role.from;
       it.until = role.until;
       const owl = volleyOwn(fight);

@@ -3,10 +3,67 @@ import { expect, it } from 'vitest';
 import { SceneModel } from '../../src/scenes/level/model';
 import { layItem } from '../../src/scenes/level/table';
 import { skylordOwn } from '../../src/sim/boss/skylord';
-import { BARE_WING_VOLLEY } from '../../src/sim/boss/skylord-la2';
+import { BARE_WING_VOLLEY, volleyOwn } from '../../src/sim/boss/skylord-la2';
+import { vulnerableLA2 } from '../../src/world/bodies/vulnerable-la2';
+import { bareWing } from '../../src/world/bare-wing';
 import { hold, drop, type PackJson } from '../../src/world/sheets/pack';
 import { recorder } from '../scenes/level/run';
 import { made, step } from '../sim/weapons/made_loop';
+
+it('hands the last stripped-wing counter to a grounded stagger on the hit tick', () => {
+  const run = made('LA2.4', null);
+  const { state, ctx } = run.sim;
+  const model = new SceneModel();
+  state.due.bossWarning = ctx.data.level('LA2.4').fights.findIndex(f => f.card.includes('Hollowmoon Owl'));
+  run.modules.boss.warning(state, ctx);
+  for (let i = 0; i < ctx.ticks(60); i++) {
+    const events = step(run);
+    model.tick(state, events);
+    const fight = state.boss;
+    if (fight?.stage !== 'fight') continue;
+    const own = skylordOwn(fight);
+    if (own.inter?.name !== BARE_WING_VOLLEY || own.inter.part !== 'recovery') continue;
+    const tick = state.clock.tick;
+    if (tick !== own.until - 1) continue;
+    const current = () => model.list(state, .5).find(r => r.kind === 'enemy' && r.id === fight.enemyId)!;
+    const body = current();
+    const owl = volleyOwn(fight);
+    const marker = () => {
+      const rec = recorder();
+      bareWing(current(), fight, { ...rec.sink, now: tick });
+      return rec.parts.find(p => p.shape === 'sector')?.rot;
+    };
+    const wing = marker()!;
+    expect(wing).toBeCloseTo(owl.face + body.arc);
+    expect(Math.abs(body.arc)).toBeCloseTo(Math.PI / 2);
+    const hit = (side: number) => run.modules.enemies.damage(state, ctx, {
+      enemyId: body.id, amount: 1, weapon: state.meta.start.loadout.starter, crit: false, kind: 'direct',
+      from: { x: body.x + side * Math.cos(wing), y: body.y + side * Math.sin(wing) },
+    });
+    hit(-1);
+    expect(fight.open).toBe(false);
+    expect(marker()).toBe(wing);
+    hit(1);
+    expect(marker()).toBeUndefined();
+    const end = tick + ctx.ticks(ctx.data.number('owl.feather.open_s'));
+    expect(fight.openUntil).toBe(end);
+    expect(current()).toMatchObject({ state: 'wingStagger', stateSince: tick, until: end, arc: 0, angle: owl.face });
+    while (state.clock.tick < end) {
+      expect(fight.open).toBe(true);
+      if (state.clock.tick === tick + 20) {
+        hit(1);
+        expect(fight.openUntil).toBe(end);
+        const pose = vulnerableLA2(current(), { ...recorder().sink, now: state.clock.tick },
+          'field-la2/enemy_la2_hollowmoon_owl_open', 0, 0, 320, 223, 0);
+        expect(pose?.dy).toBeGreaterThan(0);
+      }
+      model.tick(state, step(run));
+    }
+    expect(current().state).not.toBe('wingStagger');
+    return;
+  }
+  throw new Error('No volley recovery');
+});
 
 it.each(['approach', 'intercept', 'kill'])('draws the dive and sweeps the six perch quills: %s', route => {
   const run = made('LA2.4', null);

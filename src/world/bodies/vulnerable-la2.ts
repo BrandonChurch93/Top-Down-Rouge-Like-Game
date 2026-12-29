@@ -46,6 +46,13 @@ export function vulnerableLA2(item: WorldItem, sink: WorldSink, key: string, _x:
   const breath = hold*Math.sin(4*Math.PI*t);
   let from: number, to: number, lean: number, drop: number;
   switch (look) {
+    case 'enemy_la2_hollowmoon_owl':
+      if (state !== 'wingStagger') return;
+      // Sink the eyes and high wing together, leaving both talons on the log.
+      from = 31/223; to = 85/223;
+      lean = -.035*hold;
+      drop = .124*hold + .018*breath;
+      break;
     case 'enemy_la2_hollow_sentinel':
       // Sockets sag over the split ember; leave the broad root fingers down.
       from = 52/260; to = 131/260;
