@@ -7,7 +7,7 @@
 // count, Duration, Projectile speed and pierce do nothing; a crit rolls for each foe on each pass.
 import { cos, sin } from '../../core/math';
 import { CLOCKWISE, shapeBox } from '../contract/index';
-import type { Json, JsonObject, Tick, Vec } from '../contract/index';
+import type { Json, JsonObject, Slot, Tick, Vec } from '../contract/index';
 import { animScale, beat, cycle, facingAngle, foes, hit, inSector, num, ownList, periodS, row, rowFlag, show, strikeProps, TURN } from './frame';
 import type { Body, Fire, WeaponDef } from './frame';
 import { sized } from './shapes';
@@ -18,6 +18,10 @@ interface Sweep extends JsonObject {
   from: Tick; ticks: number;
   /** The tick the cast began: the first tick of its wind-up, for its tell. */
   cast: Tick;
+  /** The tell, moving strip and hit all belong to this cast, even after a fusion. */
+  form: Slot['form'];
+  length: number; half: number;
+  damage: number; gain: number; smite: boolean;
   /** The angle the first beam appeared on (the facing then), and the turn already made, in whole ticks. */
   angle: number; turned: number;
   /** The bodies each beam has hit on this pass, a list a beam. */
@@ -49,37 +53,38 @@ function tick(f: Fire): void {
     // wind-up and the sweep are scaled by period / sweep only when the period is shorter than the sweep. To undo: the second word handed to `animScale`.
     const sweepS = row(f, 'sweep_s');
     const scale = animScale(periodS(f, cooldown), sweepS);
+    const authored = row(f, 'length_L');
     sweeps.push({
       from: f.now + f.ctx.ticks(num('w_ray_windup_s') * scale), ticks: f.ctx.ticks(sweepS * scale), cast: f.now, angle: 0, turned: -1,
+      form: f.slot.form,
+      length: Math.min(sized(f, authored), Math.max(authored, num('w_ray_length_cap_L'))),
+      half: sized(f, num('w_ray_width_L')) / 2,
+      damage: row(f, 'damage'), gain: f.d.damageMult, smite: rowFlag(f, 'smite'),
       taken: Array.from({ length: row(f, 'beams') }, () => []),
     });
   }
-  advance(f, sweeps, f);
+  advance(f, sweeps);
 }
 
 /** Cathedral owns the slot, but only the original Ray row and per-pass hit lists finish this cast. */
 export function finishRay(f: Fire): void {
-  const pending = f.own['pendingRay'] as (JsonObject & { form: 'base' | 'evolved'; rank: number; sweeps: Sweep[] }) | undefined;
+  const pending = f.own['pendingRay'] as (JsonObject & { form: 'base' | 'evolved'; sweeps: Sweep[] }) | undefined;
   if (!pending) return;
   const ray: Fire = {
     ...f, id: saintsRay.id, key: saintsRay.key, prefix: 'w', own: pending,
     sourceForm: pending.form, evolved: pending.form === 'evolved',
   };
-  // Keep the real slot for shapes and beats; only the settings reader needs the consumed slot's form.
-  advance(ray, pending.sweeps, { ...ray, slot: { ...f.slot, form: pending.form, rank: pending.rank } });
+  advance(ray, pending.sweeps);
   if (!pending.sweeps.length) delete f.own['pendingRay'];
 }
 
-function advance(f: Fire, sweeps: Sweep[], source: Fire): void {
-  const at = f.state.rider.pos;
-  // Area scales the width and the length; the length is held to the Ray's own cap (l.859), never below the
-  // row's own length.
-  const authored = row(source, 'length_L');
-  const length = Math.min(sized(f, authored), Math.max(authored, num('w_ray_length_cap_L')));
-  const half = sized(f, num('w_ray_width_L')) / 2;
-  const damage = row(source, 'damage');
-  const smite = rowFlag(source, 'smite');
+function advance(owner: Fire, sweeps: Sweep[]): void {
+  const at = owner.state.rider.pos;
+  const castOf = (s: Sweep): Fire => s.form === (owner.sourceForm ?? owner.slot.form) ? owner
+    : { ...owner, sourceForm: s.form, evolved: s.form === 'evolved' };
   for (const s of sweeps) {
+    const f = castOf(s);
+    const { length, half, damage, gain, smite } = s;
     if (f.now < s.from) {
       // THE TELL (the lead's ruling of Dec 6, 2026, 5:41 PM MT: "one show ... in the place and shape the strike
       // takes, from the first tick of the wind-up; where the place can still move in the wind-up the show goes
@@ -125,15 +130,15 @@ function advance(f: Fire, sweeps: Sweep[], source: Fire): void {
         taken.push(e.id);
         // PICK (BALANCE-weapons.md l.845, "sweep 50 %, field 50 %"; ENEMIES-behaviours.md l.163): for a guard
         // a beam's pass is a direct hit from the beam's root, the knight's place, as a cut's is; no pierce. To undo: the `from` of this `hit`.
-        hit(f, e, damage, { smite, from: at });
+        hit(f, e, damage, { gain, smite, from: at });
       }
     }
   }
   const kept = sweeps.filter((s) => s.turned < s.ticks);
   // The beat `end` (game-plan/SOUND.md l.326, "The full circle is done and the beam ends"); `last` is true
   // when no sweep of this weapon is open after it (contract 3, V8).
-  sweeps.filter((s) => s.turned >= s.ticks).forEach((_, i, ended) => beat(f, 'end', at, kept.length === 0 && i === ended.length - 1));
-  f.own['sweeps'] = kept as Json;
+  sweeps.filter((s) => s.turned >= s.ticks).forEach((s, i, ended) => beat(castOf(s), 'end', at, kept.length === 0 && i === ended.length - 1));
+  owner.own['sweeps'] = kept as Json;
 }
 
 export const saintsRay: WeaponDef = {
