@@ -132,6 +132,23 @@ export type PageTimer = (seconds: number, then: () => void) => () => void;
 
 const MS_PER_S = 1000;
 
+// Neither ifAvailable nor an ownership snapshot should wait for another
+// writer. Silence is a storage failure, not proof of contention or ownership.
+const LOCK_REPLY_MS = 5_000;
+function lockReply<T>(start: (inTime: () => boolean) => Promise<T>): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    let expired = false;
+    const alarm = setTimeout(() => {
+      expired = true;
+      reject(new Error('The browser did not answer the storage lock request.'));
+    }, LOCK_REPLY_MS);
+    const inTime = () => { clearTimeout(alarm); return !expired; };
+    try {
+      start(inTime).then(value => { if (inTime()) resolve(value); }, error => { if (inTime()) reject(error); });
+    } catch (error) { clearTimeout(alarm); reject(error); }
+  });
+}
+
 /** The browser's timer. */
 export const pageTimer: PageTimer = (seconds, then) => {
   const id = setTimeout(then, seconds * MS_PER_S);
@@ -143,6 +160,12 @@ export const pageTimer: PageTimer = (seconds, then) => {
  * the browser ends while that promise is open was taken by another page: the request then ends in a fault.
  */
 export function webClaim(locks: WebLocks, name: string, timer: PageTimer = pageTimer): WriterClaim {
+  // Bound only the grant, never the lifetime of a granted lock. The browser
+  // forbids a signal with ifAvailable; return a late grant unused instead.
+  const request: WebLocks['request'] = (key, options, grant) => options.ifAvailable
+    ? lockReply(inTime => locks.request(key, options, lock => inTime() ? grant(lock) : Promise.resolve()))
+    : locks.request(key, options, grant);
+  const snapshot = () => lockReply(() => locks.query!());
   /** The hold under way, by what lets it go; null while this page holds no claim. */
   let held: { letGo: () => void } | null = null;
   let stop: (() => void) | null = null;
@@ -158,16 +181,14 @@ export function webClaim(locks: WebLocks, name: string, timer: PageTimer = pageT
     const tryAt = (k: number): Promise<string> => {
       const mine = `${name}.page.${k}`;
       return new Promise<boolean>((answer, refuse) => {
-        locks
-          .request(mine, { ifAvailable: true }, (lock) => {
-            if (lock === null) {
-              answer(false);
-              return Promise.resolve();
-            }
-            answer(true);
-            return new Promise<void>(() => undefined);
-          })
-          .then(() => undefined, refuse);
+        request(mine, { ifAvailable: true }, (lock) => {
+          if (lock === null) {
+            answer(false);
+            return Promise.resolve();
+          }
+          answer(true);
+          return new Promise<void>(() => undefined);
+        }).then(() => undefined, refuse);
       }).then((got) => (got ? mine : tryAt(k + 1)));
     };
     if (self === null) {
@@ -197,10 +218,10 @@ export function webClaim(locks: WebLocks, name: string, timer: PageTimer = pageT
         answer(true);
       });
     };
-    let request: Promise<unknown>;
-    try { request = locks.request(name, options, grant); }
-    catch (error) { request = Promise.reject(error); }
-    request.catch((error: unknown) => {
+    let pending: Promise<unknown>;
+    try { pending = request(name, options, grant); }
+    catch (error) { pending = Promise.reject(error); }
+    pending.catch((error: unknown) => {
       // Only a null grant proves contention. A refusal on launch means
       // temporary play; a cancelled or refused Take over still answers false.
       if (mine === null) return refused(error);
@@ -264,14 +285,14 @@ export function webClaim(locks: WebLocks, name: string, timer: PageTimer = pageT
       if (held === null) return false;
       if (locks.query === undefined) return true;
       const mine = await own();
-      const holders = holdersIn(await locks.query());
+      const holders = holdersIn(await snapshot());
       const me = holders?.get(mine);
       if (holders === null || me === undefined) throw new Error('The browser did not say which page holds the claim.');
       return held !== null && holders.get(name) === me;
     },
     async lives(page) {
       if (locks.query === undefined || page === '') return false;
-      const holders = holdersIn(await locks.query());
+      const holders = holdersIn(await snapshot());
       if (holders === null) throw new Error('The browser did not say which pages are there.');
       for (const [lock, client] of holders) if (client === page && lock.startsWith(`${name}.page.`)) return true;
       return false;
@@ -279,7 +300,7 @@ export function webClaim(locks: WebLocks, name: string, timer: PageTimer = pageT
     async self() {
       if (locks.query === undefined) return '';
       const mine = await own();
-      const me = holdersIn(await locks.query())?.get(mine);
+      const me = holdersIn(await snapshot())?.get(mine);
       if (me === undefined) throw new Error('The browser did not say which page this is.');
       return me;
     },

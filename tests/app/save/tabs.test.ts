@@ -22,6 +22,53 @@ import type { Page, Tab, Web } from './web';
 // 1:22 AM MT: at least 240,000 ms for a test that rides the real loop; none stands on vitest's own 5,000).
 vi.setConfig({ testTimeout: LONG });
 
+describe('silent launch locks', () => {
+  it('returns a late grant unused and never releases a newer writer', async () => {
+    vi.useFakeTimers();
+    try {
+      let late!: (lock: object) => Promise<void>;
+      let released = false;
+      const claim = webClaim({
+        request: async (_name, _options, grant) => {
+          if (!late) { late = grant; return new Promise<void>(() => {}); }
+          await grant({});
+          released = true;
+        },
+      }, CLAIM);
+      const timeout = expect(claim.take()).rejects.toThrow('storage lock');
+      await vi.advanceTimersByTimeAsync(5000);
+      await timeout;
+      expect(await claim.holds()).toBe(false);
+      expect(await claim.take()).toBe(true);
+      await late({});
+      await vi.advanceTimersByTimeAsync(6000);
+      expect(released).toBe(false);
+      expect(await claim.holds()).toBe(true);
+      claim.release();
+      await Promise.resolve();
+      expect(released).toBe(true);
+    } finally { vi.useRealTimers(); }
+  });
+
+  it('rejects a silent ownership check without accepting a stale answer', async () => {
+    vi.useFakeTimers();
+    try {
+      let reply!: (snapshot: unknown) => void;
+      const claim = webClaim({
+        request: (_key, _options, grant) => grant({}),
+        query: () => new Promise(resolve => { reply = resolve; }),
+      }, CLAIM);
+      expect(await claim.take()).toBe(true);
+      const timeout = expect(claim.holds()).rejects.toThrow('storage lock');
+      await vi.advanceTimersByTimeAsync(5000);
+      await timeout;
+      claim.release();
+      reply({ held: [{ name: CLAIM, clientId: 'old' }, { name: CLAIM + '.page.0', clientId: 'old' }] });
+      expect(await claim.holds()).toBe(false);
+    } finally { vi.useRealTimers(); }
+  });
+});
+
 const firstLevel = `${levels[0]!.code!}.${levels[0]!.levels[0]!.level}`;
 const firstMount = catalogue['Stable']!.order[0]!;
 const settlement = (gold: number): Settlement => ({ level: firstLevel, route: 'cleared', gold, mountUsedId: firstMount, end: { route: 'cleared', bankedGold: gold } });
