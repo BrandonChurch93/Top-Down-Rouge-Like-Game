@@ -151,9 +151,18 @@ await build({
   define: { 'import.meta.env.LOCAL_PLAY': 'true' },
   build: { outDir: site, emptyOutDir: false, copyPublicDir: false, sourcemap: false },
   plugins: [playerPlans(), playerFirstRun(), playerRecords(), {
-    name: 'local-play-cue-notes',
+    name: 'local-play-production-notes',
     enforce: 'pre',
     transform(code, id) {
+      // The eager kit import carries the artist's production notes into
+      // game JS. Keep the original register on disk and every layout field.
+      if (id.endsWith('/public/assets/ui/kit/register.json')) {
+        const register = JSON.parse(code);
+        for (const row of Object.values(register.parts)) {
+          if (typeof row.bound === 'string') delete row.bound;
+        }
+        return JSON.stringify(register);
+      }
       if (!id.endsWith('/src/data/sound.json')) return;
       // Strip production briefs and provenance only in this player. Cue
       // selection reads even the prose in name and plays_when at runtime.
