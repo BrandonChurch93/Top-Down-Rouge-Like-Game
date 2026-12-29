@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { fusions, weapons } from '../../../src/data/index';
 import { partnerRelic } from '../../../src/sim/cards/pool';
 import { chestTold } from '../../../src/sim/chests/told';
-import type { DataId, Recipe } from '../../../src/sim/index';
+import { buildModules, createSim, firstRideStart, type DataId, type InputBody, type Recipe } from '../../../src/sim/index';
 import { chestOf } from '../../../src/ui/binders/chest';
 import { changeOf } from '../../../src/ui/binders/evolve_fuse_choice';
 import { CONTINUE, KEY_RECIPE, MOMENTS, SKIP, atRest, bind, fusionOf, momentOf, onward, press, revealOf, screens, weaponsAfter } from '../../../src/ui/binders/fusion';
@@ -14,8 +14,15 @@ import { BINDERS } from '../../../src/ui/bound';
 import type { LayoutElement } from '../../../src/ui/layouts';
 import { nameOf, words } from '../../../src/ui/words';
 import { FUSE, FUSION, PARENT_A, PARENT_B, chestWith, rideOn, uiWith } from './run_screens_helpers';
-import { ROAD_BACK, WINDOWS, boundBy, everyFile, inWindow, momentsOf, said, showing, wordFaults } from './screens3_helpers';
+import { ROAD_BACK, WINDOWS, boundBy, everyFile, fileOf, inWindow, momentsOf, said, showing, wordFaults } from './screens3_helpers';
 import { ruled } from './g3-rules';
+import { bind as bindHand } from '../../../src/ui/binders/level_up';
+import { xpNeed } from '../../../src/sim/cards/xp';
+import { SceneModel } from '../../../src/scenes/level/model';
+import { weaponLines } from '../../../src/world/effects/index';
+import { COMET_BALL } from '../../../src/world/effects/comet';
+import pack from '../../../public/assets/common/pack.json';
+import { bindHud, named, SLOT_FINAL_PART } from '../../../src/ui/bind';
 
 const SCREEN = screens[0];
 const files = everyFile(SCREEN);
@@ -32,6 +39,74 @@ const strips = (elements: LayoutElement[]): { part: string; art: string | null; 
     .map((slot) => ({ part: slot.part!, name: slot.name, art: (slot.children ?? []).find((k) => k.picture !== undefined)?.picture?.split('/').pop()!.split('.')[0] ?? null }));
 
 describe('the binder of a fusion\'s reveal', () => {
+  it('previews the same final slots as combat, then fills Comet’s freed sixth slot from the next hand', () => {
+    const start = firstRideStart(), flail = 'spiked_flail', comet = 'comet_flail', bell = 'thunder_bell';
+    const sim = createSim({ ...start, firstRun: false, loadout: { ...start.loadout, starter: flail } }, 1, 'computer', buildModules());
+    const { state, ctx, modules, data } = sim;
+    const scene = new SceneModel();
+    const step = (...inputs: InputBody[]) => {
+      const { events } = sim.step(inputs);
+      scene.tick(state, events);
+      return events;
+    };
+    const press = (input: InputBody) => {
+      while (state.run.overlay && state.run.gateTick < state.run.overlay.inputFrom) step();
+      return step(input);
+    };
+    for (const id of [flail, bell, 'iron_bulwark', 'fireball', 'frost_horn', 'censer']) {
+      const rank = [flail, bell, 'fireball'].includes(id) ? data.number('rank_cap') : 1;
+      for (let i = Number(id === flail); i < rank; i++) modules.cards.grant(state, ctx, id);
+    }
+    modules.cards.grant(state, ctx, partnerRelic(bell));
+    modules.weapons.applyRecipe(state, ctx, modules.weapons.readyRecipes(state, ctx).find(r => r.kind === 'evolve')!);
+    step();
+    modules.chests.drop(state, ctx, { ...state.rider.pos }, 'elite');
+    step();
+    if (chestOf(state)?.stage === 'reveal') press({ type: 'skip' });
+    press({ type: 'prompt', prompt: 'chestChoice', choice: comet });
+    const preview = strips(boundBy(bind, SCREEN, fileOf(SCREEN, REST, 'computer', ''), state));
+    expect(preview.map(p => p.art)).toEqual([comet, 'evolved_doom_bell', 'iron_bulwark', 'frost_horn', 'censer', null]);
+    press({ type: 'prompt', prompt: 'chestCollect' });
+    const hud = () => {
+      const { elements } = fileOf('hud', 'hud_wave', 'computer', '');
+      bindHud(elements, state);
+      return preview.map((_, i) => named(elements, 'weapon slot ' + (i + 1))!);
+    };
+    expect(hud().slice(0, 2).map(s => s.part)).toEqual([SLOT_FINAL_PART, SLOT_FINAL_PART]);
+    expect(preview.map(p => p.part)).toEqual(hud().map(s => s.part));
+    const paint = weaponLines(k => pack.frames[k as keyof typeof pack.frames]).find(l => l.look === comet)!.painter;
+    const foe = modules.enemies.spawn(state, ctx, { body: 'enemy_la1_boar_raider', form: 'regular',
+      pos: { x: 2.1, y: 0 }, hpMult: 1, hp: 5000, slot: -1 });
+    foe.spawnTick = foe.onScreenTick = -100;
+    foe.stunUntil = ctx.ticks(6);
+    const heads: string[] = [];
+    for (let i = 0; i < data.stepHz; i++) {
+      if (!step().some(e => e.type === 'enemyHit' && e.weapon === comet && e.id === foe.id)) continue;
+      for (const q of scene.list(state, 1).filter(q => q.kind === 'shape' && q.look === comet)) {
+        paint(q, { now: state.clock.tick, add() {}, picture(key) { if (key === COMET_BALL) heads.push(key); } });
+      }
+      break;
+    }
+    expect(heads).toContain(COMET_BALL);
+    modules.cards.gainXp(state, ctx, xpNeed(state.xp.level), 'gem');
+    for (let i = 0; i < data.stepHz && !state.run.overlay; i++) step();
+    const hand = state.run.overlay;
+    if (hand?.kind !== 'hand') throw Error('missing hand');
+    const position = hand.cards.findIndex(c => c.kind === 'weapon' && c.isNew);
+    const item = hand.cards[position]!.item!;
+    expect([flail, 'fireball']).not.toContain(item);
+    const offered = boundBy(bindHand, 'level_up', fileOf('level_up', 'hand_standard', 'computer'), state);
+    const card = [...showing(offered)].filter(e => e.role === 'row' && e.name.startsWith('card '))[position]!;
+    expect(pictures([card])).toContain(item);
+    expect(hud()[5]!.children).toBeUndefined();
+    press({ type: 'pick', position });
+    expect(state.build.weapons[5]).toMatchObject({ item, rank: 1 });
+    expect(hud()[5]!.children?.some(c => c.picture === 'art/cache/' + item + '.webp')).toBe(true);
+    for (let i = 0; i < ctx.ticks(3); i++) {
+      if (step({ type: 'face', x: 1000, y: 0, side: 1 }).some(e => e.type === 'enemyHit' && e.weapon === item)) return;
+    }
+    throw Error('missing attack from ' + item);
+  });
   it('is found by its file; its moments are the folder\'s, in the reveal\'s order', () => {
     for (const id of screens) expect(BINDERS[id]).toBe(bind);
     expect([...MOMENTS].sort()).toEqual(momentsOf(SCREEN).sort());
@@ -146,7 +221,7 @@ describe('the binder of a fusion\'s reveal', () => {
       expect(strip.map((slot) => slot.art)).toEqual(composed.map((_, i) => after[i]?.item ?? null));
       // The fusion's slot wears the part the file gives the sample's fusion; the freed slot's name follows the weapons.
       const final = composed.find((slot) => slot.art !== null && slot.part !== composed[0]!.part)!.part;
-      expect(strip.map((slot) => slot.part === final)).toEqual(composed.map((_, i) => after[i]?.fused === true));
+      expect(strip.map((slot) => slot.part === final)).toEqual(composed.map((_, i) => after[i]?.final === true));
       const freed = composed.filter((slot) => slot.art === null)[0]!.name;
       expect(strip.findIndex((slot) => slot.name === freed)).toBe(after.length);
       expect(new Set(strip.map((slot) => slot.name)).size).toBe(strip.length);
