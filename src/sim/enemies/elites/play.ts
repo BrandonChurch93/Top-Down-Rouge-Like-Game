@@ -2201,7 +2201,10 @@ function playOn(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays {
       // Recovery, counted from the tick its strike ended, the pivot's beat a part of it. To undo: `from` here.
       const lock = lockOn(state, e);
       const to = cards[card.chain!.to]!;
-      if (inFull(state, ctx, to, to.acts[0]!, lock)) {
+      // The rider can cross his heels during the pivot. The stop check was
+      // for the old bearing; both cones must still leave a way out now.
+      const finish = to.acts[0]!;
+      if (inFull(state, ctx, to, finish, lock) && hasRoom(host, e, askedOf(state, finish, lock, tick))) {
         bag.first = bag.card;
         beginCard(state, ctx, e, host, bag, cards, card.chain!.to, lock);
       } else recover(state, ctx, e, host, bag, card, bag.until - card.chain!.rest);

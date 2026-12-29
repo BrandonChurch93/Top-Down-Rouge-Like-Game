@@ -150,7 +150,10 @@ function striking(state: string | undefined): boolean {
   return state === 'strike' || state === 'charge' || state === 'slam';
 }
 
-function releasing(state: string | undefined, since: number | undefined, at: number): boolean {
+function releasing(item: WorldItem, state: string | undefined, since: number | undefined, at: number): boolean {
+  // The Champion's blades drop on the first safe tick, both at the
+  // pivot and in the exposed recovery. Neither strike is a one-tick flash.
+  if (item.look === 'enemy_la6_dread_champion') return false;
   return (state === 'recover' || state === 'recovery') && since !== undefined && at >= since && at - since < 6;
 }
 
@@ -160,7 +163,7 @@ function lethalAttack(item: WorldItem, base: string): string | undefined {
   if (deadAt === undefined || !diedIn || (stateSince !== undefined && deadAt < stateSince) ||
       (until !== undefined && deadAt > until)) return;
   if (diedIn === 'tell') return base + '_tell';
-  if (!(item.flags & FLAG.stunned) && (striking(diedIn) || releasing(diedIn, stateSince, deadAt) || plantedCross(item, diedIn))) {
+  if (!(item.flags & FLAG.stunned) && (striking(diedIn) || releasing(item, diedIn, stateSince, deadAt) || plantedCross(item, diedIn))) {
     return base + '_strike';
   }
 }
@@ -406,7 +409,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   } else if (!held) {
     const strike = striking(item.state);
     // A single-tick release can pass between draws, or go straight from tell to recovery.
-    const release = releasing(item.state, item.stateSince, now) || plantedCross(item, item.state);
+    const release = releasing(item, item.state, item.stateSince, now) || plantedCross(item, item.state);
     if ((strike || release) && !openBoss && canAct && !(item.flags & FLAG.leaving)) {
       const strikeKey = key + '_strike';
       const cut = frameInfo(strikeKey);
