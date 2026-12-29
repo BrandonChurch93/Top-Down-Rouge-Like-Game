@@ -1,5 +1,6 @@
 import type { WorldItem, WorldSink } from '../contracts/world';
 import { FALLEN_BLOCK } from './floors/look';
+import { frameInfo } from './index';
 
 const BARK = 0x211b1c;
 const CUT = 0xd1ae7d;
@@ -23,7 +24,14 @@ export function owlDrop(it: WorldItem, sink: WorldSink): boolean {
     // Under the blast, not a second outline of the damaging circle.
     if (it.brokenAt === undefined) {
       const scale = falling ? fall.shadowFrom + (1 - fall.shadowFrom) * t : 1;
-      sink.add('disc', it.x, it.y, (half + r) * scale, r * scale, axis, 0x100f17, 0.52 * scale);
+      // An oval cuts the shoulders off both exits. Grow the same capsule
+      // the rider must round, without double-darkening the end caps.
+      const radius = r * scale, shade = 0.52 * scale;
+      sink.add('box', it.x, it.y, 2 * half * scale, 2 * radius, axis, 0x100f17, shade);
+      for (const side of [-1, 1]) {
+        sink.add('half', it.x + side * it.x2 * scale, it.y + side * it.y2 * scale,
+          radius, radius, side > 0 ? axis : axis + Math.PI, 0x100f17, shade);
+      }
     }
     return true;
   }
@@ -49,12 +57,12 @@ export function owlDrop(it: WorldItem, sink: WorldSink): boolean {
   // the knots; neither the grain nor the splits form a direction marker.
   wood('box', 0, 0, 2 * half, 2 * r, BARK);
   for (const side of [-1, 1]) wood('disc', side * half, 0, r, r, BARK);
-  wood('box', 0, -0.12 * r, 2 * half, 1.47 * r, 0x493634);
-  wood('box', 0, -0.63 * r, 1.92 * half, 0.17 * r, 0x92745a, 0.04);
-  wood('box', -0.24 * half, -0.18 * r, 1.42 * half, 0.16 * r, BARK, -0.13);
-  wood('box', 0.16 * half, 0.43 * r, 1.56 * half, 0.12 * r, 0x76513c, 0.09);
-  wood('disc', 0.22 * half, -0.1 * r, 0.41 * r, 0.28 * r, BARK);
-  wood('disc', 0.22 * half, -0.1 * r, 0.21 * r, 0.12 * r, 0x866449);
+  // Fit the Weald's painted deadfall inside the bark, leaving both
+  // split ends visible even when the log lands across the ring edge.
+  const trunk = 'props-la2/long';
+  if (frameInfo(trunk)) {
+    sink.picture(trunk, it.x, it.y - up, 2 * half + r, 1.7 * r, turn, 0xffffff, alpha, .5, .5);
+  } else wood('box', 0, -0.12 * r, 2 * half, 1.47 * r, 0x493634);
   for (const side of [-1, 1]) {
     const end = side * (half + 0.33 * r);
     wood('disc', end, 0, 0.51 * r, 0.78 * r, CUT);
