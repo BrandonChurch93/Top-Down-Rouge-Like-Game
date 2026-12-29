@@ -130,8 +130,10 @@ export function drop(f: Fire, snares: Snare[]): void {
     const waiting = snares.filter((s) => s.sprungAt < 0);
     if (waiting.length >= num('w_snares_max_alive')) {
       // The beat `end` (game-plan/SOUND.md l.305, "or when a 13th would be placed"): the oldest waiting snare goes.
-      beat(f, 'end', waiting[0]!, false);
-      snares.splice(snares.indexOf(waiting[0]!), 1);
+      // A Maw drop can displace an Iron Snare laid before Collect.
+      const oldest = waiting[0]!;
+      beat({ ...f, sourceForm: oldest.placed?.form ?? f.slot.form }, 'end', oldest, false);
+      snares.splice(snares.indexOf(oldest), 1);
     }
     snares.push({ x: p.x, y: p.y, armAt, until, sprungAt: -1, bites: 0, hit: [], born: f.now, n: nameOf(f), placed: placement(f) });
   }
