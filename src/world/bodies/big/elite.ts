@@ -271,6 +271,8 @@ const RING_ROUND: readonly (readonly [number, number])[] = Array.from({ length: 
 export const eliteRingSteps = RING_STEPS;
 
 export interface EliteBody {
+  /** A reduced atlas can represent a whole clip with one cut, without retiming its pose. */
+  readonly frameFor?: (pose: ElitePose) => string;
   readonly heldDetail?: (sink: WorldSink, item: WorldItem, pose: ElitePose, frame: FrameFacts, scale: number) => void;
   /** The body's id in the data, the item's `look`. */
   readonly id: string;
@@ -318,7 +320,8 @@ export function elitePainter(body: EliteBody, frames: FrameBook, moment: (item: 
   const ringLines = lines.ring as unknown as readonly Line[] | ((widthPx: number) => readonly Line[]);
   return (item: WorldItem, sink: WorldSink): void => {
     const at = moment(item), now = sink.now ?? 0;
-    const pose = elitePoseAt(body.clips, at, now);
+    const timed = elitePoseAt(body.clips, at, now);
+    const pose = body.frameFor ? { ...timed, frame: body.frameFor(timed) } : timed;
     if (pose.alpha <= 0) return;
     const f = frames(`${body.part}/${pose.frame}`);
     if (!f) return;
