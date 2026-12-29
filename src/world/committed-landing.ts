@@ -14,6 +14,14 @@ interface TickItem {
   look: string; form: string; angle: number;
 }
 
+// The saddle reacts to the scheduled impact even if the lane spent the Hit.
+export function smugglerImpact(state: State): number | undefined {
+  const fight = state.boss;
+  const bag = fight?.own['runner'] as unknown as RunnerOwn | undefined;
+  const sign = fight?.own['runner.la3'] as LandingOwn | undefined;
+  if (sign?.marked && bag && !bag.leaving && !bag.shied) return bag.landing?.liveAt;
+}
+
 export function listCommittedLanding(state: State, add: (id: number, x: number, y: number, size: number) => TickItem): void {
   const fight = state.boss;
   if (state.meta.level.land !== 3 || fight?.stage !== 'fight') return;

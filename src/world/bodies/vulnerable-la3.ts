@@ -2,6 +2,7 @@ import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
 import { settingNumber } from '../../data/settings';
 import { ticksOf } from '../../sim/contract/ticks';
 import { FLAG } from '../sheets/words';
+import { strongbox } from './release-la3';
 
 const brace = ticksOf(.3);
 const settle = ticksOf(.18);
@@ -62,8 +63,13 @@ export function vulnerableLA3(item: WorldItem, sink: WorldSink, key: string,
     case 'enemy_la3_drowned_bell_captain':
       // Fold onto the hook and rock the lantern with the chest.
       return bend(.2, .62, (.052 + .028 * breath) * slack - .06 * ready, (.05 + .08 * fold + .019 * breath) * slack - .09 * ready);
-    case 'enemy_la3_toadback_smuggler':
-      // Reach for the rear box, then pitch forward over the toad's throat.
-      return bend(.37, .68, (-.075 - .05 * fold) * slack + .105 * ready, (.046 + .028 * breath) * slack - .065 * ready);
+    case 'enemy_la3_toadback_smuggler': {
+      const pose = bend(.37, .68, (-.075 - .05 * fold) * slack + .105 * ready, (.046 + .028 * breath) * slack - .065 * ready);
+      if (item.liveAt === undefined) return pose;
+      const t = (sink.now - item.liveAt) / ticksOf(settingNumber('smuggler.hop.impact_s'));
+      if (t < 0 || t >= 2) return pose;
+      const pitch = Math.sin(Math.PI * t / 2);
+      return { ...pose, pins: strongbox(187, 98, 228, 4 * (1 - ease(t)) + 6 * pitch, .27 * pitch) };
+    }
   }
 }

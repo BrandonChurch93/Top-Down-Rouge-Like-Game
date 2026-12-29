@@ -2,7 +2,10 @@ import { expect, it } from 'vitest';
 import type { WorldItem } from '../../src/contracts/world';
 import { runner, runnerOwn } from '../../src/sim/boss/runner';
 import { committedLanding, landingOwn } from '../../src/sim/boss/runner-la3';
-import { listCommittedLanding, paintCommittedLanding } from '../../src/world/committed-landing';
+import { listCommittedLanding, paintCommittedLanding, smugglerImpact } from '../../src/world/committed-landing';
+import { releaseBendLA3 } from '../../src/world/bodies/release-la3';
+import { vulnerableLA3 } from '../../src/world/bodies/vulnerable-la3';
+import { FLAG } from '../../src/world/sheets/words';
 import { at, rideTo, roleFixture, tick, until } from '../sim/boss/role-helpers';
 import { item, recorder } from './marks/raster';
 
@@ -33,6 +36,32 @@ function drawsRing(cue: WorldItem) {
   expect(parts.some(p => p.shape === 'box')).toBe(true);
   return parts.some(p => p.shape === 'sector');
 }
+
+it('lifts the marked saddle box, pitches its latch at impact and settles only once through a catch', () => {
+  const { f, bag } = smuggler();
+  const sign = landingOwn(f.fight);
+  const pose = (open: boolean) => {
+    const body = item('enemy', { look: 'enemy_la3_toadback_smuggler', form: 'boss',
+      state: open ? 'move' : 'tell', stateSince: bag.from, until: bag.until, card: bag.card ?? '',
+      flags: open ? FLAG.open : 0, liveAt: smugglerImpact(f.state) });
+    const key = 'field-la3/' + body.look + (open ? '_open' : '_tell');
+    return (open ? vulnerableLA3 : releaseBendLA3)(body, recorder(0, f.state.clock.tick).sink,
+      key, 0, 0, -320, 292, 0)?.pins?.points;
+  };
+  const last = bag.until - 1;
+  until(f, () => f.state.clock.tick === last, 'box raised');
+  expect(pose(false)![15]!.dv * 292).toBeLessThan(-10);
+  rideTo(f, at(sign, 0, 3));
+  until(f, () => bag.phase === 'opening', 'splat');
+  const end = bag.landing!.endAt;
+  until(f, () => f.state.clock.tick === end, 'catch window');
+  const box = pose(true)!;
+  expect((box[15]!.dv - box[14]!.dv) * 292).toBeLessThan(-10);
+  expect(box[16]!.dv).toBe(0);
+  rideTo(f, sign);
+  until(f, () => bag.shied, 'caught extension');
+  expect(pose(true)).toBeUndefined();
+});
 
 it('marks the inside point without duplicating the Hit disk, then shows only the actionable catch radius', () => {
   const { f, bag, cues } = smuggler();
