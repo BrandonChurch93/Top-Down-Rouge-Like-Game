@@ -682,9 +682,9 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   const coming = new Map<string, Promise<void>>();
   const retrying = new Set<string>();
   const refitting = new Set<string>();
-  // Only the two reveal frames may arrive late. The closed painting is
-  // always held for the HUD and doubles as the offline reveal fallback.
-  const deferred = new Set<string>();
+  // Late chest art → its already-held painted fallback. The closed chest
+  // belongs to the HUD and the riveted ribbon also serves early lessons.
+  const deferred = new Map<string, string>();
   const promoted = new Set<string>();
   const load = (from: KitIo, address: string, reveal = false): Promise<void> => {
     if (!reveal && deferred.has(address)) return Promise.resolve();
@@ -778,7 +778,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   const rest = (): Promise<void> => {
     if (!behind || io === null) return ready;
     if (deferred.size) {
-      queue?.push(...deferred);
+      queue?.push(...deferred.keys());
       deferred.clear();
     }
     // Told again and not cut short: the same coming.
@@ -1144,17 +1144,25 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     if (phase === 'defer') {
       for (const name of ['chest.front.half.not_approved', 'chest.front.open']) {
         const row = register.parts[name];
-        if (row?.hold === RIDE) deferred.add(addressOf(row.file));
+        if (row?.hold === RIDE) deferred.set(addressOf(row.file), addressOf(closed.file));
+      }
+      const tall = register.parts['section.strip.iron.tall'];
+      const bare = register.parts['section.strip.iron.tall.bare'];
+      if (tall?.hold === RIDE && bare?.hold === RIDE && tall.file !== bare.file &&
+          tall.size.every((n, i) => bare.size[i] === n) &&
+          tall.caps?.every((n, i) => bare.caps?.[i] === n)) {
+        deferred.set(addressOf(bare.file), addressOf(tall.file));
       }
     } else if (phase === 'cancel') {
       deferred.clear();
     } else {
       if (phase === 'restore') sendAll();
-      for (const address of deferred) void load(io, address, true);
+      for (const address of deferred.keys()) void load(io, address, true);
     }
   };
   const texture = (address: string): Texture | undefined => {
-    if (!io || !closed || !deferred.has(address)) return textures.get(address);
+    const fallback = deferred.get(address);
+    if (!io || !fallback) return textures.get(address);
     // Promote on the first painting, even before the first live step.
     // Never hold input for a slow or missing frame. A successful load
     // changes the stamp, replacing the fallback on the next draw.
@@ -1162,7 +1170,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
       promoted.add(address);
       void load(io, address, true);
     }
-    return textures.get(addressOf(closed.file));
+    return textures.get(fallback);
   };
   return { register, cardBorders: () => borders, mutationSheet: () => mutations, texture, openingChest, face: () => face, stamp: () => stamp, ready, faults: () => faults, retryMenu, hold, turn: () => turns, words: wordsHeld, watch, ask, takePicture, menuPicture, asked, late: () => late, card, take, warmRide, rest, short, bring, toBring, whole: () => rested, lacks, tally, faced: () => faced, shows, beat, handed: () => ({ ...handedSo }) };
 }
