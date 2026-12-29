@@ -1499,7 +1499,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       kit.openingChest?.('cancel');
     }
     const list = start === null ? [] : startPictures(start);
-    if (opening && rewardsPending) kit.deferEvolutions?.(list);
+    if (opening && rewardsPending) {
+      // Back can resume the kit's menu queue and clear the opening fallbacks.
+      // A second Title Ride still needs only the closed chest and tall strip.
+      kit.openingChest?.('defer');
+      kit.deferEvolutions?.(list);
+    }
     if (import.meta.env.LOCAL_PLAY && twoParts && control === TITLE_RESUME &&
         warmedRun && warmedRun.mark === saves?.runMark() && warmedRun.equipped) {
       // Pause shows earned forms immediately. Only future upgrades can
