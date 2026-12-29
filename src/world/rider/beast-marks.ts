@@ -3,7 +3,7 @@ import { earnedBlight } from './earned-blight';
 import { earnedFire } from './earned-fire';
 import { earnedFrost } from './earned-frost';
 import { earnedSteel } from './earned-steel';
-import { earnedStorm } from './earned-storm';
+import { earnedStorm, stormNeck } from './earned-storm';
 import type { FrameBook } from './index';
 
 const paintings = new Map([
@@ -78,10 +78,23 @@ const catBlight: readonly (readonly [number, number, number, number])[] = [
 const ink = 0x100d18;
 type Frame = { wL: number; hL: number; ax: number; ay: number };
 
+function marksFor(part: string, key: string) {
+  const start = key.startsWith('gallop-') ? 0 : key.startsWith('halt-') ? 6 : 8;
+  return keys[part]?.[start + Number(key.slice(-1)) - 1];
+}
+
+export function hartCrestOffset(key: string, frame: Frame) {
+  const part = 'ride-mount_ninth';
+  const marks = marksFor(part, key);
+  const neck = marks && stormNeck(part, key, marks);
+  if (!neck) return null;
+  return { x: neck.x / referencePixelsPerL - frame.ax * frame.wL,
+    y: neck.y / referencePixelsPerL - frame.ay * frame.hL };
+}
+
 export function beastMarks(sink: WorldSink, part: string, key: string, look: string, frame: Frame,
   x: number, y: number, facing: number, turn: number, frames: FrameBook, nose?: readonly [number, number]): void {
-  const start = key.startsWith('gallop-') ? 0 : key.startsWith('halt-') ? 6 : 8;
-  const marks = keys[part]?.[start + Number(key.slice(-1)) - 1];
+  const marks = marksFor(part, key);
   if (!marks || !facing) return;
   const [brow, top, paw, toes, heel, pad, hip, flank] = marks;
   const cos = Math.cos(turn), sin = Math.sin(turn), side = Math.sign(facing);

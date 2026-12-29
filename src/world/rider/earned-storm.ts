@@ -63,6 +63,14 @@ const poses: Record<string, Pose> = {
   'rear-1': ['rear1', 2, -.42, -.63], 'rear-2': ['rear2', 3, -.72, -.91],
 };
 
+/** MU7 mane anchor in the trimmed mount frame, also the launch of Stormcrest. */
+export function stormNeck(part: string, key: string, marks: readonly number[]) {
+  const fit = fits[part], pose = poses[key];
+  if (!fit || !pose) return null;
+  const [nx, ny] = fit[pose[0]];
+  return { x: marks[0]! + nx, y: marks[1]! + ny };
+}
+
 export function earnedStorm(_sink: WorldSink, frames: FrameBook, part: string, key: string, rank: number,
   marks: readonly number[], stamp: Stamp): boolean {
   const fit = fits[part], pose = poses[key];
@@ -87,8 +95,9 @@ export function earnedStorm(_sink: WorldSink, frames: FrameBook, part: string, k
     return true;
   }
 
-  const [nx, ny, tx, ty] = fit[stance];
-  const [brow, top, , , , , hip, flank] = marks;
+  const [, , tx, ty] = fit[stance];
+  const [, , , , , , hip, flank] = marks;
+  const anchor = stormNeck(part, key, marks)!;
   const neckScale = 98.534446 * fit.mane, dockScale = 98.534446 * fit.tail;
   stamp(tail, hip + tx, flank + ty, tailFrame.wL * dockScale, tailFrame.hL * dockScale,
     tailAngle, tailFrame.ax, tailFrame.ay);
@@ -96,7 +105,7 @@ export function earnedStorm(_sink: WorldSink, frames: FrameBook, part: string, k
   // horns instead of streaming back under the knight's gauntlet.
   const neck = part === 'ride-mount_aurochs' && (stance === 'stride' || stance === 'halt')
     ? crestAngle - .76 : crestAngle;
-  stamp(crest, brow + nx, top + ny, maneFrame.wL * neckScale, maneFrame.hL * neckScale,
+  stamp(crest, anchor.x, anchor.y, maneFrame.wL * neckScale, maneFrame.hL * neckScale,
     neck, maneFrame.ax, maneFrame.ay);
   return true;
 }

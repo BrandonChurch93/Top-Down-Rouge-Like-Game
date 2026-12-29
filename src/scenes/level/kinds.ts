@@ -231,6 +231,7 @@ export interface DrawItem extends BossCues {
   sweepFacing: 1 | -1 | undefined;
   sweepAngle: number | undefined;
   sweepRider?: WorldItem | undefined;
+  stormRider?: WorldItem | undefined;
   deadAt: number | undefined;
   /**
    * A solid prop a lord's ring cleared (kit/addenda/009-a-lords-ring.md): the tick it was cleared. With it

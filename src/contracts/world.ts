@@ -415,6 +415,8 @@ export interface WorldItem extends Readonly<BossCues> {
   readonly sweepAngle?: number | undefined;
   /** Painted mount on this picture; the box still fixes the sweep's outer contact. */
   readonly sweepRider?: WorldItem | undefined;
+  /** Rider whose painted crest supplies the first Storm arc, never an enemy jump. */
+  readonly stormRider?: WorldItem | undefined;
   readonly flinchAt?: number | undefined;
   readonly deadAt?: number | undefined;
   /**
