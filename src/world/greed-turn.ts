@@ -6,6 +6,7 @@ import type { State } from '../sim/contract/index';
 import { ticksOf } from '../sim/contract/ticks';
 
 export const GREED_TURN = 'greed-turn';
+const offset = .36;
 type Cue = { x: number; y: number; swept: number; left: number };
 
 // One tally per spill, not per coin. Ordinary drops and cooled slag never
@@ -21,7 +22,10 @@ export function greedTurn(state: State): Cue[] {
   const cues: Cue[] = [];
   for (const at of new Set(trail.puddles.map(p => p.at))) {
     const age = state.clock.tick - at;
-    if (age < 0 || age > span) continue;
+    // The role reads this frame's pickups next tick, after advancing the
+    // escape clock. Gold still pays when that tick can no longer earn a skid.
+    const remaining = Math.min(span - age, (fight.escapeLeft ?? Infinity) - 1);
+    if (age < 0 || remaining <= 0) continue;
     const spill = trail.puddles.filter(p => p.at === at);
     if (spill.reduce((n, p) => n + p.laid, 0) < need) continue;
     // Field collection follows the role's tick. Read the same pickup IDs
@@ -35,7 +39,13 @@ export function greedTurn(state: State): Cue[] {
     const anchors = spill.map(p => lying.find(c => p.looked
       ? p.coins.includes(c.id) : Math.hypot(p.x - c.pos.x, p.y - c.pos.y) <= 1e-9)).filter(c => c !== undefined);
     const anchor = anchors[Math.floor(anchors.length / 2)];
-    if (anchor) cues.push({ x: anchor.pos.x, y: anchor.pos.y, swept, left: (span + 1 - age) / (span + 1) });
+    if (!anchor) continue;
+    const { x, y } = anchor.pos;
+    const ring = fight.ring;
+    // The upper spill can sit right under the gate spikes. Keep the
+    // tally on the floor side of the pickup, not across the ironwork.
+    const below = ring && y < ring.y && Math.hypot(x - ring.x, y - offset - ring.y) + .24 > ring.r;
+    cues.push({ x, y: y + (below ? offset : -offset), swept, left: remaining / span });
   }
   return cues;
 }
@@ -43,7 +53,7 @@ export function greedTurn(state: State): Cue[] {
 export function paintGreedTurn(it: WorldItem, sink: WorldSink): void {
   if (it.kind !== 'prop' || it.look !== GREED_TURN || !(it.t > 0)) return;
   const need = settingNumber('tithe_rider.greed_coins');
-  const y = it.y - .36;
+  const y = it.y;
   const ink = 0x241b1a, brass = 0xebbf70;
   for (let i = 0; i < need; i++) {
     const x = it.x + (i - (need - 1) / 2) * .16;
