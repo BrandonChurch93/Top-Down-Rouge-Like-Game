@@ -30,15 +30,14 @@ try {
   await page.goto(site.resolvedUrls.local[0] + '?mode=capture&window=phoneUpright&scene=game&save=page');
   const before = await page.evaluate(async () => {
     await window.showcase.ready;
-    let attempted;
     Object.defineProperty(navigator, 'clipboard', { value: {
-      async writeText(value) { attempted = value; throw new DOMException('Denied', 'NotAllowedError'); },
+      async writeText(value) { window.attempted = value; throw new DOMException('Denied', 'NotAllowedError'); },
     } });
     window.addEventListener('copy', event => {
       event.preventDefault();
       const field = document.activeElement;
       window.complete = field instanceof HTMLTextAreaElement && field.readOnly &&
-        !!attempted && field.value.slice(field.selectionStart, field.selectionEnd) === attempted;
+        !!window.attempted && field.value.slice(field.selectionStart, field.selectionEnd) === window.attempted;
     });
     for (const id of ['menu.title.ride', 'pause', 'run.pause.settings', 'menu.settings.group_save', 'menu.settings.export']) {
       await game.draw();
@@ -55,6 +54,20 @@ try {
   });
   const dialog = page.getByRole('dialog');
   await dialog.waitFor({ timeout: 4000 });
+  const checkDownload = async () => {
+    const [download] = await Promise.all([
+      page.waitForEvent('download', { timeout: 5000 }),
+      dialog.getByRole('button', { name: 'DOWNLOAD' }).tap(),
+    ]);
+    assert.equal(download.suggestedFilename(), 'Dusk-Knight-campaign.txt');
+    assert.equal(await download.failure(), null);
+    // Return a boolean instead of a code, even when the assertion fails.
+    assert.equal(await page.evaluate(text => !!text && text === window.attempted,
+      readFileSync(await download.path(), 'utf8')), true, 'download must match the attempted copy');
+    await download.delete();
+    assert.match(await dialog.locator('#manual-code-help').innerText(), /Download requested.*campaign\.txt/);
+    assert.equal(await page.evaluate(() => game.state().clock.tick), before);
+  };
   const checkScope = async () => {
     const note = await dialog.locator('#manual-code-help').innerText();
     assert.match(note, /keeps campaign progress, but not an unfinished ride/);
@@ -97,17 +110,19 @@ try {
   await dialog.getByRole('button').first().click();
   await page.keyboard.press('ControlOrMeta+c');
   assert.equal(await page.evaluate(() => window.complete), true);
+  await checkDownload();
   await dialog.getByRole('button').last().click();
   await page.locator('dialog.manual-export').waitFor({ state: 'detached', timeout: 3000 });
   assert.equal(await page.evaluate(() => document.activeElement.id), 'stage');
   assert.equal(await page.evaluate(() => game.screen().id), 'settings');
   await page.evaluate(() => {
-    navigator.clipboard.writeText = async value => { if (!value) throw Error('empty'); };
+    navigator.clipboard.writeText = async value => { if (!value) throw Error('empty'); window.attempted = value; };
     if (!game.pressControl('menu.settings.export')) throw Error('Export unavailable');
   });
   await dialog.waitFor({ timeout: 4000 });
   assert.match(await checkScope(), /^Save code copied\./);
   assert.equal(await dialog.locator('textarea').count(), 0);
+  await checkDownload();
   await dialog.getByRole('button', { name: 'CLOSE' }).click();
   await page.keyboard.press('Escape');
   assert.deepEqual(await page.evaluate(async () => {
