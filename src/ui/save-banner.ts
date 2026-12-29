@@ -57,6 +57,7 @@
 //    down by it; READ in the carried files). Its binder lays it from those moments, on every group. In the
 //    other form's place the banner would lie on the Settings' Back on the phones (MEASURED). Undo: `ownMoment`.
 import type { Banner } from './binders/g2/trouble';
+import { endingSaveBanner } from './ending-save-banner';
 import { CHANGED_OFFERS, CHANGED_SAYS, GROUNDS, noticeMoment, OFFERS, SAYS, screens as NOTICE_SCREENS } from './binders/save_notices';
 import { takesPress } from './compose';
 import type { LayoutElement, LayoutFile } from './layouts';
@@ -203,6 +204,8 @@ export function standBanner(laid: LayoutFile, trouble: Banner, form: LayoutFile)
   const held = bannerIn(form);
   if (held === null) return { how: 'none', file: laid, why: 'the form holds no banner' };
   if (laid.elements.some(isDim)) return overPrompt(laid, held.banner);
+  const finale = trouble === 'storage' && endingSaveBanner(laid, held.banner, held.gap);
+  if (finale) return { how: 'under', file: finale };
   const stood = underHeader(laid, held.banner, held.gap);
   if (stood.how === 'none' && (laid.screen_id === 'loadout' || (laid.screen_id === 'upgrades' && trouble === 'storage'))) {
     return titleWarning(laid, held.banner, held.gap) ?? stood;
