@@ -781,7 +781,7 @@ export const SILHOUETTE = { darken: 0.9, icon: 'icon.padlock', share: 0.18, well
  * out; the land stands where the name stood, and the slain line says the lock line in its own room. The panel
  * ends as far under the last word as composed (and the pane's content with it: `show`).
  */
-function veil(elements: LayoutElement[], opened: string): void {
+function veil(elements: LayoutElement[], opened: string, escapedRunner: boolean): void {
   type Loose = LayoutElement & Record<string, unknown>;
   const page = pageOf(elements);
   const all = [...each(page)];
@@ -796,7 +796,7 @@ function veil(elements: LayoutElement[], opened: string): void {
     const pictures = kids(tile).filter((k) => k.picture !== undefined && ART.test(k.picture)) as Loose[];
     for (const k of pictures) {
       k.picture = (k.picture as string).replace(ART, `${opened}.webp`);
-      k.name = `${head}${PICTURE_END}${PICTURE_END}`;
+      k.name = escapedRunner ? 'escaped Runner silhouette' : `${head}${PICTURE_END}${PICTURE_END}`;
       k['darken'] = SILHOUETTE.darken;
     }
     tile.name = `${TILE}${head}${PICTURE_END}`;
@@ -908,7 +908,7 @@ export function show(elements: LayoutElement[], view: BestiaryView, room?: Room,
   }
   const reopened = !locked && entry !== null && sample !== null && entry !== sample;
   if (reopened) retarget(elements, sample, entry);
-  if (locked && sample !== null) veil(elements, entry);
+  if (locked && sample !== null) veil(elements, entry, (view.escaped?.[entry] ?? 0) > 0 && isRunner(entry));
   const slain = named(elements, 'slain');
   if (slain !== null && entry !== null) {
     if (!locked) slain.vars = { ...slain.vars, count: view.slain[entry] === undefined ? NO_VALUE : count(view.slain[entry]) };
