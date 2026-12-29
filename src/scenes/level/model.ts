@@ -49,7 +49,7 @@ import { eliteNumber } from '../../sim/enemies/elites/reads';
 import { GLAMOUR_POP, glamourCopies } from '../../world/bodies/glamour-copy';
 import { budOutcome, nextBud, SPORE_BUD, type BudPuff } from '../../world/spore-buds';
 import { GLAMOUR_RULE, glamourMeasures, glamourStage } from '../../sim/enemies/glamour';
-import { solidsOf } from '../../sim/contract/index';
+import { firstHit, solidsOf } from '../../sim/contract/index';
 import { shapeTouchesRider } from '../../sim/rider/geometry';
 import { censerImpactOf, chainSnagOf, spentHaulOf } from '../../world/chain-snag';
 import { solarPause } from '../../world/effects/solar-orb';
@@ -2643,9 +2643,15 @@ export class SceneModel {
             const { x: x0, y: y0 } = state.rider.pos;
             const step = Math.hypot(seen.dx, seen.dy);
             const ux = Math.cos(it.angle), uy = Math.sin(it.angle);
-            // Only bodies on this shaft's lane shorten its lift. Even a
-            // point-blank arrow can go from glove to impact in one step.
-            let span = 2.4;
+            // Keep the normal lift slope at close cover. Compressing the full
+            // glove offset into a short lane can start the point inside the solid.
+            let span = BOW_LIFT_L;
+            let coverAt: number | undefined;
+            if (sh.weapon === 'longbow' && state.field.barriers?.length) {
+              const cover = state.field.barriers.filter(b => b.stopsShots);
+              const stop = firstHit(cover, x0, y0, x0 + ux * span, y0 + uy * span, it.size);
+              if (stop) coverAt = span * stop.t;
+            }
             for (const foe of aimable(state)) {
               const dx = foe.pos.x - x0, dy = foe.pos.y - y0;
               const along = dx * ux + dy * uy, across = dx * uy - dy * ux;
@@ -2657,7 +2663,7 @@ export class SceneModel {
             // aimable. Lower only the shaft that struck, not its volley mates.
             if (sh.weapon === 'longbow' && events.some(e => e.type === 'enemyHit' && e.weapon === sh.weapon &&
               e.arrowWay !== undefined && Math.cos(e.arrowWay - it.angle) > 1 - 1e-10)) span = step;
-            seen.bow = { ...grip, span: Math.max(step, span), x0, y0 };
+            seen.bow = { ...grip, span: Math.max(step, span), x0, y0, coverAt };
           }
         }
       } else if (follows) {
@@ -6890,9 +6896,10 @@ export class SceneModel {
         const seen = this.shapesSeen.get(shot.id);
         if (!seen) continue;
         if (seen.bow) {
-          const { x, y, x0, y0, span } = seen.bow;
+          const { x, y, x0, y0, span, coverAt } = seen.bow;
           const travel = Math.hypot(shot.x2 - x0, shot.y2 - y0);
-          const share = span > 0 ? Math.max(0, 1 - travel / span) : 0;
+          const lift = span > 0 ? Math.max(0, 1 - travel / span) : 0;
+          const share = coverAt === undefined ? lift : Math.min(lift, Math.max(0, (coverAt - travel) / BOW_LIFT_L));
           if (share > 0 || shot.look === 'longbow') shot.bowLaunch = shot.stateSince === now
             ? { x: x + rx - x0, y: y + ry - y0, share, travel }
             : { x, y, share, travel };
@@ -8949,6 +8956,8 @@ function isLineFlash(it: DrawItem): boolean {
 /** The weapon whose evolved form, the Wildfire Volley, bursts: the rules' own id of it (src/sim/weapons/cinder_hatchets.ts). */
 const VOLLEY_LOOK = 'cinder_hatchets';
 
+const BOW_LIFT_L = 2.4;
+
 export function mountedBowShot(state: State, alpha: number, release?: { tick: number; angle: number }): DrawItem['bowShot'] {
   const slot = state.build.weapons.find(w => w.item === 'longbow' || w.item === 'the_wild_hunt');
   const own = slot?.own;
@@ -9005,7 +9014,7 @@ function catchUntil(state: State, id: number): number | undefined {
 /** A weapon's shape as the scene last saw it in the rules' list (model.ts, shapesSeen). */
 interface SeenShape {
   cometLaunch?: { id: number; tick: number; x: number; y: number };
-  bow?: { x: number; y: number; x0: number; y0: number; span: number };
+  bow?: { x: number; y: number; x0: number; y0: number; span: number; coverAt?: number };
   glaiveBearing?: number;
   glaiveTurn?: { tick: number; x: number; y: number };
   caught?: readonly { id: number; until: number }[];
