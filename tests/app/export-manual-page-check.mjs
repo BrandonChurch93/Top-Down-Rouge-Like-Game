@@ -47,6 +47,7 @@ try {
   });
   const dialog = page.getByRole('dialog');
   await dialog.waitFor({ timeout: 4000 });
+  assert.match(await dialog.locator('#manual-code-help').innerText(), /Codes exclude saved runs/);
   assert.equal(await page.evaluate(() => game.screen().moment.includes('export_done')), false);
   await page.keyboard.press('ControlOrMeta+c');
   assert.equal(await page.evaluate(() => window.complete), true);
