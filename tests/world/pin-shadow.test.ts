@@ -1,7 +1,10 @@
+import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
+import type { PictureSink } from '../../src/scenes/level/table';
 import { runner, runnerOwn } from '../../src/sim/boss/runner';
 import { pinTheShadow, shadowOf, shadowOwn } from '../../src/sim/boss/runner-la7';
 import { pinShadow, pinShadowOf } from '../../src/world/pin-shadow';
+import { drop, hold, type PackJson } from '../../src/world/sheets/pack';
 import { at, rideTo, tick } from '../sim/boss/role-helpers';
 import { landFixture } from '../sim/boss/signs-b-helpers';
 import { item, recorder } from './marks/raster';
@@ -20,6 +23,7 @@ it.each([false, true])('the painted head pins the actual LA7 Runner and vanishes
   for (let i = 0; i < 3; i++) {
     const actual = shadowOf(f.ctx, f.fight, f.body)!;
     const row = read()!;
+    expect(row.picture).toBe(strong ? 2 : 1);
     expect({ x: row.x, y: row.y }).toEqual(actual.head);
     expect(row.size).toBeCloseTo(Math.hypot(actual.head.x - actual.end.x, actual.head.y - actual.end.y));
     const { sink, parts } = recorder();
@@ -40,4 +44,38 @@ it.each([false, true])('the painted head pins the actual LA7 Runner and vanishes
   expect(read()).not.toBeNull();
   for (let i = 0; i < limit && f.fight.open; i++) tick(f);
   expect(read()).toBeNull();
+});
+
+it('mirrors just the loaded Hob head along the stretch and binds the real pin above it', () => {
+  const pack = JSON.parse(readFileSync('public/assets/la7/pack.json', 'utf8')) as PackJson;
+  for (const picture of [1, 2]) {
+    const key = (picture === 2 ? 'field-la7-dread/' : 'field-la7/') + 'enemy_la7_hob_horse_thief';
+    const art = { ...pack, frames: { [key]: pack.frames[key]! } };
+    hold(art);
+    try {
+      for (const dx of [-2, 2]) for (const t of [0, 1]) {
+        const { sink, parts } = recorder();
+        const row = item('warning', { look: 'pinShadow', picture, x: 3, y: 4, x2: 3-dx, y2: 2.5, size: .5, t });
+        let heads = 0;
+        const part: PictureSink['part'] = (frame, x, y, sx, sy, rot, _tint, _alpha, ax, ay, _add, x0, y0, x1, y1) => {
+          heads++;
+          expect(frame).toBe(key);
+          expect([x, y]).toEqual([row.x, row.y]);
+          expect(Math.sign(sx)*Math.cos(rot)).toBeCloseTo(dx/2.5);
+          expect(Math.sign(sx)*Math.sin(rot)).toBeCloseTo(1.5/2.5);
+          expect(Math.cos(rot)).toBeGreaterThan(0);
+          expect(x1-x0).toBeCloseTo(2*row.size);
+          expect((ax! - (x1-x0)/2/Math.abs(sx))*320).toBeCloseTo(132);
+          expect((ay! + (y1-y0)/2/sy)*290).toBeCloseTo(34);
+          expect(parts.some(p => p.shape === 'diamond')).toBe(false);
+        };
+        pinShadow(row, Object.assign(sink, { part }));
+        expect(heads).toBe(1);
+        expect(parts.some(p => p.shape === 'tri')).toBe(false);
+        const glints = parts.filter(p => p.shape === 'diamond' && p.colour === 0xe1e7df);
+        expect(glints).toHaveLength(3);
+        expect(glints.every(p => p.x === row.x && p.y === row.y)).toBe(t === 1);
+      }
+    } finally { drop(art); }
+  }
 });
