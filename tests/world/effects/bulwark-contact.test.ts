@@ -7,6 +7,8 @@ import { SceneModel } from '../../../src/scenes/level/model';
 import { ANY, register, unregister } from '../../../src/world/index';
 import { settingNumber } from '../../../src/data/index';
 import { bulwarkContact } from '../../../src/world/effects/bulwark-contact';
+import { buildModules, createSim, firstRideStart } from '../../../src/sim/index';
+import { stubModules } from '../../../src/sim/contract/index';
 
 const look = 'iron_bulwark';
 function paint() {
@@ -19,6 +21,54 @@ function paint() {
       { picture, flashing, add: vi.fn() });
   return { picture, wave, show, draw };
 }
+
+it('braces on the rear bolt while riding away, then hits outward with the answering wave', () => {
+  const sim = createSim({ ...firstRideStart(), level: 'LA1.3', firstRun: false },
+    1, 'computer', { ...buildModules(), director: stubModules().director });
+  const { state, ctx, modules } = sim;
+  state.build.weapons = [];
+  modules.cards.grant(state, ctx, look);
+  const model = new SceneModel();
+  const { draw, picture } = paint();
+  const spawn = (body: string, x: number, y: number) => modules.enemies.spawn(state, ctx, {
+    body, form: 'regular', pos: { x, y }, hpMult: 1, hp: 10000, slot: -1 });
+  const shooter = spawn('enemy_la1_brigand_crossbowman', -4.4, 0);
+  const hp = state.rider.hp;
+  let riding = false, target = -1;
+  register('shape', look, ANY, draw);
+  try {
+    for (let i = 0; i < ctx.ticks(5); i++) {
+      const previous = state.rider.pos.x;
+      const { events } = sim.step([{ type: 'steer', x: riding ? 1000 : 0, y: 0 }]);
+      model.tick(state, events);
+      const bolt = state.hazards.find(h => h.ownerId === shooter.id && h.attack === 'Single Bolt');
+      if (bolt?.shape.kind === 'capsule' && bolt.phase === 'live' && bolt.shape.x1 > -1.5) riding = true;
+      const rows = model.list(state, 1);
+      for (const event of events) {
+        if (event.type === 'weaponFired' && event.weapon === look && event.beat === 'block') {
+          expect(state.rider.pos.x).toBeGreaterThan(previous);
+          expect(state.rider.hp).toBe(hp);
+          const block = rows.find(r => r.look === look && r.state === 'block')!;
+          draw(block, { picture, add: vi.fn() });
+          const sparks = picture.mock.calls.filter(([name]) => name.endsWith('guard-1'));
+          expect(sparks.length).toBeGreaterThan(0);
+          expect(sparks.every(p => p[1] < block.x2)).toBe(true);
+          const foe = spawn('enemy_la1_boar_raider', state.rider.pos.x + 1, 1.2);
+          foe.stunUntil = state.clock.tick + ctx.ticks(1);
+          target = foe.id;
+        }
+        if (event.type === 'enemyHit' && event.weapon === look && event.id === target) {
+          const angle = Math.atan2(event.pos.y - state.rider.pos.y, event.pos.x - state.rider.pos.x);
+          expect(rows.find(r => r.kind === 'spark' && r.x === event.pos.x && r.y === event.pos.y)?.angle).toBeCloseTo(angle, 6);
+          return;
+        }
+      }
+    }
+    throw Error('No bolt block and wave hit');
+  } finally {
+    unregister('shape', look, ANY);
+  }
+});
 
 it('shows usable charges without impact sparks, including the lockout after the first block', () => {
   const { state, ctx } = makeFixture({ modules: { rider, weapons } });

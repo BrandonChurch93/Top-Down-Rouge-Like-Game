@@ -10,8 +10,7 @@ const spark = `${PART}/guard-1`;
 const right = -CHARGE_SHIELD.crescentAt * 2 * Math.PI;
 
 /** weaponFired/block confirms one prevented hit, not the end of a rush or a missile.
- * No incoming bearing is reported. Clamp two broken steel edges around the rider
- * (x2/y2 on impact items), never around a guessed source or a live danger mark. */
+ * Lock the bearing at contact, but carry the brace with the moving rider. */
 export function bulwarkContact(book: FrameBook, settings: SettingsOf, bodyL: number,
   pulseL: number, wave: WorldPainter): WorldPainter {
   const ink = edgeAndShadow();
@@ -30,11 +29,15 @@ export function bulwarkContact(book: FrameBook, settings: SettingsOf, bodyL: num
     const scale = radius / pulseL;
     const star = book(spark);
     const edge = ink.darkInsideL + ink.darkOutsideL;
+    const source = ready ? undefined : item.from;
+    const aimed = source !== undefined && (source.x !== item.x || source.y !== item.y);
+    const angle = aimed ? Math.atan2(source.y - item.y, source.x - item.x) : 0;
+    const ux = Math.cos(angle), uy = Math.sin(angle);
     for (const side of [-1, 1]) {
-      const turn = side > 0 ? right : right + Math.PI;
+      const turn = angle + right + (side > 0 ? 0 : Math.PI);
       const w = arc.wL * scale, h = arc.hL * scale;
       for (const offset of [-edge, edge]) {
-        sink.picture(rim, x + offset, y, w, h, turn, ink.darkRgb, strength, arc.ax, arc.ay);
+        sink.picture(rim, x + ux * offset, y + uy * offset, w, h, turn, ink.darkRgb, strength, arc.ax, arc.ay);
       }
       sink.picture(rim, x, y, w, h, turn, 0xffffff, strength, arc.ax, arc.ay);
       // At rest the inner edge is a second usable charge. On contact
@@ -42,12 +45,12 @@ export function bulwarkContact(book: FrameBook, settings: SettingsOf, bodyL: num
       if (ready ? item.state === 'doubleReady' : item.form === 'evolved') {
         sink.picture(rim, x, y, w * 0.78, h * 0.78, turn, 0xffcd83, strength, arc.ax, arc.ay);
       }
-      if (ready || !star) continue;
-      const at = x + side * radius * 0.9;
+      if (ready || !star || (aimed && side < 0)) continue;
+      const at = x + ux * side * radius * 0.9, height = y + uy * side * radius * 0.9;
       const k = (2.6 - t) * bodyL / star.wL;
       const light = strength * (1 - t);
-      sink.picture(spark, at, y, star.wL * k, star.hL * k, turn, 0xffdda4, paintUnder(strength, light, flare), star.ax, star.ay);
-      if (flare > 0) sink.picture(spark, at, y, star.wL * k, star.hL * k, turn, 0xffdda4, light * flare, star.ax, star.ay, true);
+      sink.picture(spark, at, height, star.wL * k, star.hL * k, turn, 0xffdda4, paintUnder(strength, light, flare), star.ax, star.ay);
+      if (flare > 0) sink.picture(spark, at, height, star.wL * k, star.hL * k, turn, 0xffdda4, light * flare, star.ax, star.ay, true);
     }
   };
 }

@@ -83,7 +83,7 @@ export interface WeaponDef {
    * For a weapon with a shield: an enemy hit is about to remove rider health. True when the weapon turns it
    * to 0 (it spends what it spends). Asked through `weapons.block` of index.ts (the contract's revision 1).
    */
-  block?(f: Fire): boolean;
+  block?(f: Fire, from?: Vec): boolean;
 }
 
 // ---------------------------------------------------------------------------------------------------
@@ -294,9 +294,10 @@ function formOf(f: Pick<Fire, 'id' | 'slot' | 'sourceForm'>): Slot['form'] {
  * A named moment of a weapon (the event weaponFired): `pos` is where it happens. `last` is given only with
  * the beat `end`: true when none of that weapon's things is open on the field after it (V8).
  */
-export function beat(f: Fire, name: WeaponBeat, pos: Vec, last?: boolean): void {
+export function beat(f: Fire, name: WeaponBeat, pos: Vec, last?: boolean, from?: Vec): void {
   const event = { type: 'weaponFired' as const, slot: slotIndex(f), weapon: f.id, form: formOf(f), beat: name, pos: { x: pos.x, y: pos.y } };
-  f.ctx.emit(last === undefined ? event : { ...event, last });
+  const located = from ? { ...event, from: { x: from.x, y: from.y } } : event;
+  f.ctx.emit(last === undefined ? located : { ...located, last });
 }
 
 /** Record the chain that resolved, before either enemy can move or leave the field. */
