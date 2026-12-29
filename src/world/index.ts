@@ -151,6 +151,11 @@ interface LiveSheets { fresh: Set<Texture>; tick: number; retries: Map<Owed, num
 interface Opening extends LiveSheets { renew: boolean }
 // The field painter picks these by frame, not by a look that can trigger sight().
 const FIELD_POSES = new Set(['field-tough', 'field-veteran', 'field-dread', 'lord-finale']);
+// Scheduled giants may not be seen for minutes. Repair a failed request
+// during the approach instead of waiting for the fight to start.
+function retryOnField(here: Standing, group: string): boolean {
+  return FIELD_POSES.has(group) || here.groups.get(group)?.some(l => l.kind === 'enemy' && l.form === 'giant') === true;
+}
 function openingGroups(level: string, groups: string[] | null): string[] | null {
   return level === 'LA1.1' && groups ? groups.filter(g => !LATER_KEEP.includes(g)) : groups;
 }
@@ -254,10 +259,14 @@ function restoreVisibility(here: Standing, slot: number, missing: ReadonlySet<nu
 
 /** A group's sheets leave a pack that stays: its frames are let go, its lines wait for a first sight. */
 function depart(pack: string, here: Standing, group: string): void {
-  if (FIELD_POSES.has(group)) {
+  if (retryOnField(here, group)) {
     const pending = liveLine(here, group);
     if (pending) here.live?.retries.delete(pending);
-    if (!here.loaded.has(group)) { here.loaded.drop(group); return; }
+    if (!here.loaded.has(group)) {
+      here.loaded.drop(group);
+      if (pending) park(pack, group, here.groups.get(group) ?? [], 0);
+      return;
+    }
     if (here.live?.fresh.size) for (const sheet of here.loaded.of(group)) here.live.fresh.delete(sheet);
   } else if (!here.loaded.has(group)) return;
   const lines = here.groups.get(group) ?? [];
@@ -368,14 +377,15 @@ function sight(kind: WorldKind, look: string, form: string): void {
   const forms = owed.get(kind)?.get(look);
   const o = forms?.get(form) ?? forms?.get(ANY);
   if (!o || o.coming) return;
-  if (standing.get(o.pack)?.opening?.tick === 0 && LATER_KEEP.includes(o.group)) return;
+  const here = standing.get(o.pack);
+  if (here && liveLine(here, o.group)) return;
+  if (here?.opening?.tick === 0 && LATER_KEEP.includes(o.group)) return;
   o.seen += 1;
   if (o.seen <= o.wait) return;
   if (o.wait === 0) late.push(`${o.pack}/${o.group}`);
   // NO PICTURE EVER MISSING (the lead's row (e) of Dec 7, 2026, 11:33 PM MT): a body of a staged group that
   // is asked for while its group is not there is asked for at once, and its sheets are sent as soon as they
   // stand, whatever the field does
-  const here = standing.get(o.pack);
   const st = here ? stagingOf(here) : null;
   if (st !== null && (st.plan.early.includes(o.group) || st.plan.late.includes(o.group))) st.atOnce = true;
   ask(o);
@@ -617,7 +627,7 @@ function stand(pack: string, loaded: LoadedPack): void {
   const failed = new Set((loaded.failed ?? []).map((line) => line.slice(0, line.indexOf(':'))));
   // Only failed requests, never intentionally deferred or locked art.
   for (const group of failed) {
-    const repair = pack === SHARED ? group.startsWith('fx-') && !LATER_FX.has(group) : FIELD_POSES.has(group);
+    const repair = pack === SHARED ? group.startsWith('fx-') && !LATER_FX.has(group) : retryOnField(here, group);
     if (repair) queueLive(here, group, false);
   }
   for (const [group, lines] of here.groups) {
@@ -789,7 +799,7 @@ function bring(pack: string, here: Standing, level: string, shown: readonly Show
     if (stood && standing.get(pack) === here) arrive(here, group);
   }, (e: unknown) => {
     if (group === KEEP_RUNS) throw e;
-    if (FIELD_POSES.has(group)) {
+    if (retryOnField(here, group)) {
       if (standing.get(pack) !== here || !here.wanted?.includes(group)) return;
       queueLive(here, group, false);
     }
