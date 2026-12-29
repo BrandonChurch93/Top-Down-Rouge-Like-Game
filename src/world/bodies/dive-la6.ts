@@ -5,6 +5,7 @@ import { FLAG } from '../sheets/words';
 import { frameInfo } from '../sheets/pack';
 import { wingBeat } from './wing-clock';
 import { musterBend, mustering } from './elite-la6';
+import { ruinBend } from './ranged-la6';
 import { lowerObsidian, shieldDown } from './shove-la6';
 import { ramBend } from './ram-field';
 
@@ -55,6 +56,7 @@ export function diveBendLA6(item: WorldItem, sink: WorldSink, key: string,
   // This regional dispatch runs before regular and elite poses diverge.
   if (shieldDown(item)) return lowerObsidian(item, sink, key);
   if (mustering(item)) return musterBend(item, sink);
+  if (item.look === 'enemy_la6_banner_of_ruin') return ruinBend(item, sink, key, w, h, rot);
   if (key === 'field-la6/enemy_la6_iron_juggernaut' && item.form === 'regular' &&
       item.card === 'Ram, Telegraphed Charger' && (item.state === 'tell' || item.state === 'strike') &&
       Math.abs(Math.sin(item.angle)) > .99) {
