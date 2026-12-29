@@ -90,6 +90,8 @@ export class ThumbWire {
   }
 
   interruptedContact(id: number): boolean { return this.interrupted.has(id); }
+  /** Includes gameplay contacts still waiting for the next frame to assign their roles. */
+  hasContact(id: number): boolean { return this.down.has(id); }
   forgetContact(id: number): void { this.interrupted.delete(id); }
 
   /** A thumb resting on the aim side of Pause waits for a fresh drag, not the movement stick. */

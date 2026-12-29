@@ -4864,9 +4864,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   const onPointerUp = caught((e: PointerEvent): void => {
     thumbWire.forgetContact(e.pointerId);
     loadingThumbs.delete(e.pointerId);
-    // Capture can end before up/cancel. Ignore the usual trailing loss and non-game contacts.
+    // Capture can end even before the first thumb reading. Include pending
+    // landings, but ignore trailing loss after up/cancel and non-game contacts.
     if (e.type === 'lostpointercapture' && (e.pointerType !== 'touch'
-        || (thumbs.rides() !== e.pointerId && thumbs.aims() !== e.pointerId))) return;
+        || (!thumbWire.hasContact(e.pointerId) && thumbs.rides() !== e.pointerId && thumbs.aims() !== e.pointerId))) return;
     preview = null;
     // Retire the physical contact, but never hit-test the temporary picture.
     const up = e.type === 'pointerup' && !turning;
