@@ -73,7 +73,7 @@ import type { Bindings, RemapView } from '../ui/binders/remap_keys';
 import { GAMEPAD_PROMPTS, PAD, boundButton, fixedPlaces, heldIn, ownButtons, padCap, padPlace, promptsFamily } from './inputs/gamepad';
 import { bound, ownKeys, QUICKS, ROW } from './inputs/keyboard';
 import { MOUSE_MODE, MOUSE_STEER } from './inputs/mouse';
-import { MOUSE_FACE } from './inputs/face';
+import { MOUSE_FACE, STICK_FACE } from './inputs/face';
 import { SECOND_THUMB } from './inputs/touch';
 import { turnedBy } from './inputs/plinth-turn';
 import type { Deed, Step } from '../ui/road';
@@ -544,7 +544,7 @@ export interface Core {
    * What is attached beside the window's own touch: a keyboard, a controller (game-plan/GAME-PLAN-settings.md
    * l.55, LR394). The Settings' Controls group is chosen by it when the group is next opened.
    */
-  setAttached(now: { keyboard?: boolean; controller?: boolean; pad?: string }): void;
+  setAttached(now: { keyboard?: boolean; controller?: boolean; pad?: string; rightStick?: boolean }): void;
   /**
    * The page's answer to an Export (onExport): the code was laid on the clipboard, or the browser refused. A copy
    * made shows the Save group with its line "Save code copied." (game-plan/GAME-PLAN-text.md l.383,
@@ -890,7 +890,7 @@ export function createCore(options: CoreOptions): Core {
   /** The Victory whose earned presentation is being shown (the mount's reveal stands): the id of its run. */
   let showing: string | null = null;
   /** What is attached beside the window's own touch (setAttached). */
-  let attached: { keyboard: boolean; controller: boolean; pad?: string } = { keyboard: false, controller: false };
+  let attached: { keyboard: boolean; controller: boolean; pad?: string; rightStick?: boolean } = { keyboard: false, controller: false };
   /** The family of the controller's caps: the setting's, or with the setting on its own the attached controller's (src/app/inputs/gamepad.ts, `promptsFamily`). */
   const capsFamily = (): string => promptsFamily(String(store.setting(GAMEPAD_PROMPTS)), attached.controller ? attached.pad : undefined);
   /** The bindings as the app hands them: the controller's list in the family of caps that stands (`heldIn`). */
@@ -1082,6 +1082,7 @@ export function createCore(options: CoreOptions): Core {
     const lesson: LiveLesson = new LiveLesson({
       get device(): RideDevice { return deviceNow(); },
       get mouseAim(): boolean { return String(store.setting(MOUSE_MODE)) === MOUSE_FACE; },
+      get stickAim(): boolean { return attached.controller && !!attached.rightStick && String(store.setting(STICK_FACE)) === flagWords()[0]; },
       get secondThumb(): boolean { return String(store.setting(SECOND_THUMB)) === flagWords()[0]; },
       get paletteDefault(): boolean { return store.setting(MARK_PALETTE) === settingRow(MARK_PALETTE)?.default; },
       holds: (moment: string) => hasLayout(LESSONS, moment, lay.family, store.textSizePct()),

@@ -59,6 +59,7 @@ export interface LessonFacts {
   device: RideDevice;
   secondThumb?: boolean;
   mouseAim?: boolean;
+  stickAim?: boolean;
   /** Whether the danger marks wear the default palette (the setting `danger_mark_palette`): the first boss's lesson names red only then. */
   paletteDefault: boolean;
   /** Whether the first hand's layout of this window and Text size holds the tools' lesson beside the first card's (holdsLesson of its file). */
@@ -206,6 +207,23 @@ function showMouseAim(elements: LayoutElement[]): void {
   }
 }
 
+function showSticks(elements: LayoutElement[]): void {
+  for (const { plate, lines } of platesOf(elements)) {
+    const ride = lines.find(line => line.text_key === RIDE);
+    const stick = kids(plate).find(el => el.part === 'cap.stick');
+    const trail = kids(plate).find(el => el.part === 'timer.flourish');
+    if (!plate.box || !plate.children || !ride?.box || !stick?.box || !trail) continue;
+    const half = plate.box[2] / 2;
+    const [x, y, w, h] = stick.box;
+    const start = ride.box[0]!;
+    trail.hidden = true;
+    ride.text = 'Ride';
+    ride.box = [start, 0, half - start, plate.box[3]];
+    plate.children.push({ ...stick, name: 'controller icon: right stick', text: 'R', box: [half, y, w, h] },
+      { ...ride, name: 'aim words', text_key: undefined, text: 'Aim', box: [half + start - x, 0, half - start, plate.box[3]] });
+  }
+}
+
 /** Keep the lesson's key and bounds. Pair its floating stick with a second one pointing the other way. */
 function showThumbs(elements: LayoutElement[]): void {
   for (const { plate, lines } of platesOf(elements)) {
@@ -254,4 +272,5 @@ export const bind: Binder = (elements, ctx) => {
   if (!due?.keys.includes(RIDE)) return;
   if (facts.device === 'touch' && facts.secondThumb) showThumbs(elements);
   if (facts.device === 'keys' && facts.mouseAim) showMouseAim(elements);
+  if (facts.device === 'controller' && facts.stickAim) showSticks(elements);
 };
