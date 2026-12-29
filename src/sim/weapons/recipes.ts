@@ -3,6 +3,7 @@
 // (BALANCE-build.md l.138). The stage is kept and announced here; the stage EFFECTS are in mutation.ts.
 import { catalogue, firstRun, fusions, proseNumber, settings, weapons as weaponRows } from '../../data/index';
 import type { Build, Ctx, DataId, Recipe, SimEventBody, Slot, State, Tick } from '../contract/index';
+import { ticksOf } from '../contract/index';
 import { num } from './frame';
 import { relicHeld } from './stats';
 
@@ -123,7 +124,17 @@ function makeRecipe(build: Build, now: Tick, recipe: Recipe): SimEventBody[] {
   if (ready.kind === 'evolve') {
     // The weapon is replaced in its own slot; the relic stays in its slot at its rank (D4). The slot keeps
     // the base weapon's id (exact-rules A1: its identity stays attached) with form 'evolved'.
-    carried(build, ready.from[0]!)!.form = 'evolved';
+    const slot = carried(build, ready.from[0]!)!;
+    slot.form = 'evolved';
+    if (slot.item === 'censer') {
+      // Keep the elapsed fraction of the smoke tick (BALANCE-build.md l.30).
+      // A burn already due stays due; evolution itself never hits or heals.
+      const { startAt, nextAt } = slot.own;
+      if (typeof startAt === 'number' && typeof nextAt === 'number' && startAt <= now && now < nextAt) {
+        const period = ticksOf(Math.max(num('cooldown_min_s'), num('w_censer_tick_s_evolved') / build.derived.attackRateMult));
+        slot.own['nextAt'] = now + Math.ceil(period * (nextAt - now) / (nextAt - startAt));
+      }
+    }
     return [{ type: 'evolved', item: ready.from[0]!, into: ready.into }];
   }
   // The fused item takes the earlier parent slot; the other slot is emptied (D4).
