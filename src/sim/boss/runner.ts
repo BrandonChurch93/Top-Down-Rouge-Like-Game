@@ -274,6 +274,18 @@ const THROUGH = 'B201';
 /** The seconds of the bar's end in which it ticks ("last five seconds"): the number the data names in the cue's row (views.cueNumbers). */
 const LAST_SECONDS = /* @__PURE__ */ (() => momentCount(LAST, 'lastSeconds'))();
 
+// B007: add one ratchet step each second of the warning, from
+// one to five clicks/s. The last 0.2 s click finishes at the gate cue.
+// Derive the subdivision from the bar alone so a stopped bar or a resumed
+// ride needs no separate timer. Zero belongs to Escaping, never the ratchet.
+function ratchetStep(left: number, hz: number): boolean {
+  const elapsed = LAST_SECONDS * hz - left;
+  if (elapsed < 0 || left <= 0) return false;
+  const rate = 1 + Math.floor(elapsed / hz);
+  const inSecond = elapsed % hz;
+  return inSecond === 0 || Math.floor(inSecond * rate / hz) > Math.floor((inSecond - 1) * rate / hz);
+}
+
 /**
  * The two gates' points on the ring's wall (l.540): the top of the screen is where y is least. These are
  * the very places the Runner's own state holds as its gate.
@@ -1626,19 +1638,11 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
         // The escape clock (l.542): it runs on every live tick on which the Runner can be hit (LR63).
         const lived = own.lived;
         if (own.phase !== 'start' && body.targetable) own.lived += 1;
-        if (!own.leaving && own.lived >= ctx.ticks(kit.escapeS)) own.leaving = true;
-        /**
-         * The escape bar's last seconds (game-plan/sound/cues.tsv, "Runner: escape bar, last five seconds,
-         * one tick": "one tick each time the bar's clock steps, faster as the bar empties"; SOUND.md l.169
-         * "the escape bar's tick is played by the bar's clock, one tick a step").
-         * PICK (the cue's row and SOUND.md l.169 name no length of a step of the bar's clock): a step is a
-         * whole second of the bar's own time (`runner.escape_s` is told in seconds, l.542), so the moment is
-         * said on the tick the bar comes to each whole second left, from the count of seconds the cue's
-         * name holds down to one; on a tick the bar stands (LR63) nothing is said. "faster as the bar
-         * empties" names no rate: not built (a test marked todo holds its place).
-         */
         const left = ctx.ticks(kit.escapeS) - own.lived;
-        if (own.lived > lived && left > 0 && left <= LAST_SECONDS * ctx.data.stepHz && left % ctx.data.stepHz === 0) sayMoment(ctx, body, LAST);
+        if (left <= 0) own.leaving = true;
+        if (own.lived > lived && !own.leaving && ratchetStep(left, ctx.data.stepHz)) {
+          sayMoment(ctx, body, LAST);
+        }
         // The helpers (l.546), at runner.helpers_at_s (named by the data since DV15).
         if (!own.helped && !own.leaving && own.lived >= ctx.ticks(kit.helpersAtS)) {
           own.helped = true;

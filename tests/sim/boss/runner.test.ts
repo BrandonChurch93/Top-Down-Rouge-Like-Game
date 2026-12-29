@@ -1558,7 +1558,7 @@ describe('the Runner\'s moments (game-plan/sound/cues.tsv; SOUND.md l.169)', () 
     expect(timesSaid(momentsSince(f, after), word)).toBe(0);
   });
 
-  it('the escape bar\'s last seconds ("Runner: escape bar, last five seconds, one tick": "one tick each time the bar\'s clock steps"; SOUND.md l.169): said on the tick the bar comes to each whole second left, from the count of the cue\'s own name down to one, and at no other', () => {
+  it('the escape bar accelerates through its last seconds and falls silent through the gate', () => {
     const f = fixture();
     const word = momentNamed(f.body.body, BAR);
     const cues = cuesNamed(f.body.body, BAR);
@@ -1580,31 +1580,39 @@ describe('the Runner\'s moments (game-plan/sound/cues.tsv; SOUND.md l.169)', () 
       }
     }
     expect(own(f).leaving, 'the escape begun').toBe(true);
-    expect(left).toEqual(Array.from({ length: count }, (_, k) => (count - k) * f.data.stepHz));
+    const hz = f.data.stepHz;
+    const expected: number[] = [];
+    for (let second = 0; second < count; second++) {
+      const clicks = second + 1;
+      for (let i = 0; i < clicks; i++) expected.push((count - second) * hz - Math.ceil(i * hz / clicks));
+    }
+    expect(left).toEqual(expected);
+    const after = f.ctx.events.length;
+    until(f, () => own(f).phase === 'gone', 'the Runner away');
+    ticks(f, 3);
+    expect(timesSaid(momentsSince(f, after), word)).toBe(0);
   });
 
   it('the escape bar says nothing on a tick its clock stands (LR63: the Runner cannot be hit)', () => {
     const f = fixture();
     const word = momentNamed(f.body.body, BAR);
     const whole = f.ctx.ticks(n(f, 'runner.escape_s'));
-    // To the tick before the bar comes to a whole second of its last.
+    // Stop one step before the final subdivided click, not a whole second.
+    const before = f.ctx.ticks(.2) + 1;
     until(f, () => {
       park(f);
-      return whole - own(f).lived === f.data.stepHz + 1;
-    }, 'the tick before the last whole second');
+      return whole - own(f).lived === before;
+    }, 'the tick before the last click');
     f.body.targetable = false;
     const from = f.ctx.events.length;
     ticks(f, 9);
-    expect(whole - own(f).lived).toBe(f.data.stepHz + 1);
+    expect(whole - own(f).lived).toBe(before);
     expect(timesSaid(momentsSince(f, from), word)).toBe(0);
     f.body.targetable = true;
     park(f);
     expect(timesSaid(tickSaid(f), word)).toBe(1);
+    expect(timesSaid(tickSaid(f), word)).toBe(0);
   });
-
-  // The cue's row: "faster as the bar empties". The plan names no rate of it: nothing is built
-  // (the lead's standing order: an unnamed number stays off behind a test marked todo).
-  it.todo('the escape bar ticks "faster as the bar empties" (game-plan/sound/cues.tsv, the Runner\'s escape bar): the plan names no rate');
 });
 
 // The time out of reach (ENEMIES-bosses.md l.542, LR63: "Every Runner card states the longest time it can be
