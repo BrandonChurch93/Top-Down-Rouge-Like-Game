@@ -226,17 +226,31 @@ export function broodBirth(it: WorldItem, sink: WorldSink & Pick<PictureSink, 'p
         facet(s * 0.57, dy + 0.12, 0.32, 1.43, tilt, core);
       }
     }
+    const shut = !frost && (it.deadAt !== undefined || it.clearedAt !== undefined || !enemyById(state, it.id)?.contact);
+    if (child === 'mirror' && sink.part) {
+      // Crouch the Changeling's masked shoulders between the two broken facets.
+      // Stop before the raised mirror and the adult's long marching legs.
+      const name = (usesToughField(it) ? 'field-la7-tough/' : 'field-la7/') + it.look;
+      const cut = frameInfo(name);
+      if (cut?.w === 186 && cut.h === 192) {
+        const u = r / 62, v = reach * r / 54;
+        const tint = iced ? 0x9cdfff : hit ? 0xffdcab : 0xffffff;
+        sink.part(name, it.x, y, face * cut.w * u, cut.h * v, 0, tint, alpha,
+          95 / cut.w, 65 / cut.h, false, it.x - 58*u, y - 65*v, it.x + 58*u, y + 42*v);
+        // The mask is in profile. Light only the exposed eye and its
+        // reflection in the forward splinter when contact actually hurts.
+        for (const [x, dy] of [[(124-95)/62, (22-65)/54], [.82, .52]] as const) {
+          oval(x, dy, .19, shut ? .046 : .13, -.24, dark);
+          if (!shut) oval(x, dy, .112, .076, -.24, glint);
+        }
+        return true;
+      }
+    }
     const h = frost ? 2.95 : wing ? 2.26 : 1.79;
     facet(0, -0.18, 1.68, h, 0.13, dark);
     facet(0, -0.18, 1.39, h - 0.32, 0.13, core);
     facet(0.13, -0.29, 0.98, h - 0.67, 0.13, edge);
     facet(-0.07, -0.15, 0.48, h - 0.81, 0.13, core);
-    // The mirror shards walk before they can graze. Keep their lids
-    // shut until the freeze-adjusted contact clock catches up.
-    // Idol Shards walk with the same silhouette through grace and Graze.
-    // Light their eyes only while the shard itself can touch the rider.
-    const shut = wing ? it.deadAt !== undefined || it.clearedAt !== undefined || !enemyById(state, it.id)?.contact
-      : child === 'mirror' && age < childGrace;
     for (const s of [-1, 1]) {
       oval(0.08 + s * 0.24, -0.19, 0.23, shut ? 0.055 : 0.14, -s * 0.28, dark);
       if (!shut) oval(0.1 + s * 0.24, -0.19, 0.11, 0.06, -s * 0.28, glint);
