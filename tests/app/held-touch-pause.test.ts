@@ -57,13 +57,16 @@ afterEach(() => {
   sink.shown = sink.rendered = null;
 });
 
-async function ride(withRevive = false) {
+async function ride(withRevive = false, initialPad: 'denied' | null = null) {
   expect(COMMITTED_FAULTS).toEqual([]);
-  let axis: number | null = null;
-  vi.stubGlobal('navigator', { userAgent: '', getGamepads: () => axis === null ? [] : [
-    { connected: true, id: 'standard', index: 0, mapping: 'standard', axes: [axis, 0, 0, 0],
-      buttons: Array.from({ length: 17 }, () => ({ pressed: false, value: 0 })) },
-  ] });
+  let axis: number | null | 'denied' = initialPad;
+  vi.stubGlobal('navigator', { userAgent: '', getGamepads: () => {
+    if (axis === 'denied') throw new DOMException('Gamepad access denied', 'SecurityError');
+    return axis === null ? [] : [
+      { connected: true, id: 'standard', index: 0, mapping: 'standard', axes: [axis, 0, 0, 0],
+        buttons: Array.from({ length: 17 }, () => ({ pressed: false, value: 0 })) },
+    ];
+  } });
   const { createAppGame } = await import('../../src/app/game');
   const win = Object.assign(new EventTarget(), { innerWidth: 1920, innerHeight: 1080, devicePixelRatio: 1,
     matchMedia: () => Object.assign(new EventTarget(), { matches: false }) });
@@ -433,6 +436,23 @@ for (const owner of ['keys', 'pad']) {
     } finally { game.destroy(); }
   });
 }
+
+it('denied gamepads allow keyboard start and touch steering without hiding later controller loss', async () => {
+  const { game, c, pad, current, lift, frame, press } = await ride(false, 'denied');
+  try {
+    expect(current().x).toBeGreaterThan(0);
+    lift();
+    pad(0); pad(-1);
+    expect(current().x).toBeLessThan(0);
+    pad(null);
+    expect(c.ui().controllerLost).toBe(true);
+    await game.draw();
+    press('Escape');
+    frame();
+    pad(0); pad(1);
+    expect(current().x).toBeGreaterThan(0);
+  } finally { game.destroy(); }
+});
 
 it('I5 is not ordinary Resume: no reclaim through controller loss before neutral', async () => {
   const { game, c, pad, press, frame, move, lift, key, current, zero, lean } = await ride();

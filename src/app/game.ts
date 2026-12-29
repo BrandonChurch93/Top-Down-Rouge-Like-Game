@@ -1390,6 +1390,16 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   // step of its events, the setting read then (l.18, at once), of the first attached controller's own actuator;
   // a controller with none is asked nothing.
   const rumble = rumbler();
+  // Embedded players can expose the API but deny each read by Permissions Policy.
+  // Keep polling so a later allowed read still follows normal controller transitions.
+  function readGamepads(): (Gamepad | null)[] {
+    try {
+      return typeof navigator.getGamepads === 'function' ? navigator.getGamepads() : [];
+    } catch (error) {
+      if (error instanceof DOMException && error.name === 'SecurityError') return [];
+      throw error;
+    }
+  }
   // BEHIND THE STEP THAT TURNED A HAND INTO THE RIDE THE PAGE TELLS AGAIN (row O4495; src/app/steer-rest.ts
   // `FirstLiveStep`): once a picture, last in this line, so the next step of the same picture goes by what the
   // devices held at the picture's head and not by the telling made under the hand (`steerAll`, the second telling).
@@ -1429,7 +1439,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     retireAnswer();
     if (thumbReturn) watchThumbReturn(thumbReturn);
     promptRider = null;
-    tellCalm(); scene.tick(state, events); if (fetches.stepped()) world.stepped(); rumble(events, String(core.store.setting(RUMBLE_SETTING)) === flagWords()[0], typeof navigator.getGamepads === 'function' ? navigator.getGamepads() : []); tellingUsed(); if (firstLive.owed(ground(), core.turnsLaid(), stopStands())) steerAll(false);
+    tellCalm(); scene.tick(state, events); if (fetches.stepped()) world.stepped(); rumble(events, String(core.store.setting(RUMBLE_SETTING)) === flagWords()[0], readGamepads()); tellingUsed(); if (firstLive.owed(ground(), core.turnsLaid(), stopStands())) steerAll(false);
   };
   // R119 (the lead's ruling of Dec 4, 2026, 2:58 PM MT): the press that starts a level asks the door for the
   // level's packs; the ride begins when they stand, and the plate of src/ui/land-refused.ts stands where they
@@ -3291,7 +3301,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // The going heard since the last reading is taken here and spent by this reading, whatever it finds (row O4515).
     const goneHeard = padGoneHeard;
     padGoneHeard = false;
-    const pads = typeof navigator.getGamepads === 'function' ? navigator.getGamepads() : [];
+    const pads = readGamepads();
     const first = [...pads].find((p): p is Gamepad => p !== null && p.connected) as PadLike | undefined;
     // THE CONTROLLER THAT WAS READ IS GONE AND ANOTHER STANDS IN ITS PLACE (row O4510; GAME-PLAN-settings.md
     // l.322-325: the active controller). This reading is then one with no controller: what the first held is
