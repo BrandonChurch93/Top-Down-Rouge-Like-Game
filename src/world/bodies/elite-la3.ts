@@ -9,6 +9,7 @@ const bellyBelch = 'Belly Belch, Bile-Belly Troll';
 const troll = '/enemy_la3_bile_belly_troll';
 const witch = '/enemy_la3_coven_mire_witch';
 const grasp = 'Mire Grasp, Coven Mire-Witch';
+const toll = 'Drowned Toll, Coven Mire-Witch';
 const first = ticksOf(eliteAttackNumber(grasp, 'tell_s'));
 const second = ticksOf(eliteAttackNumber(grasp, 'tell2_s')) - first;
 const third = ticksOf(eliteTrimNumber('Coven Mire-Witch', 'trimTell_s')) - first;
@@ -19,13 +20,21 @@ const lastBeat = ticksOf(eliteTrimNumber('Coven Mire-Witch', 'trimStrike_s'));
 // Drive the brow above the belt; the simulation alone moves the feet.
 export function stampedeBend(it: WorldItem, sink: WorldSink, key: string,
   w: number, h: number, rot: number): PictureBend | undefined {
-  const winded = it.card === bellyBelch && it.state === 'recover';
-  if ((!winded && it.card !== stampede) || it.deadAt !== undefined || it.stateSince === undefined ||
+  const belch = it.card === bellyBelch, winded = belch && it.state === 'recover';
+  if ((!belch && it.card !== stampede) || it.deadAt !== undefined || it.stateSince === undefined ||
       it.until === undefined || sink.now === undefined || it.flags & (FLAG.stunned | FLAG.leaving | FLAG.reduceMotion)) return;
   const age = sink.now - it.stateSince, span = it.until - it.stateSince;
   if (age < 0 || age >= span) return;
   const p = age / span;
   const standing = key.endsWith(troll);
+  if (belch && !winded) {
+    if (!standing || (it.state !== 'tell' && it.state !== 'strike')) return;
+    const load = it.state === 'tell' ? Math.min(1, p/.72) : 1 - p;
+    const push = w * (it.state === 'tell' ? -.045 : .12) * load;
+    const lift = h * (it.state === 'tell' ? -.09 : .08) * load;
+    return { from: -38/280*h, to: -133/280*h,
+      dx: push*Math.cos(rot) - lift*Math.sin(rot), dy: push*Math.sin(rot) + lift*Math.cos(rot) };
+  }
   const ramp = (start: number) => Math.min(1, Math.max(0, 4 * p - start));
   let reach: number, drop: number;
   if (it.state === 'tell' && (standing || key.endsWith(troll + '_tell'))) {
@@ -56,7 +65,8 @@ export function stampedeBend(it: WorldItem, sink: WorldSink, key: string,
  * Bend through the pale wrist above the lashed raft, not the staff tip. */
 export function graspBend(it: WorldItem, sink: WorldSink, key: string,
   w: number, h: number, rot: number): PictureBend | undefined {
-  if (it.card !== grasp || it.deadAt !== undefined || it.stateSince === undefined ||
+  const ringing = it.card === toll && key.endsWith(witch);
+  if ((!ringing && it.card !== grasp) || it.deadAt !== undefined || it.stateSince === undefined ||
       it.until === undefined || sink.now === undefined ||
       it.flags & (FLAG.stunned | FLAG.leaving | FLAG.reduceMotion | FLAG.untargetable)) return;
   const age = sink.now - it.stateSince, span = it.until - it.stateSince;
@@ -64,7 +74,12 @@ export function graspBend(it: WorldItem, sink: WorldSink, key: string,
   let reach: number, drop: number, wrist: number;
   const standing = key.endsWith(witch);
   // The raised claw on the standing cut stays at (43,110) between snaps.
-  if (it.state === 'tell' && (standing || key.endsWith(witch + '_tell'))) {
+  if (ringing && (it.state === 'tell' || it.state === 'strike')) {
+    const p = age/span;
+    reach = it.state === 'tell' ? .045*Math.sin(3*Math.PI*p) : .085*(1-p);
+    drop = it.state === 'tell' ? -.08*Math.min(1, p*2) : .13*(1-p);
+    wrist = 1 - 110/320;
+  } else if (it.state === 'tell' && (standing || key.endsWith(witch + '_tell'))) {
     const load = Math.min(1, age / span * 1.4);
     reach = .095 * load;
     drop = -.105 * load;
@@ -84,7 +99,7 @@ export function graspBend(it: WorldItem, sink: WorldSink, key: string,
 // Both tiers use the same foot anchor. Work in the painted cut, not the
 // ground plane: even the veteran's two extra bells are NOT the casting bell.
 export function eliteLA3(it: WorldItem, sink: WorldSink, key: string,
-  x: number, y: number, w: number, h: number, rot: number): void {
+  x: number, y: number, w: number, h: number, rot: number, bend?: PictureBend): void {
   const strike = it.state === 'strike';
   if ((!strike && it.state !== 'tell') || it.deadAt !== undefined || it.flags & (FLAG.stunned | FLAG.leaving)) return;
   if (it.card === stampede && strike && (key.endsWith(troll) || key.endsWith(troll + '_strike')) &&
@@ -100,13 +115,24 @@ export function eliteLA3(it: WorldItem, sink: WorldSink, key: string,
     return;
   }
   const belch = it.card === bellyBelch;
-  if (!belch && it.card !== 'Drowned Toll, Coven Mire-Witch') return;
-  const body = belch ? 'enemy_la3_bile_belly_troll' : 'enemy_la3_coven_mire_witch';
-  if (!key.endsWith('/' + body + (strike ? '_strike' : '_tell'))) return;
+  if (!belch && it.card !== toll) return;
+  const body = belch ? troll : witch;
+  const standing = key.endsWith(body);
+  if (!standing && !key.endsWith(body + (strike ? '_strike' : '_tell'))) return;
   const quiet = (it.flags & FLAG.reduceMotion) !== 0;
   const start = it.stateSince ?? 0, span = (it.until ?? start) - start;
   const t = span > 0 ? Math.max(0, Math.min(1, ((sink.now ?? start) - start) / span)) : .5;
   const face = Math.sign(w), c = Math.cos(rot), s = Math.sin(rot);
+  // Keep the whole spray or peal together when the standing body recoils.
+  // The belt slopes below the pale belly; the bell hangs off the right staff.
+  const belly = standing ? 147/280 : .58;
+  const bell = standing ? 75/320 : strike ? 68/320 : 79/320;
+  if (standing && bend && bend.to !== bend.from) {
+    const row = ((belch ? belly : bell) - 1)*h;
+    const k = Math.max(0, Math.min(1, (row - bend.from)/(bend.to - bend.from)));
+    x += k*bend.dx;
+    y += k*bend.dy;
+  }
   function paint(u: number, v: number, a: number, b: number, colour: number,
     tilt = 0, arc = 0, inner = 0, alpha = 1): void {
     const dx = (u - .5) * w, dy = (v - 1) * h;
@@ -119,16 +145,16 @@ export function eliteLA3(it: WorldItem, sink: WorldSink, key: string,
     // Keep the buckle, jaw, and veteran barnacles clear of the pressure cloud.
     const swell = quiet ? 1 : strike ? 1 - t : Math.min(1, t / .72);
     const r = .068 + .064 * swell;
-    const u = strike ? .69 : .64;
-    paint(u, .592, r * 1.32, r * .66, ink, .37);
-    paint(u, .588, r * 1.24, r * .57, 0x71800f, .37);
-    paint(u, .58, r * 1.06, r * .42, 0xc4d625, .37);
-    paint(u - .019, .562, r * .55, r * .16, 0xfff49b, .37);
+    const u = standing ? 188/320 : strike ? .69 : .64;
+    paint(u, belly + .012, r * 1.32, r * .66, ink, .37);
+    paint(u, belly + .008, r * 1.24, r * .57, 0x71800f, .37);
+    paint(u, belly, r * 1.06, r * .42, 0xc4d625, .37);
+    paint(u - .019, belly - .018, r * .55, r * .16, 0xfff49b, .37);
     // The lock gives a slight bias to the rising mist, not a second aim mark.
     const drift = quiet ? 0 : .034 * face * Math.cos(it.angle - rot);
     for (let i = 0; i < 3; i++) {
       const px = strike ? u + (i - 1) * (.13 + .09 * (1 - swell)) : u + .092 + i * .032 + drift;
-      const py = strike ? .624 - (i % 2) * .04 : .562 - i * .048 * swell;
+      const py = strike ? belly + .044 - (i % 2) * .04 : belly - .018 - i * .048 * swell;
       const size = (strike ? .069 : .035) * (.6 + .4 * swell) * (i === 1 ? 1.2 : 1);
       const alpha = strike && !quiet ? 1 - t : 1;
       paint(px, py, size, size, ink, 0, 0, 0, alpha);
@@ -140,8 +166,8 @@ export function eliteLA3(it: WorldItem, sink: WorldSink, key: string,
 
   // The painted bell mouth changes angle and height on the staff slam.
   // Three swings during wind-up; reduced motion keeps the ringing silhouette.
-  const u = strike ? 254 / 280 : 235 / 280, v = strike ? 68 / 320 : 79 / 320;
-  const tilt = strike ? -.72 : -.21;
+  const u = standing ? 250/280 : strike ? 254/280 : 235/280, v = bell;
+  const tilt = standing ? -.29 : strike ? -.72 : -.21;
   const swing = quiet ? 0 : strike ? 1 - t : Math.sin(3 * Math.PI * t);
   const px = u + (strike ? .02 : .01) + swing * .042, py = v + .047 - .012 * Math.abs(swing);
   paint(px, py, .039, .04, ink);
