@@ -4,9 +4,76 @@ import { SceneModel } from '../../../src/scenes/level/model';
 import { buildModules, createSim, firstRideStart } from '../../../src/sim/index';
 import { partnerRelic } from '../../../src/sim/cards/pool';
 import { taughtBodies } from '../../../src/sim/director/index';
-import { weaponLines } from '../../../src/world/effects/index';
+import { deathPainter, weaponLines } from '../../../src/world/effects/index';
+import { recorder } from './run';
 import { register, unregister } from '../../../src/world/index';
 import { data, level } from '../../sim/integration/bed';
+
+it('distinguishes ice, lethal shatter and ordinary fire during the first pair after Pyre', () => {
+  const pyre = 'pyre_nova', horn = 'frost_horn', fusion = 'frostfire_maelstrom';
+  const start = firstRideStart();
+  const sim = createSim({ ...start, firstRun: false, poolUnlocks: [pyre], loadout: { ...start.loadout, starter: horn } },
+    1, 'computer', buildModules());
+  const { state, ctx } = sim;
+  const { cards, weapons, enemies } = ctx.modules;
+  for (const id of [pyre, horn]) for (let i = Number(id === horn); i < data.number('rank_cap'); i++) cards.grant(state, ctx, id);
+  const scene = new SceneModel();
+  const step = () => {
+    const { events } = sim.step([]);
+    scene.tick(state, events);
+    return events;
+  };
+  const span = ctx.ticks(data.number('w_pyre_hit_s'));
+  for (let i = 0; i < ctx.ticks(data.number('w_pyre_windup_s')) + Math.floor(span * .75); i++) step();
+  expect(state.shapes.some(s => s.weapon === pyre && s.phase === 'live')).toBe(true);
+  weapons.applyRecipe(state, ctx, weapons.readyRecipes(state, ctx).find(r => r.into === fusion)!);
+  const spawn = (x: number, y: number, hp: number) => enemies.spawn(state, ctx, {
+    body: 'enemy_la1_boar_raider', form: 'regular', hpMult: 1, hp, slot: -1, pos: { x, y },
+  });
+  const damage = data.number('f_frostfire_damage');
+  const shattered = damage * data.number('f_frostfire_shatter_mult');
+  const frozen = spawn(-1.5, 0, damage + shattered), ice = spawn(0, 1.5, 1);
+  const startX = frozen.pos.x;
+  const { frames } = JSON.parse(readFileSync('public/assets/common/pack.json', 'utf8'));
+  const paint = weaponLines(k => frames[k]).find(l => l.look === fusion)!.painter;
+  const death = deathPainter(k => frames[k]);
+  const hits: number[][] = [], kills: string[][] = [];
+  let shatters = 0;
+  let entrant = -1;
+  register('shape', fusion, 'fusion', paint);
+  try {
+    for (let i = 0; i < span * 2; i++) {
+      if (i === span) entrant = spawn(-1.5, .9, 500).id;
+      const events = step();
+      const rows = scene.list(state, 1);
+      if (!i) expect(state.shapes.some(s => s.weapon === pyre && s.phase === 'live')).toBe(true);
+      for (const e of events) {
+        if (e.type === 'enemyHit' && e.weapon === fusion && !e.kind) {
+          if (e.id === frozen.id && i < span) expect(e.pos.x).not.toBe(startX);
+          hits.push([e.id, e.amount]);
+        }
+        if (e.type === 'enemyKilled' && e.weapon === fusion) {
+          const burst = rows.find(r => r.kind === 'burst' && r.x === e.pos.x && r.y === e.pos.y)!;
+          const rec = recorder();
+          death(burst, { ...rec.sink, now: state.clock.tick });
+          kills.push([...new Set(rec.pictures.filter(p => p.alpha > 0).map(p => p.frame))].sort());
+        }
+      }
+      for (const item of rows.filter(r => r.look === fusion && r.state === 'shatter' && r.stateSince === state.clock.tick)) {
+        const rec = recorder();
+        paint(item, { ...rec.sink, now: state.clock.tick });
+        expect(events).toContainEqual(expect.objectContaining({ type: 'enemyHit', id: frozen.id, pos: { x: item.x, y: item.y } }));
+        expect(rec.pictures.some(p => p.frame === 'fx-horn/front-a' && p.alpha > 0)).toBe(true);
+        shatters++;
+      }
+    }
+    expect(hits).toEqual([[frozen.id, damage], [ice.id, 1], [frozen.id, shattered], [entrant, damage]]);
+    expect(shatters).toBe(1);
+    expect(kills).toEqual([['fx-horn/front-a', 'fx-horn/front-b'], ['fx-fireball/blast']]);
+  } finally {
+    unregister('shape', fusion, 'fusion');
+  }
+});
 
 it('centres the first Frostfire bands on the moving rider and shatters at contact after a live Pyre', () => {
   const pyre = 'pyre_nova', horn = 'frost_horn', fusion = 'frostfire_maelstrom';
