@@ -356,6 +356,8 @@ export function guardSpark(book: FrameBook, settings: SettingsOf, unitL: number)
  */
 export function steelDeath(book: FrameBook, settings: SettingsOf, unitL: number, facts: DeathFacts = {}): WorldPainter {
   return (item: WorldItem, sink: WorldSink): void => {
+    // The Curse's own lethal hop is painted by rotBurst, not a second steel impact.
+    if (item.state === 'blight_curse') return;
     // `life`: the share of the burst's shown life; `t`: the share of the death inside it (facts.clipShare)
     const life = clamp01(item.t);
     const share = clipShareOf(facts.clipShare);

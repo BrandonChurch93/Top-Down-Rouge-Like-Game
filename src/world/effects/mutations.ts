@@ -1333,7 +1333,7 @@ export function rotBurst(book: FrameBook, settings: SettingsOf, boxOf: BodyBoxOf
   // over that share and lays nothing after it ("last no longer than the death", O1056)
   const share = clipShareOf(clipShare);
   return (item: WorldItem, sink: WorldSink): void => {
-    if (item.state !== MUTATION_BLIGHT) return;
+    if (item.state !== MUTATION_BLIGHT && item.state !== 'blight_curse') return;
     const t = clamp01(clamp01(item.t) / share);
     if (t >= 1) return;
     const bright = clamp01(settings(sink).brightness);

@@ -30,7 +30,7 @@ import { lungeContact, lungeFront } from './lunge-contact';
 import { travelContact } from './travel-contact';
 import { flatRootLock } from '../../world/marks/flat-roots';
 import { CINDER_FALL } from '../../world/marks/cinder-card';
-import { BELL_LOOK, CATHEDRAL_LOOK, COMET_LOOK, FLAIL_LOOK, HORN_LOOK, HUNT_LOOK, LANCE_LOOK, PYRE_LOOK, RAY_LOOK, SNARES_SPRUNG_OVER_THE_BODIES, hazardLookParts } from './kinds';
+import { BELL_LOOK, CATHEDRAL_LOOK, COMET_LOOK, CURSE_LOOK, FLAIL_LOOK, HORN_LOOK, HUNT_LOOK, LANCE_LOOK, PYRE_LOOK, RAY_LOOK, SNARES_SPRUNG_OVER_THE_BODIES, hazardLookParts } from './kinds';
 import type { AshBody, BlastBody, DeadBody } from './bodies';
 import { dreadStandard } from './body-box';
 import { bossBodyCues, bossFloorCues } from './boss-cues';
@@ -3072,6 +3072,8 @@ export class SceneModel {
         // burst, which is laid outside that layer at every death; the line's ground shape stays in it.
         const line = lineAbout(state, e.tick, e.pos.x, e.pos.y);
         if (line !== undefined) fx.line = line;
+        // Keep a lethal Curse distinct from a mutation spread or a scripted clear.
+        if (e.credit && !e.burning && e.weapon === CURSE_LOOK) fx.said = CURSE_LOOK;
         break;
       }
       case 'riderHit': {
