@@ -103,16 +103,18 @@ function perch(f: Fire, d: Pick<Dive, 'falcon' | 'count'>): Vec {
   return { x: at.x + num('w_falcons_orbit_L') * cos(a), y: at.y + num('w_falcons_orbit_L') * sin(a) };
 }
 
-// The Hunt's rising bird and its target both give a tell circle. Identify
-// the bird by its actual dive, even when it launched before the fusion.
+// The rising bird and its target both give a tell circle. Match the dive
+// even when Collect changed the flock during the attack.
 export function huntRise(state: State, sh: WeaponShape): { flyAt: Tick; target: Vec } | undefined {
   const slot = state.build.weapons[sh.slot];
-  if (slot?.item !== 'the_wild_hunt') return;
-  const flock = slot.own[sh.weapon === 'storm_falcons' ? 'pendingFalcons' : 'flock'] as JsonObject | undefined;
+  if (!slot || sh.phase !== 'tell') return;
+  const flock = slot.item === 'storm_falcons' && slot.form === 'evolved' ? slot.own
+    : slot.item === 'the_wild_hunt' ? slot.own[sh.weapon === 'storm_falcons' ? 'pendingFalcons' : 'flock'] as JsonObject
+    : undefined;
   const ids = state.build.own['shapeIds'] as JsonObject | undefined;
   const dives = flock?.['dives'] as Dive[] | undefined;
   const d = dives?.find(d => d.born === sh.from && ids?.[`${sh.weapon}|dive${d.falcon}@${d.born}`] === sh.id);
-  if (!d || sh.phase !== 'tell') return;
+  if (!d) return;
   const foe = state.enemies.find(e => e.id === d.target);
   return { flyAt: d.flyAt, target: standing(foe) ? foe.pos : { x: d.tx, y: d.ty } };
 }

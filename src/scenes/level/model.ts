@@ -2743,10 +2743,9 @@ export class SceneModel {
       } else if (follows) {
         seen.dx = it.x - px;
         seen.dy = it.y - py;
-        // Hold the dive direction through impact. Only the Hunt needs it
-        // in flight too, to carry the rising bird through release.
+        // Keep the rising bird visible through release and impact.
         if ((sh.weapon === 'the_wild_hunt' || (sh.weapon === 'storm_falcons' &&
-            (!sh.flight || state.build.weapons[sh.slot]?.item === 'the_wild_hunt'))) &&
+            (!sh.flight || state.build.weapons[sh.slot]?.form !== 'base'))) &&
             sh.shape.kind === 'circle' && sh.phase === SHAPE_LIVE &&
             sh.what === undefined && (seen.dx !== 0 || seen.dy !== 0)) {
           it.falconApproach = Math.atan2(seen.dy, seen.dx);
@@ -7096,7 +7095,8 @@ export class SceneModel {
         const perch = this.shapesSeen.get(shot.id)?.perch;
         if (perch) for (let j = overStart; j < i; j++) {
           const home = this.pool[j]!;
-          if (home.look !== 'the_wild_hunt' || home.endAt !== undefined || home.state !== 'armed' || !home.what?.startsWith(perch)) continue;
+          if (home.look !== 'the_wild_hunt' && !(home.look === 'storm_falcons' && home.form === 'evolved')) continue;
+          if (home.endAt !== undefined || home.state !== 'armed' || !home.what?.startsWith(perch)) continue;
           // The live flock is listed before spent strikes. Keep one bird
           // in transit until it reaches its own moving perch, not the saddle.
           home.state = 'reserved';

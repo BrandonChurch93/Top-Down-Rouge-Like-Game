@@ -214,6 +214,7 @@ export function stormFalcon(book: FrameBook, settings: SettingsOf, facts: Falcon
     if (share > 0) sink.picture(name, x, y, sx, sy, rot, WHITE, alpha * FALCONS.glow * share, f.ax, f.ay, true);
   };
   return (item: WorldItem, sink: WorldSink): void => {
+    if (item.state === 'reserved') return;
     if (item.shape !== 'circle' || !(item.size > 0) || !(facts.partRadiusL > 0)) return;
     if (item.state === 'rise') {
       // Rise above the perch, folding into the dive. No floor paint or
