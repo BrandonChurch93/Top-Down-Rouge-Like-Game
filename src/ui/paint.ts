@@ -639,15 +639,14 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   // THE ROW'S WORD OF ITS PAGE (`ScreenTeller`): the screen that stands, as last read: at boot, here, and at
   // every telling (`hold`), not between; null where none is told.
   let pageTold: string | null = pages === null ? null : pages();
-  // The Forge and Stable backdrops can arrive after the controls.
+  // The Forge, Stable and finale backdrops can arrive after the controls.
   // Keep mount bodies mandatory and driven captures complete.
   const scenery = new Set(behind && pages ? Object.entries(register.parts)
-    .filter(([key]) => key.startsWith('art.forge.') || key.startsWith('art.stall.'))
+    .filter(([key]) => key.startsWith('art.forge.') || key.startsWith('art.stall.') || key.startsWith('art.ending.'))
     .map(([, part]) => addressOf(part.file)) : []);
-  // Both paintings are in the shared over/menu kit, but neither is drawn
-  // on the road from Victory to Ride Out. Their own screens still wait.
+  // Forge cards aren't drawn on the road from Victory to Ride Out.
   const sidePaintings = new Set(behind && pages ? Object.entries(register.parts)
-    .filter(([key]) => key.startsWith('art.forge_card.') || key.startsWith('art.ending.'))
+    .filter(([key]) => key.startsWith('art.forge_card.'))
     .map(([, part]) => addressOf(part.file)) : []);
   // The key label and the result controls are separate from these paintings.
   // Live play can paint them late. Driven captures still need the full kit.
@@ -1258,9 +1257,8 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   const takePicture = (address: string): Promise<void> | undefined => {
     if (textures.has(address) || faults.includes(address)) return;
     ask(address);
-    // The Boar and Continue are separate from LA1's shared map backdrop.
-    // Keep the request for the map, without freezing the live reward page.
-    if (behind && pages?.() === 'mount_won' && address === FIRST_MAP_GROUND) return;
+    // The reveal and Continue are separate from the land's map backdrop.
+    if (pages?.() === 'mount_won' && background(address)) return;
     return coming.get(address);
   };
   const asked: NonNullable<Kit['asked']> = purpose => Promise.all(

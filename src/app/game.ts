@@ -518,7 +518,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       // The reveal's full painting can still be in flight when the player
       // selects the new mount. Its field sprite is loaded by the world.
       if (id === 'mount_won') kit.rewardMount?.((core.view() as { mount: string } | undefined)?.mount ?? null);
-      else if ((!state || state.run.end) && id !== 'world_map' && id !== 'land_view' && !onLoadout(id)) kit.rewardMount?.(null);
+      else if ((!state || state.run.end) && id !== 'campaign_ending' && id !== 'credits'
+          && id !== 'world_map' && id !== 'land_view' && !onLoadout(id)) kit.rewardMount?.(null);
       if (id === 'resume_panel') retryResumeWeapons();
       pagedOn = id;
       pagedWord = pageRows(kit.register, id).join('\n');
