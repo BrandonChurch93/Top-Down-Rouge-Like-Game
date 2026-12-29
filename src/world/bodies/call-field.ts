@@ -6,6 +6,27 @@ import { FLAG } from '../sheets/words';
 export function callBend(item: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
   const { card, state, stateSince, until, look } = item;
+  if (state === 'recover' && card === 'Solar Standard, Sun-Priestess' && item.liveAt !== undefined &&
+      look === 'enemy_la4_sun_priestess' && (key.endsWith('/' + look) || key.endsWith('/' + look + '_strike')) &&
+      item.deadAt === undefined && !(item.flags & (FLAG.reduceMotion | FLAG.stunned | FLAG.leaving | FLAG.untargetable)) &&
+      sink.now !== undefined && until !== undefined && sink.now >= item.liveAt && sink.now < until) {
+    // The planted zone takes over from the strike mark. Keep the shaft
+    // fixed while the sleeve snaps back, then gather the hem into the glide.
+    const p = (sink.now - item.liveAt) / (until - item.liveAt);
+    const release = Math.sin(Math.PI * Math.min(1, p * 2));
+    const glide = Math.sin(Math.PI * Math.max(0, (p - .15) / .85)) ** 2;
+    const points = [];
+    for (const v of [0, .23, .5, .72, .9, 1]) {
+      for (const u of [0, .35, .47, .58, .76, 1]) {
+        const body = u >= .58 && v >= .23;
+        const sleeve = u === .58 && v === .5;
+        const hem = v >= .72 && v < 1;
+        points.push({ u, v, du: body ? (sleeve ? .048 * release : 0) + (hem ? .115 : .078) * glide : 0,
+          dv: body && hem ? -.044 * glide : 0 });
+      }
+    }
+    return { from: 0, to: 0, dx: 0, dy: 0, pins: { columns: 6, points } };
+  }
   const lowerPipes = state === 'recover' && card === 'Rally, War Banner' && item.form === 'regular' &&
     look === 'enemy_la7_gloom_piper' && (key.endsWith('/' + look) || key.endsWith('/' + look + '_strike'));
   if ((!lowerPipes && state !== 'tell' && state !== 'strike') || !card || item.glamour || item.deadAt !== undefined ||
