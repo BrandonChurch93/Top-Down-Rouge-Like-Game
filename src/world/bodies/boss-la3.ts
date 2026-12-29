@@ -9,6 +9,20 @@ const wall = [0, ticksOf(settingNumber('hydra.wall.second_volley_s'))];
 const fan = [0];
 const snap = ticksOf(0.16);
 
+// The Dread strike cut has two high jaws, two middle ones and two low.
+// Hold the middle pair against the first snap; the second uses all six.
+function wallHeads(spit: number, first: boolean): PictureBend['pins'] {
+  const points = [];
+  for (const v of [0, .24, .37, .52, .59, .68, .81, 1]) {
+    for (const u of [0, .35, .54, .7, .86, 1]) {
+      const middle = v === .37 ? u >= .86 : (v === .52 || v === .59) && u >= .54 && u <= .7;
+      const low = v > .59 && v < 1 && u >= .86;
+      points.push({ u, v, du: (middle && first ? -.075 : low ? .055 : 0) * spit, dv: 0 });
+    }
+  }
+  return { columns: 6, points };
+}
+
 export function bossBendLA3(item: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
   if (item.form !== 'boss' || item.deadAt !== undefined || item.pose === 'air' ||
@@ -25,6 +39,7 @@ export function bossBendLA3(item: WorldItem, sink: WorldSink, key: string,
   const load = Math.min(1, p * 1.4);
   const settle = 1 - p;
   let reach: number, drop: number;
+  let pins: PictureBend['pins'];
   if (item.state === 'tell' && key.endsWith(cut + '_tell')) {
     // The bell is already overhead. Lower it into the lane on rushes only.
     switch (card) {
@@ -56,6 +71,7 @@ export function bossBendLA3(item: WorldItem, sink: WorldSink, key: string,
       let index = shots.length - 1;
       while (index > 0 && t < shots[index]!) index--;
       const spit = Math.max(0, 1 - (t - shots[index]!) / snap);
+      if (card === 'M4' && spit > 0) pins = wallHeads(spit, index === 0);
       reach = -0.04 + (card === 'M4' && index === 1 ? 0.25 : 0.19) * spit;
       drop = (card === 'M2' && index < 2 ? -0.065 : 0.065) * spit;
     } else if (card === 'B2' || card === 'B3') {
@@ -85,6 +101,7 @@ export function bossBendLA3(item: WorldItem, sink: WorldSink, key: string,
   const v = -h * (hydra ? 0.51 : 0.56);
   const c = Math.cos(rot), s = Math.sin(rot);
   return {
+    ...(pins ? { pins } : {}),
     from: -h * (hydra ? 0.16 : 0.12), to: v,
     dx: h * reach * Math.cos(item.angle) + u * (1 - c) + v * s,
     dy: h * (drop + 0.5 * reach * Math.sin(item.angle)) + v * (1 - c) - u * s,

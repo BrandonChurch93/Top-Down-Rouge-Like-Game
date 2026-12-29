@@ -453,6 +453,8 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
         const hazard = addHazard(state, {
           ownerId: body.id, owner: 'boss', attack: card.name, class: card.class, phase: 'tell', shape: line,
           liveAt: from, endAt: from + strike, once: true, raw, own: {}, mark: boltMark(line, state.clock.tick),
+          // The Hydra locks the whole wall together, but spits on two beats.
+          ...(attack === 'wall' && changed?.delayS ? { strikeBeat: from === liveAt ? 1 : 2 } : {}),
         });
         own.shots.push({ id: hazard.id, attack, nth: nth + j, x0: l.x0, y0: l.y0, x1: l.x1, y1: l.y1, liveAt: from, endAt: from + strike, wideL: card.wideL });
         return;

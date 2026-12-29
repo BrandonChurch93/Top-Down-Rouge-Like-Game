@@ -816,8 +816,8 @@ export function thrownShot(item: WorldItem, sink: WorldSink, f: QuarrelFacts, na
   for (const p of parts) lay(sink, p, at.x, at.y, cos, sin, f.way, n.palette.bright, 1, bright, QUARREL.rimCopies);
   for (const p of parts) lay(sink, p, at.x, at.y, cos, sin, f.way, p.colour, 1, 0, 0);
   sink.picture(name, at.x, at.y, piece.wL, piece.hL, f.way, WHITE, 1, piece.ax, piece.ay);
-  if (name === SPIT && item.by === 'enemy_la3_fen_hydra_spawn' && item.card === 'M1') {
-    // Carry the pink lower-lip drop through the Five-Throat Fan. Keep the
+  if (name === SPIT && item.by === 'enemy_la3_fen_hydra_spawn' && (item.card === 'M1' || item.card === 'M4')) {
+    // Carry the pink lower-lip drop through the fan and wall. Keep the
     // shared spit cut's dark edge, its shadow and its clipped flight point.
     const x = at.x + cos * len * .25, y = at.y + sin * len * .25;
     const h = piece.hL;
