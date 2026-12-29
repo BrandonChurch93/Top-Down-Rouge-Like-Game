@@ -47,6 +47,13 @@ it('keeps inward arms legible through a late F3 wait until the entire rider clea
   expect(ring.r).toBeCloseTo(rim + rider/2);
   const waiting = paint();
   const arms = waiting.filter(p => p.shape === 'box');
+  // The pivot has crossed but the body has not. No stroke bars its
+  // bearing; the paired brackets must clear the mounted sprite.
+  expect(waiting.some(p => inPart(p, ring.x + rim + rider / 20, ring.y))).toBe(false);
+  for (const side of [-1, 1]) {
+    expect(arms.some(p => p.x > ring.x + rim * .9 &&
+      side * (p.y - ring.y) > 1.5 && side * (p.y - ring.y) < 2.3)).toBe(true);
+  }
   expect(arms.length).toBeGreaterThan(0);
   for (const arm of arms) {
     expect(arm.alpha).toBeGreaterThanOrEqual(.6);
