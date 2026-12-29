@@ -1,5 +1,5 @@
 import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
-import { kitNumber, settingNumber } from '../../data/index';
+import { kitNumber } from '../../data/index';
 import { ticksOf } from '../../sim/contract/ticks';
 import { FLAG } from '../sheets/words';
 
@@ -34,7 +34,8 @@ export function releaseBendLA2(item: WorldItem & { readonly lobThrown?: number |
   const elapsed = now-stateSince, t = elapsed/(until-stateSince);
   const arc = Math.sin(Math.PI*t), load = ease(t*1.3), settle = 1-ease(t);
   let from: number, to: number, push: number, drop: number;
-  let bank = 0, aim = item.angle;
+  let bank = 0;
+  const aim = item.angle;
   if (look === 'enemy_la2_rotcap_sporemother') {
     // The free hand lowers from the bulb to the empty sleeve below
     // the cap. Keep the two planted feet clear of the pitching sack.
@@ -108,7 +109,6 @@ export function releaseBendLA2(item: WorldItem & { readonly lobThrown?: number |
         case 'S1':
         case 'S4': {
           const second = card === 'S4' && item.run === 2;
-          if (second) aim += settingNumber('skylord.cross.angle_deg')*Math.PI/180;
           bank = (second ? -.085 : .055)*settle;
           push = tell ? -.065*load : .075+.045*arc;
           drop = tell ? -.15*load : -.065*settle+.09*ease((t-.72)/.28);

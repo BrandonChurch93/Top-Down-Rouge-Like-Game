@@ -108,24 +108,15 @@ export function bossBodyCues(it: DrawItem, state: State, fight: BossFight, e: En
       }
     }
   }
-  if (it.look === 'enemy_la7_deaths_head_moth' && it.card === 'S4' &&
-      it.state === 'strike' && fight.own.skylord) {
-    // The second arm stays a preview until the bank commits. The act keeps the first aim.
-    const { x0, y0, x1, y1 } = skylordOwn(fight).lane;
-    const dx = x1 - x0, dy = y1 - y0;
-    it.angle = Math.atan2(dy, dx);
-    if (Math.abs(dx) > facingDeadShare() * Math.hypot(dx, dy)) it.facing = dx < 0 ? -1 : 1;
-  }
-  if (it.look === 'enemy_la2_hollowmoon_owl' && it.card === 'S4' && fight.own.skylord) {
-    it.run = skylordOwn(fight).dive;
-  }
-  if ((it.look === 'enemy_la3_bloodfen_mosquito_queen' || it.look === 'enemy_la6_ember_wyrm') && it.card === 'S4' &&
-      it.state === 'strike' && fight.own.skylord) {
-    // The act retains the first aim. Only a committed bank replaces the live lane.
-    const { x0, y0, x1, y1 } = skylordOwn(fight).lane;
-    it.angle = Math.atan2(y1 - y0, x1 - x0);
-    if (it.look === 'enemy_la6_ember_wyrm' && Math.abs(x1 - x0) > facingDeadShare() * Math.hypot(x1 - x0, y1 - y0)) {
-      it.facing = x1 < x0 ? -1 : 1;
+  if (it.card === 'S4' && fight.own.skylord) {
+    const role = skylordOwn(fight);
+    if (it.look === 'enemy_la2_hollowmoon_owl') it.run = role.dive;
+    // The act keeps the first aim. Only the live lane turns the body, never the preview.
+    if (it.state === 'strike') {
+      const { x0, y0, x1, y1 } = role.lane;
+      const dx = x1 - x0, dy = y1 - y0;
+      it.angle = Math.atan2(dy, dx);
+      if (Math.abs(dx) > facingDeadShare() * Math.hypot(dx, dy)) it.facing = dx < 0 ? -1 : 1;
     }
   }
   if (it.card === 'Bo1' && it.state === 'tell' && fight.own.bombardier) {
