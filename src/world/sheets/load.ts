@@ -481,17 +481,18 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
   };
   const handoff = handoffs.get(source);
   handoffs.delete(source);
-  // A silent starter effect must not hold Ride for Pixi's two-minute
-  // backstop. Watch actual stream progress; a failed group is retried
-  // on the first live step via the normal loader at a fresh URL.
-  const watchEffects = starter && pack === 'common' && import.meta.env?.LOCAL_PLAY &&
+  // Watch silence, not elapsed time, including the required knight sheets
+  // on both the initial load and the automatic retry. Optional effects
+  // still retry through the normal loader on the first live step.
+  const watchStarter = starter && pack === 'common' && import.meta.env?.LOCAL_PLAY &&
     !onLoopback() && typeof createImageBitmap === 'function';
   const sheetOf = (i: number): Promise<Texture> => {
     const url = urls[i]!;
     const attempt = retries.get(url) ?? 0;
     const group = json.sheets[i]!.group;
-    if (watchEffects && !attempt && group?.startsWith('fx-') && first.includes(group)) {
-      return download(url, answer => {
+    const src = attempt ? `${url}?retry=${attempt}` : url;
+    if (watchStarter && (group === undefined || (!attempt && group.startsWith('fx-') && first.includes(group)))) {
+      return download(src, answer => {
         if (!answer.ok) throw new Error(`The sheet ${url} did not load (${answer.status}).`);
         return answer.blob();
       }).then(bytes => {
@@ -501,7 +502,7 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
           void pending.then(sheet => unload(i, sheet), () => {});
         }, () => until);
       }).catch(error => {
-        if (!retries.has(url)) retries.set(url, 1);
+        if ((retries.get(url) ?? 0) === attempt) retries.set(url, attempt + 1);
         throw error;
       });
     }
@@ -521,7 +522,7 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
         });
       });
     }
-    const src = sources[i] = attempt ? `${url}?retry=${attempt}` : url;
+    sources[i] = src;
     const pending = Assets.load<Texture>({ alias: alias(src), src, data: { scaleMode: 'linear', autoGenerateMipmaps: mipmaps, ...addressOf(json.sheets[i]!.repeat) } });
     let interrupted = false;
     const run = bounded(pending, () => {
