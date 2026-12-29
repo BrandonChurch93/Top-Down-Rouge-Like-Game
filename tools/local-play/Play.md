@@ -27,7 +27,9 @@ Files you pick or drop stay in this tab only. Nothing is uploaded or added to yo
 
 ### Keep music between launches
 
-Before starting the Mac launcher, create a folder named `Dusk Music` next to `Game`, not inside it. Put one copy per music ID directly inside, for example `Dusk Music/S027.wav` and `Dusk Music/S001.mp3`. Use regular files, not links or subfolders. The launcher checks this folder at startup. Click or press a game control as usual; you don't need to drop the files again after a reload.
+Before starting the Mac launcher, create a folder named `Dusk Music` next to `Game`, not inside it. Put one file per destination directly inside, for example `Dusk Music/S027.wav` and `Dusk Music/Dusk Knight - Music - Land 1 Borderland Keep.mp3`. Use regular files, not links or subfolders.
+
+The launcher checks this folder at startup. It accepts the same music-plan names as the picker. If two files match a place, a cue ID such as `S001.mp3` takes priority over a name. Click or press a game control as usual; you don't need to drop the files again after a reload.
 
 Folder music takes priority over drops with the same ID. To change or remove it, first **Save and Leave** any active ride, close the tab and stop the launcher with Control-C. Replace the files or move the folder away, then start the launcher again. When upgrading, move the folder beside the new `Game` folder yourself.
 

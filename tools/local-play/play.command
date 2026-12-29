@@ -86,13 +86,32 @@ my $update_notice = 0;
 my $music = "$FindBin::Bin/Dusk Music";
 my %tracks;
 if (!-l $music && -d $music && opendir(my $dir, $music)) {
+    # Match only complete handover names, as in player-music.mjs. A direct
+    # ID wins over a named copy regardless of the filesystem's listing order.
+    my %places = (
+        'title and menus' => 'S027', 'menu' => 'S027', 'title' => 'S027',
+        'boss fights' => 'S018', 'boss' => 'S018', 'lord fights' => 'S020', 'lord' => 'S020',
+        'dawn archon' => 'S021', 'victory' => 'S024', 'win' => 'S024', 'defeat' => 'S026', 'loss' => 'S026',
+        'world map' => 'S028', 'store' => 'S029', 'campaign ending' => 'S032', 'ending' => 'S032', 'credits' => 'S033',
+    );
+    my @lands = ('borderland keep', 'blackwood weald', 'blighted mire', 'scorched wastes',
+                 'frostpeak pass', 'ashen citadel', 'gloaming glade', 'highdawn terrace');
+    for my $n (1 .. scalar @lands) {
+        my $land = $lands[$n - 1];
+        $places{$_} = "S00$n" for ($land, "land $n $land", "land $n · $land");
+    }
     while (defined(my $name = readdir $dir)) {
-        next unless $name =~ /\A(S0(?:0[1-8]|1[89]|2[0-9]|3[0-3]))\.(mp3|wav|m4a|ogg|flac)\z/iaa;
-        my ($id, $format) = (uc $1, lc $2);
+        next unless $name =~ /\A(?:(S0(?:0[1-8]|1[89]|2[0-9]|3[0-3]))|Dusk Knight - Music - (.+))\.(mp3|wav|m4a|ogg|flac)\z/iaa;
+        my ($code, $place, $format) = ($1, $2, lc $3);
+        my $id = defined $code ? uc $code : $places{lc $place};
+        next unless $id;
         my $file = "$music/$name";
         next if -l $music || -l $file || !-f $file || !-r $file;
-        next if $tracks{$id} && $tracks{$id}{file} lt $file;
-        $tracks{$id} = { file => $file, format => $format };
+        my $priority = defined $code ? 1 : 0;
+        if (my $old = $tracks{$id}) {
+            next if $old->{priority} > $priority || ($old->{priority} == $priority && $old->{file} lt $file);
+        }
+        $tracks{$id} = { file => $file, format => $format, priority => $priority };
     }
     closedir $dir;
 }
