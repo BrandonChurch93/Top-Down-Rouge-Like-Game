@@ -4,6 +4,7 @@
 // `confirmImport`); what is here turns the save's answer into the view the binder lays.
 import * as bring from '../ui/binders/import_save';
 import type { CodeFacts } from '../ui/binders/fixtures/account';
+import { firstRide } from '../ui/binders/g2/ride';
 import { LANDS, clearedIn, isOpen } from '../ui/binders/world_map';
 import type { MapView } from '../ui/binders/world_map';
 import type { CodeFault, ImportPreview, Preview } from './save/index';
@@ -36,12 +37,15 @@ export function factsOf(preview: Preview): CodeFacts {
   const first = LANDS[0]!;
   const map: MapView = { gold: null, cleared, knight: first.number, picked: first.number, lifting: null };
   const furthest = LANDS.filter((land) => isOpen(map, land.number)).at(-1) ?? first;
+  // The preview shows permanent ownership, not just the unlocks recorded
+  // after the first ride. Some saves already list the free equipment.
+  const { mount, starter } = firstRide();
   return {
     version: preview.version,
     furthest: { land: furthest.code, cleared: clearedIn(map, furthest.number) },
     gold: preview.gold,
-    mounts: [...preview.mounts],
-    weapons: [...preview.weapons],
+    mounts: [...new Set([mount, ...preview.mounts])],
+    weapons: [...new Set([starter, ...preview.weapons])],
   };
 }
 

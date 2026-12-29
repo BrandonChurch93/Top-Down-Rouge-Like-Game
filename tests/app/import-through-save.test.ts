@@ -32,6 +32,7 @@ import type { ImportView } from '../../src/ui/binders/import_save';
 import { MAIN_MENU as TO_MAIN } from '../../src/ui/binders/title';
 import { choiceValue, settingRows } from '../../src/ui/settings-rows';
 import { LANDS } from '../../src/ui/binders/world_map';
+import { firstRide } from '../../src/ui/binders/g2/ride';
 import { makeCore, quietField, SEED, toDefeat, windowOf } from './helpers';
 import { browser } from './stand-ins';
 
@@ -133,6 +134,20 @@ describe('OWED O355, SCREENS-menus.md l.547: the box of Import Save takes a code
 });
 
 describe('OWED O355, H8 l.133: CONTINUE has the save read the code', () => {
+  it('counts the free mount and starter alongside earned mounts in the import preview', async () => {
+    const first = firstRide();
+    const earned = [...knownIds().mounts].find(id => id !== first.mount)!;
+    const { code } = await profile(draft => {
+      draft.clears[FIRST.code] = FIRST.levels.map(l => l.level);
+      draft.unlocks.mounts.push(earned);
+    });
+    const at = await page();
+    toImport(at.core);
+    at.core.paste(code);
+    at.core.act(CONTINUE);
+    expect(view(at.core).facts).toMatchObject({ mounts: [first.mount, earned], weapons: [first.starter] });
+  });
+
   it('a good code opens the preview of what it holds: version, furthest open land and its clears, gold, mounts, weapons; and nothing is changed', async () => {
     const at = await page();
     const { code } = await early();
