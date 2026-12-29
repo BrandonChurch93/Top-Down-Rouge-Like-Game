@@ -277,17 +277,23 @@ export function toldWay(e: Enemy): { x: number; y: number } | undefined {
   return way !== undefined && (way.x !== 0 || way.y !== 0) ? way : undefined;
 }
 
+// G1 calls in all directions. G2's crouch already carries the next lane's
+// aim, G3 keeps its slam, and G4's safe rear depends on its shield facing.
+const directionalGiantCards = new Set([
+  'Giant Hook, inherited giant Swarmer move',
+  'Giant Cut-in, inherited giant Pack Flanker move',
+  'Giant Ram, inherited giant Telegraphed Charger move',
+  'Giant Shield Shove, inherited giant Heavy Shieldbearer move',
+  'G2', 'G3', 'G4',
+]);
+
 /**
- * The side a body looks to with nothing remembered of it: the way it is told to face; not told, the way it
+ * The side a body looks to with nothing remembered of it: a locked aim first, then the way it is told to face; not told, the way it
  * moves; one that stands, to the rider.
  */
 export function facingAtFirst(e: Enemy, riderX: number, x: number = e.pos.x): 1 | -1 {
-  // A first look mid-Hook, during a Ram tell or on a chain's last crouch has no
-  // remembered wind-up. A rider behind the locked attack cannot turn it.
-  const giantLock = e.act && TURN_LOCKED_STATES.includes(e.act.state) &&
-    ((e.body === 'enemy_la1_giant_boar_raider' && e.act.card === 'Giant Hook, inherited giant Swarmer move') ||
-     (e.body === 'enemy_la5_giant_glacial_ram' && e.act.card === 'Giant Ram, inherited giant Telegraphed Charger move') ||
-     (e.body === 'enemy_la5_giant_snow_stalker' && e.act.card === 'G2'));
+  const giantLock = e.form === 'giant' && e.act && TURN_LOCKED_STATES.includes(e.act.state)
+    && directionalGiantCards.has(e.act.card);
   if (e.act && (giantLock || buriedCrown(e))) {
     const side = aimSide(e.act, facingDeadShare());
     if (side) return side;
