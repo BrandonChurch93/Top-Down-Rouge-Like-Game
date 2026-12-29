@@ -15,6 +15,25 @@ function ease(t: number): number {
   return u * u * (3 - 2 * u);
 }
 
+// The regular willow cut holds one hand high on the right and the other
+// low on the left. Open the reach in W2, then tremble against the taut
+// threads in W4 without rocking the mask or either overhead hoop.
+function willowHands(t: number): NonNullable<PictureBend['pins']> {
+  const draw = .075 * (1 - ease((t - .25) * 4));
+  const hold = Math.max(0, (t - .75) * 4);
+  const shake = .018 * Math.sin(hold * 6 * Math.PI) * ease(hold * 4);
+  const points = [];
+  for (const v of [0, .11, .2, .3, .35, .39, .47, .56, .78, 1]) {
+    for (const u of [0, .1, .34, .68, .9, 1]) {
+      const high = u >= .9 && v >= .11 && v <= .3;
+      const low = u <= .1 && v >= .3 && v <= .47;
+      const side = high ? 1 : low ? -1 : 0;
+      points.push({ u, v, du: -side * draw, dv: side * (draw * .4 + shake) });
+    }
+  }
+  return { columns: 6, points };
+}
+
 /** Keep the heel planted. Raise releases on the birth tick, not at the
  * end of the strike cut. Ground cues belong entirely to the hazards. */
 export function raiseBend(item: WorldItem, sink: WorldSink, key: string,
@@ -63,5 +82,7 @@ export function raiseBend(item: WorldItem, sink: WorldSink, key: string,
   // hand it back as the caster returns to its walking pose.
   const counter = item.state === 'recover' ? 1 - ease(t / 0.83) : 1;
   return { from: -root * h, to: -shoulder * h,
+    ...(hoop && item.form === 'regular' && item.state === 'tell' && key.endsWith('_tell')
+      ? { pins: willowHands(t) } : {}),
     dx: h * (Math.sign(w) * across - Math.sin(rot) * shoulder * counter), dy: h * down };
 }
