@@ -1,6 +1,7 @@
 import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
 import { FLAG } from '../sheets/words';
 import { effects } from '../effects/said';
+import { lancerPoint } from './melee-la8';
 
 // Height above planted feet: start of flex, leading row, travel in frame heights.
 // Leave the scorpion's tail above the moving pincers and the lance shaft rigid.
@@ -91,6 +92,13 @@ export function ramBend(item: WorldItem, sink: WorldSink, key: string,
   const bend: PictureBend = { from: -feet * h, to: -head * h,
     dx: h * (reach * (ux * along + turn) - Math.sin(rot) * head),
     dy: h * (reach * uy * along + down) };
+  // A vertical Ram otherwise carries the standing blade outside the
+  // stripe. Turn only the steel; keep the existing tuck and drive.
+  if (item.form === 'regular' && key === 'field-la8/enemy_la8_dawn_lancer' &&
+      item.state !== 'recover' && Math.abs(uy) > .99) {
+    const pins = lancerPoint(item, key, w, h, rot)?.pins;
+    if (pins) return { ...bend, pins };
+  }
   if (item.form === 'regular' && item.state === 'recover' && key.endsWith('/enemy_la8_dawn_lancer')) {
     const pins = uncouch(t);
     if (pins) return { ...bend, pins };

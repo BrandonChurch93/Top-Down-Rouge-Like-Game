@@ -2,9 +2,9 @@ import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
 import { FLAG } from '../sheets/words';
 import { settingNumber } from '../../data/settings';
 
-// G3 before the giant sheets arrive. Separate the bronze head at the
+// Resident Ram and G3. Separate the bronze head at the
 // glove with repeated UV seams: no stretched triangles across the tabard.
-function breakerPoint(item: WorldItem, key: string, w: number, h: number, rot: number): PictureBend | undefined {
+export function lancerPoint(item: WorldItem, key: string, w: number, h: number, rot: number): PictureBend | undefined {
   const base = 'field-la8/enemy_la8_dawn_lancer';
   // Grip, blade bounds and point on each 192x127 painting.
   const cut = key === base ? [116, 45, 33, 55, 190, 40] as const
@@ -125,7 +125,7 @@ export function meleeBendLA8(item: WorldItem, sink: WorldSink, key: string,
   if (item.form === 'giant' && item.look === 'enemy_la8_giant_dawn_lancer' && item.card === 'G3' &&
       (item.state === 'tell' || item.state === 'strike' || item.state === 'slam' || item.state === 'recovery') &&
       item.deadAt === undefined && !(item.flags & (FLAG.stunned | FLAG.leaving)))
-    return breakerPoint(item, key, w, h, rot);
+    return lancerPoint(item, key, w, h, rot);
   const wheel = item.card === 'Cut-in, Pack Flanker';
   if (item.deadAt !== undefined ||
       item.flags & (FLAG.reduceMotion | FLAG.stunned | FLAG.leaving) ||
