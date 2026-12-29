@@ -170,7 +170,8 @@ function striking(state: string | undefined): boolean {
 function releasing(item: WorldItem, state: string | undefined, since: number | undefined, at: number): boolean {
   // Erupt already shows the whole breakout. Set the claws down when the
   // fissure clears instead of holding a second rise over safe boards.
-  if (item.look === 'enemy_la3_mud_lurker' && item.card === 'Erupt, Burrower') return false;
+  if (item.card === 'Erupt, Burrower' &&
+      (item.look === 'enemy_la2_root_creeper' || item.look === 'enemy_la3_mud_lurker')) return false;
   // Antler Rush brakes on arrival, including a short run into the rim.
   if (item.look === 'enemy_la2_the_horned_warden' && item.card === 'W1') return false;
   // These are sustained attacks. Lower the blades at the Champion's pivot
@@ -461,6 +462,14 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
       lift *= 1 - (dead && !lord ? drop : fall);
     }
     if (dead) alpha *= 1 - (lord ? clamp(age / life) : clamp((fall - 0.4) / 0.6));
+  } else if (item.digProgress !== undefined && !figure && item.look === 'enemy_la2_root_creeper') {
+    // Brace on the root mound, hook the beak down, then pull the back
+    // below the claws. Keep the last targetable tick above the wake.
+    const beat = item.digProgress * 3;
+    const brace = clamp(beat), hook = clamp(beat - 1), sinkIn = clamp(beat - 2);
+    lift = 0;
+    lean = quiet ? .09 : -.10 * brace + .36 * hook - .18 * sinkIn;
+    stretch = quiet ? .84 : 1 - .14 * brace - .19 * hook - .42 * sinkIn;
   } else if (mudDig) {
     // Keep both claws planted. Brace, fold the head down, then bob once.
     const beat = item.digProgress! * 3;
