@@ -1,11 +1,26 @@
 import type { WorldSink } from '../../contracts/world';
+import type { PictureSink } from '../../scenes/level/table';
+import { frameInfo } from '../sheets/pack';
+import { cutting } from './hole';
+
+const strike = 'field-la2/enemy_la2_hollow_sentinel_strike';
 
 /** Twin Root Hammer: two fixed bites in the soil; only the splinters travel. */
-export function smashLA2(sink: WorldSink, x: number, y: number, r: number, t: number): void {
+export function smashLA2(sink: WorldSink & Pick<PictureSink, 'part'>, x: number, y: number, r: number, t: number): void {
   if (!(r > 0 && t >= 0 && t < 1)) return;
   const hold = Math.min(1, (1 - t) * 4);
+  const art = sink.part && frameInfo(strike);
   for (let side = -1; side <= 1; side += 2) {
     const palm = x + side * 0.28 * r;
+    // EN22-3: mirror the free root hand, not the one across the feet.
+    // (236,158)..(320,242) stops just below the long middle claw.
+    const cy = y + .045 * r, half = .24 * r;
+    if (sink.part && art && art.w === 320 && art.h === 260 && !cutting(sink, palm, cy, Math.SQRT2 * half)) {
+      const scale = half / 42;
+      sink.part(strike, palm, cy, side * art.w * scale, art.h * scale, side * .22, 0xffffff, hold,
+        278 / art.w, 200 / art.h, false, palm - half, cy - half, palm + half, cy + half);
+      continue;
+    }
     sink.add('disc', palm, y - 0.06 * r, 0.235 * r, 0.19 * r, side * 0.22, 0x281910, 0.86 * hold);
     // Three hooked furrows fan out of each palm. Mirror the broken painted
     // edge so the pale wood curls back towards the centre on both hands.
