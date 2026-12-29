@@ -79,7 +79,7 @@ export function eliteLA7(it: WorldItem, sink: WorldSink, key: string,
   const hunter = card === vault || card === orbit;
   if (!hunter && card !== snare && card !== volley) return;
   const body = hunter ? 'huntsman_of_the_glade' : 'armillary_countess';
-  const standing = hunter && key === 'field-la7/enemy_la7_huntsman_of_the_glade';
+  const standing = key === 'field-la7/enemy_la7_' + body;
   if (!standing && !key.endsWith('/enemy_la7_' + body + (strike ? '_strike' : '_tell'))) return;
   const veteran = key.startsWith('field-la7-veteran/');
   const start = it.stateSince ?? 0;
@@ -89,6 +89,8 @@ export function eliteLA7(it: WorldItem, sink: WorldSink, key: string,
   if (standing) {
     if (it.glamour || it.stateSince === undefined || it.until === undefined || sink.now === undefined ||
         sink.now < start || sink.now >= it.until) return;
+  }
+  if (standing && hunter) {
     // The 297 × 320 field cut already carries the complete bronze spear
     // and two wrist chains. Continue only the point or the lower loose end.
     const spear = card === vault;
@@ -162,11 +164,13 @@ export function eliteLA7(it: WorldItem, sink: WorldSink, key: string,
   } else {
     // The veteran's extra rim has a different centre. Work on the inner
     // wire only, keeping her mask and the outer echo hoop uncovered.
-    const u = veteran ? (strike ? 129 : 130) : (strike ? 152 : 153);
-    const v = veteran ? (strike ? 154 : 49) : (strike ? 154 : 32);
+    // The upright 243 × 320 orb stays above the glove on both beats.
+    // Map its centre and rim into the same units as the action cuts.
+    const u = standing ? 201/243*183 : veteran ? (strike ? 129 : 130) : (strike ? 152 : 153);
+    const v = standing ? 82/320*240 : veteran ? (strike ? 154 : 49) : (strike ? 154 : 32);
     const split = card === volley;
-    const rx = split ? 21 : 35;
-    const ry = split ? (strike ? 37 : 28) : 12 - 7 * p;
+    const rx = standing ? 32/243*183 : split ? 21 : 35;
+    const ry = split ? (standing ? 24 : strike ? 37 : 28) : 12 - 7 * p;
     // Hollow metal wire: outline the whole sweep first, then lay the silver.
     for (const edge of [true, false]) {
       for (let i = 0; i < 16; i++) {
