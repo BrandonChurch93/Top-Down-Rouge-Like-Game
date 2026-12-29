@@ -6,6 +6,29 @@ import { FLAG } from '../sheets/words';
 const riseTicks = ticksOf(.3);
 const fanKey = cueNumber('B317', 'lostInTheDustKey');
 const eyesKey = cueNumber('B319', 'lostInTheDustKey');
+
+// The final search turn lights the hindwing spots, not the skull or the
+// cloud. Track both rows of the landed cut through the turn and hit bend.
+export function mothSearchEyes(item: WorldItem, sink: WorldSink, key: string,
+  x: number, y: number, w: number, h: number, rot: number, bend?: PictureBend): void {
+  if (item.state !== 'beat' || !(item.flags & FLAG.open) || !key.endsWith('_open') ||
+      item.stateSince === undefined || item.until === undefined || sink.now === undefined ||
+      item.flags & (FLAG.reduceMotion | FLAG.stunned) || sink.flashing === 'off') return;
+  const phase = (sink.now - item.stateSince) * fanKey / (item.until - item.stateSince) - (eyesKey - 1);
+  if (!(phase > 0 && phase < 1)) return;
+  const light = Math.sin(Math.PI * phase) * (sink.flashing === 'reduced' ? .35 : 1);
+  // Keep the Dread pupil clear by catching the light on the iris.
+  const offset = key.startsWith('field-la7-dread/') ? -10 : 0;
+  for (const [u, v] of [[95, 114], [156, 206]] as const) {
+    const a = ((u + offset) / 320 - .5) * w, b = (v / 232 - 1) * h;
+    const share = bend && bend.from !== bend.to ? Math.max(0, Math.min(1, (b - bend.from) / (bend.to - bend.from))) : 0;
+    const cx = x + a * Math.cos(rot) - b * Math.sin(rot) + (bend?.dx ?? 0) * share;
+    const cy = y + a * Math.sin(rot) + b * Math.cos(rot) + (bend?.dy ?? 0) * share;
+    sink.add('disc', cx, cy, .066 * h, .053 * h, rot, 0xffbf42, .48 * light);
+    sink.add('disc', cx, cy, .029 * h, .026 * h, rot, 0xfff6c2, light);
+  }
+}
+
 function ease(t: number): number {
   const u = Math.min(1, Math.max(0, t));
   return u * u * (3 - 2 * u);
