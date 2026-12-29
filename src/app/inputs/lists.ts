@@ -6,6 +6,7 @@ import { ACROSS, ROUND_KNOB, SLIDER_TRACK, barDrag, barOf, barTo } from '../../u
 import type { Item, Scroll } from '../../ui/compose';
 import type { Rect } from '../../ui/window-rule';
 import { entryControl, linkOf } from '../../ui/binders/codex_armoury';
+import { STOCK } from '../../ui/binders/store';
 import { listsFor } from './intents';
 import type { Intent } from './intents';
 import type { Taken } from '../core';
@@ -189,7 +190,7 @@ export function openedAt(
   const isPlace = (name: string | undefined): boolean => name !== undefined && scrolls.some((sc) => sc.place === true && (sc.lead ?? sc.name) === name);
   let places: Record<string, number> | null = null;
   for (const control of controls) {
-    if (control.picked !== true || !isPlace(control.list)) continue;
+    if (control.picked !== true || (control.list !== STOCK && !isPlace(control.list))) continue;
     places = placesFor(control, places ?? at) ?? places;
   }
   return places;

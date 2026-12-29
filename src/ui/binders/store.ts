@@ -389,6 +389,9 @@ export function show(elements: LayoutElement[], view: StoreView, sibling: (momen
     const shown = tile.name.slice(TILE.length);
     for (const k of kids(tile)) if (k.text_key === PRICE) k.vars = { ...k.vars, price: priceText(item) };
     const isOn = item.id === picked?.id, cell = nameCell(tile);
+    // The owned layout replaces the sale layout after Buy. Keep the found
+    // weapon reachable on return even when no keyboard ring follows it.
+    if (isOn && item.lock.kind === 'reveal' && want === 'owned') tile.picked = true;
     if (isOn && rim !== undefined) {
       const at = kids(tile).findIndex((k) => k.picture !== undefined);
       tile.children = [...kids(tile).slice(0, at + 1), { ...structuredClone(rim), name: `${shown} ${RIM}` }, ...kids(tile).slice(at + 1)];
