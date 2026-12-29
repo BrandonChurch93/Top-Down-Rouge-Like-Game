@@ -107,12 +107,16 @@ function wallImpact(frames: FrameBook, stun: Clip): Behind {
           chip.wL * scale, chip.hL * scale, a + t * 3, 0xffffff, alpha * (1 - burst), chip.ax, chip.ay);
       }
     }
-    if (pose.frame !== 'wallstun-3') return;
-    // Three birds of dust above the bowed helm, each a pair of flapping wings.
+    // Pick up the stun as the splinters clear. The second key reels back:
+    // its helm is at x=40 of 124, with the foot anchor at x=101. The
+    // third key bows forward instead. Keep one orbit clock across both.
+    const reels = pose.frame === 'wallstun-2';
+    if (reels ? burst < 1 : pose.frame !== 'wallstun-3') return;
+    const helm = reels ? -.62 : .43;
     const turn = calm ? 0 : (age - stun.starts[2]!) / (stun.starts[3]! - stun.starts[2]!);
     for (let i = 0; i < 3; i++) {
       const a = (turn + i / 3) * Math.PI * 2;
-      const x = item.x + (.43 * item.facing + .51 * Math.cos(a)) * scale;
+      const x = item.x + (helm * item.facing + .51 * Math.cos(a)) * scale;
       const y = item.y + (-1.73 + .14 * Math.sin(a)) * scale;
       const flap = .52 + .31 * Math.sin(a * 4);
       for (const side of [-1, 1]) {

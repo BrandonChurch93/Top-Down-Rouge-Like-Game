@@ -2583,6 +2583,8 @@
     "menu.save.delete2_title": "DELETE THIS SAVE FOR GOOD?",
     "menu.save.delete_btn": "DELETE SAVE",
     "menu.save.export_btn": "Export code",
+    "menu.save.export_before_load": "Export progress before loading.",
+    "menu.save.export_then_retry": "Export progress, then retry.",
     "menu.save.export_code": "EXPORT CODE",
     "menu.save.export_done": "Save code copied.",
     "menu.save.export_download": "DOWNLOAD",

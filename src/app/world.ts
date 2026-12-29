@@ -267,7 +267,8 @@ export function tellCovered(scene: TakesCovered, laid: { laid: { elements: reado
     figures.push(boxOf(boss));
     if (clockBox && !clock?.hidden) figures.push(clockBox);
     for (const el of parts) {
-      if (el.name !== 'experience bar' && el.name !== 'boss name plate' && el.name !== 'boss name') continue;
+      // A lord's final hit can still be rising when the clear caption appears below the bar.
+      if (el.name !== 'experience bar' && el.name !== 'boss name plate' && el.name !== 'boss name' && el.name !== 'Level clear pill') continue;
       if (!el.hidden && placed(el)) figures.push(boxOf(el));
     }
   }

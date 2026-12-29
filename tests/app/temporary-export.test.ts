@@ -18,6 +18,7 @@ import { describe, expect, it } from 'vitest';
 import { createCore, SETTINGS_TAB } from '../../src/app/core';
 import type { Core } from '../../src/app/core';
 import { settingNumber } from '../../src/data/index';
+import { words } from '../../src/ui/words';
 import { faultyDoor, lastingStore } from './save/kit';
 import { browser, openPage, until, within } from './save/web';
 import type { Page } from './save/web';
@@ -61,12 +62,12 @@ async function blockedThenTaken() {
 }
 
 describe('OWED O2531, H7: "offer export of temporary progress"', () => {
-  it('after a failed takeover read, Title and Settings export the displaced campaign without another takeover', async () => {
+  it.each(['wide', 'phoneUpright'])('%s: after a failed takeover read, Title and Settings export the displaced campaign without another takeover', async screen => {
     const { a, b, door, web, store } = await blockedThenTaken();
     const temporary = a.saves.temporaryExport();
     let prompts = 0;
     const core = createCore({
-      window: windowOf('wide'), seed: SEED, saves: a.saves, modules: quietField,
+      window: windowOf(screen), seed: SEED, saves: a.saves, modules: quietField,
       confirmLoadSaved: async () => { prompts++; return true; },
     });
     const given: string[] = [];
@@ -76,6 +77,8 @@ describe('OWED O2531, H7: "offer export of temporary progress"', () => {
     await until(() => a.saves.local() === 'unreachable', 'failed takeover read');
     core.step();
     expect(core.screen().id).toBe('title');
+    const titleText = () => composed(core).items.flatMap(item => item.kind === 'text' ? [item.text] : []).join(' ');
+    expect(titleText()).toContain(words('menu.save.export_then_retry'));
     const ride = 'menu.title.ride';
     expect(composed(core).controls.some(c => c.id === ride && c.enabled)).toBe(false);
     expect(core.act(ride)).toBe('none');
@@ -95,6 +98,7 @@ describe('OWED O2531, H7: "offer export of temporary progress"', () => {
     expect(core.act('menu.save.retry')).toBe('screen');
     await until(() => a.saves.changed() || a.saves.status() !== 'cannotSave', 'Retry response');
     core.step();
+    expect(titleText()).toContain(words('menu.save.export_before_load'));
     expect(core.act('menu.save.export_btn')).toBe('screen');
     expect(given.length).toBe(3);
     expect(given[2] === temporary).toBe(true);

@@ -124,6 +124,7 @@ import { FAULT_BACK, FAULT_MOMENT, RIDE_STOPPED } from '../ui/fault-plate';
 import { NO_RIDE_MOMENT } from './fault-no-ride';
 import { ABANDONED } from '../ui/binders/main_menu';
 import type { MainView } from '../ui/binders/main_menu';
+import type { TitleView } from '../ui/binders/title';
 import { NO_REST, held as tipHeld, restKey, restPress, tipViews } from './lock-tip';
 import type { RestBy, Rested } from './lock-tip';
 import { CANCEL as RESUME_CANCEL, UNREADABLE, screens as RESUME_SCREENS } from '../ui/binders/resume_panel';
@@ -776,6 +777,7 @@ const PAUSED = 'pause';
  */
 const KEPT_RIDE = { resume: 'resume', abandon: 'abandon', discard: 'discard_run' } as const;
 const SAVE_AND_LEAVE = 'run.pause.leave_save_btn';
+const LEAVE_CANCEL_AFTER_MS = 5_000;
 /**
  * Pause's controls that take a ride on or begin one anew: Resume, Restart and Restart's confirm. On a page that
  * reads only they are drawn dead and take no press (`rideHeld`).
@@ -892,11 +894,12 @@ export function createCore(options: CoreOptions): Core {
   /**
    * SAVE AND LEAVE ON ITS WAY (OWED O1360; exact-rules l.103, G6: "If that write fails, stay frozen on the
    * Leave screen"): the write the press asked of the save, and the save's answer once it has come (null
-   * until then). While it stands the ride takes no press and the rules no step; the step that finds the
+   * until then). While it stands only Cancel after a stall is allowed; the step that finds the
    * answer leaves for Main where the store took the checkpoint, and lets the Leave screen take presses again
    * where it did not.
    */
-  let parting: { saved: boolean | null } | null = null;
+  type Departure = { saved: boolean | null; cancelAt: number };
+  let parting: Departure | null = null;
   /** The ride on hand was taken up from the save (Resume): it holds no record of the inputs before, and gives no replay file. */
   let takenUp = false;
   /** The ride the save offers as the screens tell it, with the save's mark it was read at (`toldRun`). */
@@ -1338,8 +1341,8 @@ export function createCore(options: CoreOptions): Core {
   const begun = (): number => (saves !== null ? saves.rides() : store.runsStarted());
   // A failed takeover may leave only a placeholder wallet beside the displaced
   // campaign. Allow Export and Retry, not a second run or purchases on that wallet.
-  const readsOnly = (): boolean => saves !== null && (saves.status() === ELSEWHERE ||
-    (saves.local() === 'unreachable' && saves.temporaryExport() !== null));
+  const displaced = () => saves !== null && saves.local() === 'unreachable' && saves.temporaryExport() !== null;
+  const readsOnly = (): boolean => saves !== null && (saves.status() === ELSEWHERE || displaced());
   /**
    * THE RIDE OF A PAGE THAT READS ONLY GOES NO FURTHER (the lead's row of Dec 10, 2026, 2:39 PM MT, fault 1b:
    * "the old tab after Take over is told nothing ... RESUME rides on, Victory says the gold is already in the
@@ -1571,12 +1574,13 @@ export function createCore(options: CoreOptions): Core {
     if (saves === null || fixed !== null || (sim !== null && !aside) || GROUND_OF[menu.id] === undefined) return;
     // Unlike the other menus, Title opens without a road view. Its direct
     // Resume must follow the live save even when no banner has changed.
-    if (menu.id === 'title' && (returning() || menuView !== undefined)) {
+    if (menu.id === 'title' && (returning() || menuView !== undefined || displaced())) {
       const fresh = !returning();
       const run = !fresh && saves.canResume();
-      const before = menuView as { fresh: boolean; run: boolean } | undefined;
-      if (!before || before.fresh !== fresh || before.run !== run || carried(before) !== troubleNow()) {
-        menuView = laid({ fresh, run }, troubleNow());
+      const recovery = displaced() && troubleNow() === 'storage' ? (changedNow() ? 'load' : 'retry') : undefined;
+      const before = menuView as TitleView | undefined;
+      if (!before || before.fresh !== fresh || before.run !== run || before.recovery !== recovery || carried(before) !== troubleNow()) {
+        menuView = laid({ fresh, run, recovery }, troubleNow());
       }
       return;
     }
@@ -1825,7 +1829,7 @@ export function createCore(options: CoreOptions): Core {
    */
   function saveAndLeave(): Taken {
     if (saves === null || sim === null || !leaveSaves()) return 'none';
-    const asked: { saved: boolean | null } = { saved: null };
+    const asked: Departure = { saved: null, cancelAt: performance.now() + LEAVE_CANCEL_AFTER_MS };
     parting = asked;
     void saves.checkpoint(sim.saved(), PAUSED).then((answer) => { asked.saved = answer.saved; }, () => { asked.saved = false; });
     return 'screen';
@@ -2849,8 +2853,14 @@ export function createCore(options: CoreOptions): Core {
   }
 
   function actInRun(control: string, state: State): Taken {
-    // Save and leave is on its way to the store: the Leave screen stands frozen and takes no press (l.103, G6).
-    if (parting !== null) return 'none';
+    // A controller interruption consumes its own dismissal before the Leave prompt.
+    if (parting !== null && !ui.controllerLost) {
+      if (parting.saved !== null || performance.now() < parting.cancelAt) return 'none';
+      if (control !== 'run.pause.leave_cancel' || state.run.pause?.stage !== 'leave') return 'none';
+      // Cancel only the departure. The checkpoint keeps its place in the save queue;
+      // its eventual answer belongs to the detached request, never a later attempt.
+      parting = null;
+    }
     const run = state.run;
     const overlay = run.overlay;
     if (run.end !== null) {

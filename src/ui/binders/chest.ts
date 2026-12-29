@@ -751,6 +751,46 @@ function restRows(groups: LayoutElement[][], room: number, after: LayoutElement[
   for (const el of after) lowered(el, lower);
 }
 
+// A portrait summary can stop just after the third name. Share the shortfall
+// across the picture margins only if the entire rank will then fit at rest.
+function fitThirdRank(cards: LayoutElement[], room: number): number {
+  const last = cards[2]!;
+  const rank = rankWords(last);
+  if (rank?.text_key !== KEY_RANK) return 0;
+  const shortfall = bottom(last) - room;
+  if (shortfall <= 0) return 0;
+  // Leave the rank clear of the shaded scroll edge. Keep at least half
+  // the original space between adjacent frames.
+  const gap = Math.min(...cards.slice(1).map((card, i) => boxOf(card)[Y]! - bottom(cards[i]!))) / HALF;
+  const saved = gap * (cards.length - 1);
+  if (gap < 0) return 0;
+  const fields = cards.map(card => {
+    const words = rankWords(card);
+    if (!words) return null; // The first card can be an evolution or fusion.
+    const tile = fieldOf(card, words);
+    const art = tile && kids(tile).find(k => k.picture !== undefined);
+    if (!tile || !art) return null;
+    return { card, words, tile, art };
+  });
+  if (fields.some(field => !field)) return 0;
+  // Prefer fitting the whole final bonus (no scroll fade). Otherwise keep
+  // the rank clear of the fade, as on longer three-weapon summaries.
+  const margin = Math.min(...fields.map(field => boxOf(field!.tile)[H]! - boxOf(field!.art)[H]!));
+  const full = Math.ceil((shortfall - saved) / cards.length);
+  const rankEnd = boxOf(last)[Y]! + bottom(rank);
+  const by = full <= margin ? Math.max(0, full) : Math.ceil((rankEnd + boxOf(rank)[H]! - room - saved) / cards.length);
+  if (by < 0 || by > margin) return 0;
+  fields.forEach((field, i) => {
+    const { card, words, tile, art } = field!;
+    const [x, y, w, h] = boxOf(art) as [number, number, number, number];
+    fieldGives(card, words, tile, by);
+    art.box = [x, y - by / HALF, w, h];
+    taller(card, -by);
+    lowered(card, -i * (by + gap));
+  });
+  return by * cards.length + saved;
+}
+
 /**
  * The cards of a file, where a card grew for the lines of its rank (game-plan/GAME-PLAN-text.md l.34: "A
  * screen answers in this order: a row or card grows in height ... never smaller type"), or where the cards of
@@ -816,6 +856,9 @@ function stackCards(elements: LayoutElement[], rows: LayoutElement[], grew: Map<
     moved += by;
   }
   if (holder !== undefined) {
+    if (file.shape === 'upright_phone' && isPane(holder) && cards.length === 3 && groups.length === 3) {
+      moved -= fitThirdRank(cards, boxOf(holder)[H]!);
+    }
     // In a window: what stands under the cards in it goes down with them.
     const after = beside.filter((el) => !rows.includes(el) && boxOf(el)[Y]! >= was - HAIR);
     for (const el of after) lowered(el, moved);
