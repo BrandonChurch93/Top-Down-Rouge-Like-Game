@@ -7,6 +7,7 @@ import { chmodSync, copyFileSync, mkdirSync, readFileSync, realpathSync, statSyn
 import { dirname, isAbsolute, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build } from 'vite';
+import { playerPlans } from './player-plans.mjs';
 import { layoutScript } from '../../pipeline/art/boot-list.mjs';
 import { outsideAddresses } from '../lib/outside.mjs';
 
@@ -143,7 +144,7 @@ await build({
   envDir: false,
   define: { 'import.meta.env.LOCAL_PLAY': 'true' },
   build: { outDir: site, emptyOutDir: false, copyPublicDir: false, sourcemap: false },
-  plugins: [{
+  plugins: [playerPlans(), {
     name: 'local-play-only',
     config(config) {
       // Keep each screen's layouts with their packed data rather than making
