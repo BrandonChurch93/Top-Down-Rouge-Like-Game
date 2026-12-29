@@ -5,6 +5,8 @@ import type { ChainOwn } from '../sim/boss/bombardier-la4';
 import type { State } from '../sim/contract/index';
 import { ticksOf } from '../sim/contract/ticks';
 import { FLAG } from './sheets/words';
+import { frameInfo } from './sheets/pack';
+import { cutting } from './marks/hole';
 
 // A stunned helper is not necessarily lit. Follow the signature's helper id,
 // including the short hold while the original blast is still on the floor.
@@ -21,6 +23,7 @@ export function cinderHuskOf(state: State, id: number, alpha = 0): number | unde
 }
 
 const INK = 0x211312, COAL = 0x702713, FIRE = 0xff771c, HOT = 0xffdc79;
+const scarab = 'field-la4/enemy_la4_cinder_scarab';
 
 const overturn = ticksOf(settingNumber('dungroller.overturn_open_s'));
 
@@ -76,7 +79,7 @@ export function overturnedRoller(it: WorldItem, sink: WorldSink & Pick<PictureSi
 }
 
 /** True replaces a helper body. The pop is additive to the ordinary live Landing. */
-export function paintCinderHusk(it: WorldItem, sink: WorldSink): boolean {
+export function paintCinderHusk(it: WorldItem, sink: WorldSink & Pick<PictureSink, 'part'>): boolean {
   if (it.seen === 'spent' || it.line || it.edges) return false;
   const { x, y } = it;
   const still = (it.flags & FLAG.reduceMotion) !== 0;
@@ -86,6 +89,17 @@ export function paintCinderHusk(it: WorldItem, sink: WorldSink): boolean {
     const r = .275 * (still ? 1 : .7 + .3 * it.t);
     sink.add('disc', x, y + r * .09, r, r * .88, 0, INK, 1);
     sink.add('disc', x, y, r * .97, r * .89, 0, INK, 1);
+    const art = sink.part && frameInfo(scarab);
+    if (sink.part && art?.w === 192 && art.h === 174 && !cutting(sink, x, y, r)) {
+      // Keep only the tucked carapace. Narrow its crown and underside
+      // around the same anchor to omit the smoke, head and walking legs.
+      const sx = r * .018, sy = r * .024;
+      for (const [half, top, bottom] of [[30, -30, -17], [45, -17, 17], [30, 17, 30]] as const) {
+        sink.part(scarab, x, y, art.w*sx, art.h*sy, 0, 0xffffff, 1, 91/art.w, 94/art.h, false,
+          x-half*sx, y+top*sy, x+half*sx, y+bottom*sy);
+      }
+      return true;
+    }
     sink.add('disc', x, y, r * .81, r * .74, 0, FIRE, 1);
     for (const side of [-1, 1]) {
       const a = side * .38;
@@ -104,11 +118,21 @@ export function paintCinderHusk(it: WorldItem, sink: WorldSink): boolean {
     sink.add('disc', x, y, r, r * .88, 0, INK, 1);
     sink.add('disc', x, y, r * .8, r * .7, 0, FIRE, 1);
     sink.add('disc', x, y, r * .48, r * .42, 0, HOT, 1);
+    const art = sink.part && frameInfo(scarab);
     for (let j = 0; j < 6; j++) {
       const a = j * Math.PI / 3 + .2;
       const px = x + r * Math.cos(a), py = y + r * .88 * Math.sin(a);
       sink.add('diamond', px, py, r * .72, r * .52, a, INK, 1);
-      sink.add('diamond', px, py, r * .45, r * .29, a, COAL, 1);
+      if (sink.part && art?.w === 192 && art.h === 174 && !cutting(sink, px, py, .26*r)) {
+        // The helper is gone. Show separate chips of the same shell,
+        // never another intact body over the armed ember.
+        const scale = .012*r;
+        sink.part(scarab, px, py, art.w*scale, art.h*scale, a, 0xffffff, 1,
+          (j % 2 ? 80 : 107)/art.w, 94/art.h, false,
+          px-12*scale, py-9*scale, px+12*scale, py+9*scale);
+      } else {
+        sink.add('diamond', px, py, r * .45, r * .29, a, COAL, 1);
+      }
     }
     return false;
   }

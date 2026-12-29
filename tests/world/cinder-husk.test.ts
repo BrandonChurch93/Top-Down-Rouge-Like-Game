@@ -1,4 +1,9 @@
+import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
+import type { PictureSink } from '../../src/scenes/level/table';
+import { fieldPainter } from '../../src/world/bodies/field-motion';
+import { drop, hold, type PackJson } from '../../src/world/sheets/pack';
+import { FLAG } from '../../src/world/sheets/words';
 import { SceneModel } from '../../src/scenes/level/model';
 import { bombardier, bombardierOwn } from '../../src/sim/boss/bombardier';
 import { CHAIN_BLAST, chainBlast } from '../../src/sim/boss/bombardier-la4';
@@ -43,6 +48,50 @@ it('curls only the helper caught by a real lob, swells through its safe ring and
   expect(last).toBeCloseTo(.55, 2);
   expect(h.phase).toBe('tell');
   const ring = () => rows().find(i => i.kind === 'hazard' && i.id === h.id && !i.edges && !i.line)!;
+  const helper = { ...rows().find(i => i.kind === 'enemy' && i.id === lit.id)! };
+  expect(helper.state).toBe('cinderHusk');
+  const pack = JSON.parse(readFileSync('public/assets/la4/pack.json', 'utf8')) as PackJson;
+  const { sink, parts } = recorder(.018, f.state.clock.tick);
+  const cuts: [number, number, number, number][] = [];
+  const paint: PictureSink = { ...sink, part(key, x, y, w, h, _rot, _tint, _alpha, ax, ay, _add, l, top, right, b) {
+    expect(key).toBe('field-la4/enemy_la4_cinder_scarab');
+    const left = 192*(ax!+(l-x)/w), upper = 174*(ay!+(top-y)/h);
+    expect(left).toBeGreaterThan(45);
+    expect(upper).toBeGreaterThan(63);
+    expect(192*(ax!+(right-x)/w)).toBeLessThan(137);
+    expect(174*(ay!+(b-y)/h)).toBeLessThan(125);
+    cuts.push([x, y, right-l, b-top]);
+  } };
+  hold(pack);
+  try {
+    const body = fieldPainter(helper.look)!;
+    body(helper, paint);
+    expect(cuts).toHaveLength(3);
+    for (const [x, y, width, height] of cuts) {
+      expect([x, y]).toEqual([helper.x, helper.y]);
+      expect(Math.hypot(width, height)).toBeLessThan(last);
+    }
+    cuts.length = parts.length = 0;
+    body({ ...helper, flags: FLAG.reduceMotion, t: 0 }, paint);
+    expect(cuts[1]![2]).toBeCloseTo(.55*.81);
+    cuts.length = parts.length = 0;
+    // Losing the helper does not cancel the armed tell.
+    lit.gone = true;
+    const core = { ...ring() };
+    lit.gone = false;
+    expect(core.state).toBe('cinderCore');
+    expect(paintCinderHusk(core, paint)).toBe(false);
+    expect(cuts).toHaveLength(6);
+    expect(parts.some(p => p.colour === 0xffdc79)).toBe(true);
+    for (const [x, y, width, height] of cuts) {
+      const d = Math.hypot(x-core.x, y-core.y);
+      expect(d).toBeGreaterThan(.2);
+      expect(d + Math.hypot(width, height)/2).toBeLessThan(core.size);
+    }
+    cuts.length = parts.length = 0;
+    paintCinderHusk({ ...core, seen: 'spent' }, paint);
+    expect([cuts, parts]).toEqual([[], []]);
+  } finally { drop(pack); }
   function pop(row: ReturnType<typeof ring>) {
     const { sink, parts } = recorder(.018, f.state.clock.tick);
     expect(paintCinderHusk({ ...row, state: 'cinderBurst' }, sink)).toBe(false);
