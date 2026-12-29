@@ -76,6 +76,20 @@ export function lordBendLA7(item: WorldItem, sink: WorldSink, key: string,
       -.072 * a + .088 * b - .032 * c, .062 * a - .092 * b + .056 * c);
   }
   const hunt = item.card === 'G4', tell = item.state === 'tell';
+  if (item.card === 'G1' && key === queen) {
+    // Keep the grounded hem still beneath the salute and half-bow.
+    // The wand follows the crown on this cut; the fan has its own clock.
+    if (tell) {
+      const salute = ease(p * 4), incline = ease((p - .25) * 4), bow = ease((p - .5) * 3);
+      return bend(.21, .61, -.045 * salute + .07 * incline + .042 * bow,
+        -.074 * salute + .058 * incline + .118 * bow);
+    }
+    if (item.state === 'strike') {
+      const flick = ease(p * 3);
+      return bend(.21, .61, .138 - .095 * flick, .112 - .146 * flick);
+    }
+    if (item.state === 'recovery') return bend(.21, .61, .043 * (1-ease(p)), -.034 * (1-ease(p)));
+  }
   if (item.card === 'G7' && phase === 3) {
     // The fight moves the feet and the two reflections together. Keep
     // the hem rooted there even on a zero-distance step at the wall.

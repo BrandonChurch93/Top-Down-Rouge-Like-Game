@@ -12,6 +12,9 @@ const secondOn = ticksOf(lordNumber(court, 'secondOn_s'));
 const ink = 0x100f19, silver = 0xe6d9c1, bronze = 0xbd8341, cloth = 0x22505a;
 type Point = readonly [number, number];
 
+// The standing veil holds the wand high on the left for both beats.
+const standing = [[80, 120], [62, 46], [179, 125], [189, 96]] as const;
+
 // Grip, bud, mirror wrist and glass centre on the six field cuts, measured
 // on the same 206 x 320 canvas. The first veil's wand actually changes sides.
 const sockets = [
@@ -34,11 +37,12 @@ export function queenAttack(it: WorldItem, sink: WorldSink, key: string,
   if ((!strike && it.state !== 'tell') || it.stateSince === undefined || it.until === undefined) return;
   const phase = it.picture === 3 ? 3 : it.picture === 2 ? 2 : 1;
   if (last && phase !== 3) return;
-  if (key !== queen + (phase === 1 ? '' : '_phase' + phase) + (strike ? '_strike' : '_tell')) return;
+  const primary = key === queen && it.card === 'G1' && !it.glamour;
+  if (!primary && key !== queen + (phase === 1 ? '' : '_phase' + phase) + (strike ? '_strike' : '_tell')) return;
   const duration = it.until - it.stateSince, t = (sink.now ?? it.stateSince) - it.stateSince;
   if (t < 0 || t >= duration) return;
   const quiet = (it.flags & FLAG.reduceMotion) !== 0;
-  const [grip, bud, wrist, glass] = sockets[2 * (phase - 1) + Number(strike)]!;
+  const [grip, bud, wrist, glass] = primary ? standing : sockets[2 * (phase - 1) + Number(strike)]!;
   const c = Math.cos(rot), s = Math.sin(rot);
   const unit = h / 320;
   function place([u, v]: Point): Point {
@@ -99,7 +103,7 @@ export function queenAttack(it: WorldItem, sink: WorldSink, key: string,
   // from the mark. The lower two sockets curl back up, clear of the feet.
   function thorn(open: number) {
     const [u, v] = bud;
-    const up = phase === 1 ? -1 : 1;
+    const up = phase === 1 && !primary ? -1 : 1;
     for (const side of [-1, 1]) {
       const elbow: Point = [u + side * (9 + 14 * open), v + up * 9];
       const tip: Point = [u + side * (6 + 27 * open), v - up * (9 + 8 * open)];
