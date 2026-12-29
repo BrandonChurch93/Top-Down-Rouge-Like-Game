@@ -1,10 +1,13 @@
 import type { WorldItem, WorldSink } from '../../contracts/world';
+import type { PictureSink } from '../../scenes/level/table';
+import { frameInfo } from '../sheets/pack';
+import { cutting } from './hole';
 import { chevronStep, REDUCE_MOTION_BIT, type PaintNumbers } from './numbers';
 import type { Widths } from './paint';
 import { laneFrame, type Card } from './shapes';
 
 /** Gate Thrust runs straight through the count. Last Gate gathers speed in pairs. */
-export function gateTell(it: WorldItem, card: Card, sink: WorldSink, n: PaintNumbers, w: Widths): boolean {
+export function gateTell(it: WorldItem, card: Card, sink: WorldSink & Pick<PictureSink, 'part'>, n: PaintNumbers, w: Widths): boolean {
   if (it.seen === 'spent' || card.kind !== 'lane' || !card.square) return false;
   const { len, turn, reach } = laneFrame(card);
   // Start at the hand, not the inset capsule centre. Fit both points to
@@ -29,8 +32,26 @@ export function gateTell(it: WorldItem, card: Card, sink: WorldSink, n: PaintNum
   const ink = Math.min(.48 * half, w.pale + 2*w.surround);
   const start = (depth + ink) / 2;
   const at = start + (span - 2*start - pitch) * run;
+  const key = pair ? 'body-la1-castellan-vane/p3-v4-strike-2' : 'body-la1-castellan-vane/p1-v2-strike-2';
+  const art = it.lordMark && it.form === 'tell' && (pair || it.card === 'V2') && sink.part && frameInfo(key);
+  const rider = art && sink.riderBox?.();
   for (let j = 0; j < (pair ? 2 : 1); j++) {
     const along = at + j * pitch;
+    // Use gateStrike's steel only, behind the bright wings. The point
+    // ends at their joint and the socket stays between their tails.
+    if (art && sink.part && art.w === (pair ? 246 : 346) && art.h === (pair ? 151 : 185)) {
+      const cx = x + ux*along, cy = y + uy*along;
+      const scale = depth / (pair ? 45 : 55);
+      const top = (pair ? 12 : 29) * scale, bottom = 15 * scale;
+      const radius = Math.hypot(depth / 2, Math.max(top, bottom));
+      const covered = rider && cx + radius >= rider.x0 && cx - radius <= rider.x1 &&
+        cy + radius >= rider.y0 && cy - radius <= rider.y1;
+      if (!covered && !cutting(sink, cx, cy, radius)) {
+        const px = cx + ux*depth/2, py = cy + uy*depth/2;
+        sink.part(key, px, py, art.w * scale, art.h * scale, turn, 0xffffff, 1,
+          1, (pair ? 50 : 59) / art.h, false, px - depth, py - top, px, py + bottom);
+      }
+    }
     for (const outline of [true, false]) {
       const width = outline ? ink : Math.max(ink*.5, ink - 2*w.surround);
       for (const sign of [-1, 1]) {
