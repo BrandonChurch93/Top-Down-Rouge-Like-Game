@@ -250,7 +250,23 @@ export function newSaveView(): ForgeView {
   return { gold: null, ranks: {}, singles: [], selected: KINDS[0]?.id ?? '' };
 }
 
-const laid: Binder = (elements, ctx) => show(elements, viewIn<ForgeView>(ctx) ?? newSaveView());
+const laid: Binder = (elements, ctx) => {
+  show(elements, viewIn<ForgeView>(ctx) ?? newSaveView());
+  // The desktop forge with ten unscrolled ranks has no line above
+  // Refund. Share the last row's width rather than cover Gold Gain.
+  if (ctx.file.shape !== 'computer' || find(elements, el => el.text_key === `${KEY}refund_none`)) return;
+  const refund = find(elements, el => el.text_key === REFUND && el.state === DEAD_STATE);
+  const row = elements.find(el => el.role === 'row')?.box;
+  if (!refund?.box || !row) return;
+  const [x, , width] = row;
+  const [, y, button, height] = refund.box;
+  const gap = 16;
+  refund.box = [x!, y!, button!, height!];
+  elements.push({
+    name: 'nothing to refund', text_key: `${KEY}refund_none`, style: 'small_dim', size: 26, scales: true, lines: 2,
+    box: [x! + button! + gap, y!, width! - button! - gap, height!],
+  });
+};
 /** The binder the page calls: what `laid` lays, the wallet's pill as wide as the gold it shows (./g2/wallet.ts), and the head's row set by its ink (./g2/row-ink.ts). */
 // The pointed rules are laid from the kit, once, after every other hand (./g2/pointed.ts; row O2373).
 // Under a trouble of the save the banner is laid over the list where the purchase picked stands beside it, last of all (./g2/column-banner.ts; row O3466).

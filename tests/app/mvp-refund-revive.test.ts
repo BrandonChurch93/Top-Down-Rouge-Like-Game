@@ -1,0 +1,35 @@
+import '../ui/fit/limit-loop';
+import { expect, it } from 'vitest';
+import { createCore } from '../../src/app/core';
+import { createSaves, memoryDoor } from '../../src/app/save/index';
+import { UPGRADES } from '../../src/ui/binders/main_menu';
+import { CONFIRM as RETURN } from '../../src/ui/binders/refund_confirm';
+import { MAIN_MENU } from '../../src/ui/binders/title';
+import { REFUND, rowControl, singlePrice } from '../../src/ui/binders/upgrades';
+import { buildModules, createSim, firstRideStart } from '../../src/sim/index';
+import { words } from '../../src/ui/words';
+import { composed, SEED, windowOf } from './helpers';
+
+it('explains the disabled refund after returning Revive while a saved ride keeps its spent charge', async () => {
+  const saves = createSaves({ door: memoryDoor() });
+  await saves.open();
+  const revive = 'single_revive';
+  await saves.changeAccount(a => { a.purchases.push(revive); });
+  const start = firstRideStart();
+  const sim = createSim({ ...start, firstRun: false, purchases: { ...start.purchases, revive: true } }, SEED, 'computer', buildModules());
+  await saves.beginRun(sim.saved());
+  sim.state.rider.reviveLeft = 0;
+  sim.step([{ type: 'background' }]);
+  expect((await saves.checkpoint(sim.saved(), 'background')).saved).toBe(true);
+  expect(saves.run()).toMatchObject({ kind: 'ready', state: { rider: { reviveLeft: 0 } } });
+  const core = createCore({ window: windowOf('wide'), seed: SEED, saves });
+  const shown = () => composed(core).items.flatMap(i => i.kind === 'text' ? [i.text] : []).join(' ').replace(/\s+/g, ' ');
+  for (const id of [MAIN_MENU, UPGRADES, rowControl(revive), REFUND]) expect(core.act(id), id).toBe('screen');
+  expect(shown()).toContain(words('menu.upgrades.refund_saved'));
+  expect(core.act(RETURN)).toBe('screen');
+  await saves.retry();
+  expect(saves.account().gold).toBe(singlePrice(revive));
+  expect(saves.run()).toMatchObject({ kind: 'ready', state: { rider: { reviveLeft: 0 }, meta: { start: { purchases: { revive: true } } } } });
+  expect(composed(core).controls.find(c => c.id === REFUND)?.enabled).toBe(false);
+  expect(shown()).toContain(words('menu.upgrades.refund_none'));
+});
