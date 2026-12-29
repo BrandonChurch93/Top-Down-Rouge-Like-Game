@@ -13,7 +13,7 @@ import { describe, expect, it } from 'vitest';
 import { ridePictures } from '../../src/app/ride-list';
 import { noWorld, timeOf, WorldBoot } from '../../src/app/world';
 import type { Install } from '../../src/app/world';
-import { dataTable, dataTableIds, fusions, levels, proseNumber } from '../../src/data/index';
+import { dataTable, dataTableIds, fusions, levels } from '../../src/data/index';
 import { factsOf } from '../../src/sim/weapons/recipes';
 import { poolOf } from '../../src/sim/cards/hand';
 import { ALWAYS_OPEN, fusionParents, kindOf, REVEAL_SCHEDULE, WEAPON_IDS } from '../../src/sim/cards/pool';
@@ -31,8 +31,8 @@ import { composed, makeCore, pastDeathMoment, SEED, toHand, WINDOW_NAMES } from 
 
 const [RUN, OVER, MENUS]: Hold[] = ['run', 'over', 'menus'];
 const EVOLVED = 'evolved' as const;
-const finalCues = (lines: readonly string[]) => dataTableIds('mutations').filter(line => lines.includes(line)).map(line =>
-  cueAddress(dataTable('mutations').rows[line]!.stages!.find(s => s.stage === proseNumber('mutation_final_stage'))!.id));
+const stageCues = (lines: readonly string[]) => dataTableIds('mutations').filter(line => lines.includes(line)).flatMap(line =>
+  dataTable('mutations').rows[line]!.stages!.map(stage => cueAddress(stage.id)));
 const WEAPON = 'weapon' satisfies ReturnType<typeof kindOf>;
 /** Pause, by the name of its control and of its screen. */
 const PAUSE = 'pause';
@@ -121,7 +121,7 @@ describe('the ride\'s list: every single picture this ride can show, from the po
       expect(list, item).not.toContain(itemAddress(shownItem({ item, form: EVOLVED })));
     }
     const elements = [...new Set([...pool].filter(id => kindOf(id) === WEAPON).map(id => factsOf(id)!.element.toLowerCase()))];
-    expect(list.filter(address => !address.startsWith(ITEMS_AT))).toEqual(finalCues(elements).sort());
+    expect(list.filter(address => !address.startsWith(ITEMS_AT))).toEqual(stageCues(elements).sort());
     const items = list.filter(address => address.startsWith(ITEMS_AT));
     expect(items.length).toBeLessThan(ITEM_IDS.size);
     const whole = new Set([...ITEM_IDS].map(itemAddress));
@@ -133,7 +133,7 @@ describe('the ride\'s list: every single picture this ride can show, from the po
 
   it('is the whole set where the save has bought every found weapon, and wider by the lent weapon\'s evolved form on the level that lends one', () => {
     const state = firstRide();
-    expect(new Set(ridePictures(allBought(state)))).toEqual(new Set([...ITEM_IDS].map(itemAddress).concat(finalCues(dataTableIds('mutations')))));
+    expect(new Set(ridePictures(allBought(state)))).toEqual(new Set([...ITEM_IDS].map(itemAddress).concat(stageCues(dataTableIds('mutations')))));
     const lent = REVEAL_SCHEDULE[0]!;
     const lending: State = { ...state, meta: { ...state.meta, start: { ...state.meta.start, loan: lent.weapon, poolUnlocks: [] } } };
     const more = ridePictures(lending).filter((address) => !ridePictures(noneBought(state)).includes(address));
