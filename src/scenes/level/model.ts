@@ -8364,8 +8364,10 @@ export class SceneModel {
       // bolts, keep only the moving front and the remaining path.
       // Clear the Priestess's split point and the Arbiter's common fan origin
       // as each ray passes. The five compass lanes have different lengths.
+      // Rake the Furnace leaves harmless cinders behind the moving censer.
+      const rake = h.card === 'A4' && h.attack === 'Rake the Furnace';
       if (printed?.kind === 'boltLine' && h.phase === 'live' &&
-          (h.card === 'W5' || hex || h.card === 'Crystal Hail Fan, Blizzard Caller' || h.card === 'Sunburst Split-Orb, Sun-Priestess' ||
+          (rake || h.card === 'W5' || hex || h.card === 'Crystal Hail Fan, Blizzard Caller' || h.card === 'Sunburst Split-Orb, Sun-Priestess' ||
            (h.card === 'M1' && this.shotBy.of(h.id) === 'enemy_la8_arbiter_of_rays'))) {
         lane = keptLane(lane, h.shape);
       }
