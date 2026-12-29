@@ -141,6 +141,7 @@ export function paintCinderHusk(it: WorldItem, sink: WorldSink & Pick<PictureSin
   const now = sink.now ?? it.liveAt;
   if (now < it.liveAt || now >= it.endAt) return false;
   const p = still ? .5 : (now - it.liveAt) / (it.endAt - it.liveAt);
+  const art = sink.part && frameInfo(scarab);
   // The shell splits apart; no additional filled disk or expanding warning.
   for (let j = 0; j < 6; j++) {
     const a = j * Math.PI / 3 + .2;
@@ -148,6 +149,15 @@ export function paintCinderHusk(it: WorldItem, sink: WorldSink & Pick<PictureSin
     const px = x + Math.cos(a) * d, py = y + Math.sin(a) * d;
     const size = it.size * (.24 - .11 * p);
     sink.add('diamond', px, py, size, size * .68, a, INK, 1);
+    if (sink.part && art?.w === 192 && art.h === 174 && !cutting(sink, px, py, size/2)) {
+      // Continue the six cracked shell chips from the lit core. The
+      // cropped patch stays inside the old diamond's dark silhouette.
+      const scale = size / 52;
+      sink.part(scarab, px, py, art.w*scale, art.h*scale, a, 0xffffff, 1,
+        (j % 2 ? 80 : 107)/art.w, 94/art.h, false,
+        px-12*scale, py-9*scale, px+12*scale, py+9*scale);
+      continue;
+    }
     sink.add('diamond', px, py, size * .7, size * .4, a, j % 2 ? FIRE : HOT, 1);
   }
   return false;

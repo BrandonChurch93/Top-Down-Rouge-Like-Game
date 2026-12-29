@@ -3270,7 +3270,11 @@ export class SceneModel {
         // burstShown for the burst), never here at the death. A painter registered after the death (a pack
         // that came in later) gives the picture one registered before it gives. So the dead body and the
         // burst are both kept at every death, and the list lays what the painters of the picture call for.
-        const fallen = this.moments.killed(e.id, e.tick, e.pos.x, e.pos.y, body, r.x);
+        // The armed core or bursting shell is this helper's death picture.
+        // A normal fall would put the walking Skitterer back over the ring.
+        const husk = e.form === 'helper' && state.boss?.own[CHAIN_BLAST_KEY] &&
+          chainOwn(state.boss).husks.some(k => k.id === e.id);
+        const fallen = husk ? null : this.moments.killed(e.id, e.tick, e.pos.x, e.pos.y, body, r.x);
         // The next tick slackens the survivor, not the pieces already in flight.
         if (fallen && state.boss) {
           const fork = forkOf(state.boss, e.tick, 0);
