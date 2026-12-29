@@ -677,7 +677,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     }
   }
   const tint = frozenOf(item) ? iceTint() : 0xffffff;
-  if (item.emptyBanner) paintEmptyBanner(item, sink, key, x, y, w, h, rot, anchor.ax, anchor.ay);
+  if (item.emptyBanner) paintEmptyBanner(item, sink, key, x, y, w, h, rot, anchor.ax, anchor.ay, bend);
   if ((item.censerOut && unburdened(item, sink, x, y, w, h, rot, tint, alpha)) ||
       (item.seraphHeadOut && paintEmptySeraph(item, sink, x, y, w, h, rot, tint, alpha, bend)) ||
       (item.cutLoose && paintCutLoose(item, sink, key, w, h, tint, alpha)) ||
