@@ -25,6 +25,8 @@ export function rangedLA2(item: WorldItem, sink: WorldSink, key: string, x: numb
     item.flags & (FLAG.stunned | FLAG.leaving) || stateSince === undefined || until === undefined) return;
   const now = sink.now ?? stateSince;
   const bare = bareThornBow(item) && key.endsWith('_strike');
+  // Without the bare cut the painted draw already carries the arrowhead.
+  if (bareThornBow(item) && !bare) return;
   if (now < stateSince || now >= until || (!bare && !key.endsWith('_tell'))) return;
   const archer = look === 'enemy_la2_thorn_archer' && card === 'Single Bolt, Skirmisher';
   const puff = look === 'enemy_la2_spore_puff' && card === 'Lit Fuse, Sapper';
