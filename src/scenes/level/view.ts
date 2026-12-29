@@ -1337,7 +1337,7 @@ export class LevelView implements LevelScene {
             const head = seraphHead(fight);
             if (head) paintSeraphHead(head, asWorldSink(sink), !paintsHeadDrop(this.model.landInHand()));
             paintDrumRelease(fight, asWorldSink(sink));
-            const drum = looseDrum(fight);
+            const drum = looseDrum(fight, this.litState);
             if (drum) paintLooseDrum(drum, asWorldSink(sink));
             paintDrumBreak(fight, asWorldSink(sink));
           }
