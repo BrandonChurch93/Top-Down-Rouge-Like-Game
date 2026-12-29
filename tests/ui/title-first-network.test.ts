@@ -1,9 +1,38 @@
 import { afterEach, expect, it, vi } from 'vitest';
-import { addressOf, readRegister } from '../../src/ui/kit-register';
+import { addressOf, COMMITTED, readRegister } from '../../src/ui/kit-register';
 
 afterEach(() => {
   vi.unstubAllGlobals();
   vi.unstubAllEnvs();
+});
+
+it.each([true, false])('starts only selected Title layers before layout and joins them on composition (fresh=%s)', async fresh => {
+  vi.stubEnv('LOCAL_PLAY', 'true');
+  vi.stubGlobal('location', { hostname: 'play.example' });
+  if (typeof navigator === 'undefined') vi.stubGlobal('navigator', { userAgent: '' });
+  const { Texture } = await import('pixi.js');
+  const { kitOf } = await import('../../src/ui/paint');
+  const { startTitleArt } = await import('../../src/app/title-art');
+  const requests: string[] = [];
+  let finish!: () => void;
+  const pending = new Promise<void>(resolve => { finish = resolve; });
+  const kit = kitOf(COMMITTED, {
+    async load(address) { requests.push(address); await pending; return Texture.WHITE; },
+    async unload() {},
+  }, true, () => 'computer', true, false, null, () => 'title');
+  const layers = ['art.title.computer', 'art.title.lettering.computer'];
+  if (fresh) layers.push('art.title.rider');
+  const expected = layers.map(name => addressOf(COMMITTED.parts[name]!.file)).sort();
+  startTitleArt(kit, 'computer', fresh);
+  expect([...requests].sort()).toEqual(expected);
+  // Join in flight without announcing the full layout yet.
+  const joined = kit.take!(expected, 'before-layout');
+  finish();
+  await joined;
+  expect([...requests].sort()).toEqual(expected);
+  await kit.take!(expected);
+  expect(requests.filter(a => expected.includes(a)).sort()).toEqual(expected);
+  expect(requests.length).toBeGreaterThan(expected.length);
 });
 
 async function opening(hostname: string) {

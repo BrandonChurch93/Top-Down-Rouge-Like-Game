@@ -108,7 +108,7 @@ const LATER_KEEP = [
   'body-la1-ironclad-captain', 'body-la1-boar-raider-elite',
   'body-la1-giant-boar-raider', 'body-la1-gargoyle-hound-elite', 'body-la1-siege-breaker-ogre',
 ];
-interface Opening { renew: boolean; fresh: Set<Texture> }
+interface Opening { renew: boolean; fresh: Set<Texture>; tick: number; retries: Map<Owed, number> }
 function openingGroups(level: string, groups: string[] | null): string[] | null {
   return level === 'LA1.1' && groups ? groups.filter(g => !LATER_KEEP.includes(g)) : groups;
 }
@@ -204,12 +204,35 @@ function ask(o: Owed): Promise<void> | void {
   o.seen = 0;
   return here.loaded.add(o.group).then((stood) => {
     o.coming = false;
+    here.opening?.retries.delete(o);
     if (stood && standing.get(o.pack) === here) arrive(here, o.group);
   }, (e: unknown) => {
     o.coming = false;
     o.wait = o.wait === 0 ? ASK_AGAIN_AFTER : o.wait * 2;
+    // Visibility is a bad retry clock for off-screen arrivals. Retry on
+    // the live field, even if the next enemy hasn't been drawn once.
+    const opening = here.opening;
+    if (opening && LATER_KEEP.includes(o.group)) {
+      o.wait = Math.min(o.wait, ASK_AGAIN_AFTER * 8);
+      opening.retries.set(o, opening.tick + ticksOf(o.wait / ASK_AGAIN_AFTER));
+    }
     fault(`${o.pack}/${o.group}: ${e instanceof Error ? e.message : String(e)}`);
   });
+}
+
+function tendOpening(here: Standing, opening: Opening, tick: number): void {
+  if (tick <= opening.tick) return;
+  const first = opening.tick === 0;
+  opening.tick = tick;
+  // The first actual step, not the end of the land load (still on
+  // Title) or next-level prefetch (which can wait behind the menus).
+  if (first) void streamOpening(here, opening);
+  for (const [line, due] of opening.retries) {
+    if (tick < due || line.coming) continue;
+    opening.retries.delete(line);
+    if (!here.loaded.has(line.group)) void ask(line);
+    break;
+  }
 }
 
 // A single background request at a time. A jump to an unqueued foe
@@ -244,6 +267,7 @@ function sight(kind: WorldKind, look: string, form: string): void {
   const forms = owed.get(kind)?.get(look);
   const o = forms?.get(form) ?? forms?.get(ANY);
   if (!o || o.coming) return;
+  if (standing.get(o.pack)?.opening?.tick === 0 && LATER_KEEP.includes(o.group)) return;
   o.seen += 1;
   if (o.seen <= o.wait) return;
   if (o.wait === 0) late.push(`${o.pack}/${o.group}`);
@@ -560,8 +584,7 @@ export function enter(pack: string, base: string = ASSETS, mipmaps = false, leve
       stand(pack, loaded);
       const now = standing.get(pack);
       if (fresh && now && typeof loaded.has === 'function') {
-        now.opening = { renew: true, fresh: new Set() };
-        void streamOpening(now, now.opening);
+        now.opening = { renew: true, fresh: new Set(), tick: 0, retries: new Map() };
       }
       if (staged !== null && level !== null && now) stage(pack, level, staged, now, after(staged));
       return true;
@@ -991,7 +1014,9 @@ export function install(base: string = ASSETS, packs: readonly string[] = PACKS)
     sheets: (level) => of(level).flatMap((pack) => standing.get(pack)?.loaded.sheets ?? []),
     tend: (level, state, atRest) => {
       const pack = packOf(level);
-      const fresh = standing.get(pack)?.opening?.fresh;
+      const here = standing.get(pack);
+      if (here?.opening) tendOpening(here, here.opening, state.clock.tick);
+      const fresh = here?.opening?.fresh;
       if (fresh?.size) {
         const sheet = fresh.values().next().value!;
         fresh.delete(sheet);
