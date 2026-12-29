@@ -3,7 +3,25 @@
 // Pure: the state's hazard and the tick, nothing kept, no clock.
 import { atan2, cos, sin } from '../../core/math';
 import { wholeOf } from '../../sim/contract/index';
-import type { Hazard, HazardMark, HazardShape } from '../../sim/contract/index';
+import type { Hazard, HazardMark, HazardShape, State } from '../../sim/contract/index';
+
+/** Open-field Stampedes enter the view at release, not the view at lock.
+ * Keep the paint and HUD pin on that line even when the camera outruns
+ * the original ends. A walled crossing has real, fixed ends. */
+export function stampedeFootprint(h: Hazard, state: State): Hazard {
+  if (h.own['event'] !== 'stampede' || h.phase !== 'tell' || h.mark?.kind !== 'stampede' ||
+      h.mark.shape.kind !== 'box' || state.field.bounds != null) return h;
+  const box = h.mark.shape;
+  const half = Math.hypot(box.hx, box.hy);
+  if (!half) return h;
+  const ux = box.hx / half, uy = box.hy / half;
+  const view = state.view;
+  const offset = (view.x - box.x) * ux + (view.y - box.y) * uy;
+  const reach = Math.abs(offset) + (view.w * Math.abs(ux) + view.h * Math.abs(uy)) / 2 + box.w;
+  if (reach <= half) return h;
+  const shape = { ...box, hx: ux * reach, hy: uy * reach };
+  return { ...h, shape, mark: { ...h.mark, shape } };
+}
 
 /**
  * A lane as an item carries it: two ends on its middle line and its half width (a capsule's three), and for
