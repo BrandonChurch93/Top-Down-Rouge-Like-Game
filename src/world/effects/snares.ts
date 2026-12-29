@@ -213,6 +213,9 @@ export function ironSnare(book: FrameBook, settings: SettingsOf, facts: SnareFac
     const bite = gap > 0 ? Math.min(bites - 1, Math.floor(into / gap)) : 0;
     const biting = gone || into - bite * gap < facts.hitTicks;
     iron(item.y, biting ? SNARES.shut : 1, most * left);
+    // A lethal catch leaves no root to hold the jaws. Fade only the
+    // closed iron, not a full-radius strike after the last live bite.
+    if (gone && item.look === SNARE_LOOK) return;
 
     const bright = clamp01(settings(sink).brightness);
     const strength = most * bright * left;
