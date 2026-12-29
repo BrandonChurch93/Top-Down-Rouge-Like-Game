@@ -31,6 +31,8 @@ it.each([true, false])('starts only selected Title layers before layout and join
   await joined;
   expect([...requests].sort()).toEqual(expected);
   await kit.take!(expected);
+  expect([...requests].sort()).toEqual(expected);
+  kit.warmRide!();
   expect(requests.filter(a => expected.includes(a)).sort()).toEqual(expected);
   expect(requests.length).toBeGreaterThan(expected.length);
 });
@@ -67,6 +69,8 @@ it.each(['play.example', '127.0.0.1'])('orders speculative Ride art behind Title
   expect(requests).toEqual(host === 'play.example' ? [title] : [title, ride]);
   finishTitle();
   await taken;
+  expect(requests).toEqual(host === 'play.example' ? [title] : [title, ride]);
+  if (host === 'play.example') kit.warmRide!();
   expect(requests).toEqual([title, ride]);
   const ready = kit.short!();
   finishRide();
@@ -82,8 +86,56 @@ it('a rapid Ride takes over while network Title is pending, without a second req
   expect(requests).toEqual([title, ride]);
   finishTitle();
   await taken;
+  kit.warmRide!();
   finishRide();
   await ready;
   expect(kit.texture(ride)).toBeTruthy();
   expect(requests).toEqual([title, ride]);
+});
+
+it('starts selected and common manifests ahead of UI and joins both on immediate entry', async () => {
+  const { title, ride, requests, kit, taken, finishTitle, finishRide } = await opening('play.example');
+  const { install } = await import('../../src/world');
+  vi.stubGlobal('document', {});
+  const land = '/art/la3/pack.json', common = '/art/common/pack.json';
+  const priorities: (string | undefined)[] = [];
+  vi.stubGlobal('fetch', async (url: string, options: RequestInit) => {
+    requests.push(url);
+    priorities.push(options.priority);
+    return Response.json({ pack: url.split('/')[2], packer: 1, format: 'webp', pxPerL: 1,
+      sheets: [], parts: {}, frames: {}, looks: [], sources: {}, originals: {}, memoryBytes: 0 });
+  });
+  const world = install('/art/');
+  finishTitle();
+  await taken;
+  world.warm!('LA3.1');
+  void world.common!();
+  kit.warmRide!();
+  expect(requests).toEqual([title, land, common, ride]);
+  finishRide();
+  const entered = await world.enter('LA3.1');
+  expect(world.faults()).toEqual([]);
+  expect(entered).toBe(true);
+  expect(requests).toEqual([title, land, common, ride]);
+  expect(priorities).toEqual(['high', 'high']);
+});
+
+it.each(['play.example', '127.0.0.1'])('prioritizes only remote lists, never their warmed sheets (%s)', async hostname => {
+  vi.stubEnv('LOCAL_PLAY', 'true');
+  vi.stubGlobal('location', { hostname });
+  vi.stubGlobal('document', {});
+  const { warmPack } = await import('../../src/world/sheets/load');
+  const requests: [string, string | undefined][] = [];
+  vi.stubGlobal('fetch', async (url: string, options: RequestInit) => {
+    requests.push([url, options.priority]);
+    return Response.json({ sheets: [{ file: 'field.webp' }] });
+  });
+  const once = new Set<string>(), lists = new Map();
+  warmPack('la3', () => null, '/art/', once, lists);
+  warmPack('la3', () => null, '/art/', once, lists);
+  await lists.get('/art/la3/');
+  expect(requests).toEqual([
+    ['/art/la3/pack.json', hostname === 'play.example' ? 'high' : undefined],
+    ['/art/la3/field.webp', undefined],
+  ]);
 });

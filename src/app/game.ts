@@ -46,7 +46,8 @@ import { densePickBlock, fullPickBlock } from '../ui/binders/g2/hand-pick-block'
 import { views } from '../data/views';
 import { ringOn } from './focus-ring';
 import { widthsOwed } from '../ui/own-words';
-import { asksOf, committedKit, onLoopback, ScreenPainter, STAND_IN_FACE } from '../ui/paint';
+import { onLoopback } from '../loopback';
+import { asksOf, committedKit, ScreenPainter, STAND_IN_FACE } from '../ui/paint';
 import type { Handed } from '../ui/paint';
 import { comingPictures } from '../ui/coming-pictures';
 import { resumeSheet } from '../ui/menu-pictures';
@@ -1289,11 +1290,14 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
           const next = openLevel(saves.account());
           world.warm(levelName(next.land, next.level));
         } else if (!resume) world.warm(firstRideStart(core.data).level);
-        // Local Title already warms the ride in kit.take(). Starting the menus
+        // The standalone Title warms only ride UI. Starting the menus
         // here makes Ride wait for in-flight shop art that short() can't skip.
         titleMenusDeferred = !!import.meta.env.LOCAL_PLAY && core.screen().id === 'title';
         if (!titleMenusDeferred) void kit.rest?.();
         world.common(!driven && !resume && core.screen().id === 'title' && saves?.account().rides === 0);
+        // Both manifests are in flight. Let this Title draw finish before
+        // starting the bulk UI requests; a rapid Ride can take over first.
+        if (titleMenusDeferred && !onLoopback()) queueMicrotask(() => { if (!dead) kit.warmRide?.(); });
       }
       barsOwed = true;
       firstUp();
