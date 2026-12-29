@@ -9,6 +9,8 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { WorldBoot } from '../../../src/app/world';
+import { SceneModel } from '../../../src/scenes/level/model';
+import { buildModules, createSim } from '../../../src/sim/index';
 import { makeBed } from '../../sim/director/driver';
 import { blankItem } from '../../../src/scenes/level/kinds';
 import { layItem } from '../../../src/scenes/level/table';
@@ -345,6 +347,57 @@ describe('fresh Keep opening', () => {
     expect(draw([lookOf(captain), lookOf(giant), lookOf(ogre)])).toEqual([true, true, true]);
     expect(requests.filter(f => f === filesOf([captain])[0])).toHaveLength(1);
     expect(sheetsOf(door.tend!(level, start))).toEqual(filesOf([captain]));
+  });
+
+  it('restores the flail on a returning ride after an offline first pick', async () => {
+    const common = commonPack();
+    page(common);
+    const door = install(BASE, [SHARED, PACK]);
+    const file = BASE + 'common/' + common.sheets.find(s => s.group === 'fx-flail')!.file;
+    beforeSheet = async src => { if (src.startsWith(file)) throw new Error('offline'); };
+    const sim = createSim({ ...firstRideStart(), firstRun: false }, 5, 'computer', buildModules());
+    const { state, ctx, modules } = sim;
+    expect(await door.enter(level, undefined, null)).toBe(true);
+    expect(await door.enter(level, undefined, state)).toBe(true);
+    const scene = new SceneModel();
+    const uploads: string[] = [];
+    const step = (position?: number) => {
+      const { events } = sim.step(position === undefined ? [] : [{ type: 'pick', position }]);
+      scene.tick(state, events);
+      uploads.push(...door.tend!(level, state).map(fileOf));
+      return events;
+    };
+    step();
+    await settle();
+    state.xp.handQueue.push({ level: state.xp.level, cost: modules.cards.xpForNextLevel(state, ctx) });
+    modules.cards.openHand(state, ctx);
+    const hand = state.run.overlay;
+    if (hand?.kind !== 'hand') throw Error('expected a hand');
+    const pick = hand.cards.findIndex(c => c.item === 'spiked_flail' && c.isNew);
+    expect(pick).toBeGreaterThanOrEqual(0);
+    for (let i = 0; i < ctx.ticks(5) && state.run.gateTick < hand.inputFrom; i++) step();
+    step(pick);
+    expect(frameInfo('fx-flail/ball')).toBeNull();
+    beforeSheet = undefined;
+    const foe = modules.enemies.spawn(state, ctx, { body: 'enemy_la1_boar_raider', form: 'regular',
+      pos: { x: 1.6, y: 0 }, hpMult: 1, hp: 500, slot: -1 });
+    foe.spawnTick = foe.onScreenTick = -100;
+    foe.stunUntil = ctx.ticks(6);
+    let hits = 0;
+    const frames: string[] = [];
+    for (let i = 0; i < ctx.ticks(5); i++) {
+      const events = step();
+      if (i % ctx.ticks(1) === 0) await settle();
+      if (!events.some(e => e.type === 'enemyHit' && e.weapon === 'spiked_flail' && e.id === foe.id && !e.kind)) continue;
+      hits++;
+      const head = scene.list(state, 1).find(item => item.look === 'spiked_flail' && item.state === 'live')!;
+      layItem(head, { now: state.clock.tick, add: () => {}, picture: key => { frames.push(key); } });
+      if (frames.includes('fx-flail/ball')) break;
+    }
+    expect(hits).toBeGreaterThan(0);
+    expect(frames).toContain('fx-flail/ball');
+    expect(frames).toContain('fx-flail/chain');
+    expect(uploads.filter(src => src.startsWith(file))).toHaveLength(1);
   });
 
   it('recovers the first flail orbit after an offline preload and live miss', async () => {
