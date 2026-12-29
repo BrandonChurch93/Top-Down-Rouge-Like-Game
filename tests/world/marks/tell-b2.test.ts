@@ -1,7 +1,10 @@
+import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
+import type { PictureSink } from '../../../src/scenes/level/table';
 import { paintNumbers, REDUCE_MOTION_BIT } from '../../../src/world/marks/numbers';
 import { widths } from '../../../src/world/marks/paint';
 import { gatesTell } from '../../../src/world/marks/tell-b2';
+import { drop, hold, type PackJson } from '../../../src/world/sheets/pack';
 import { item, recorder, sidesOf } from './raster';
 
 it('B2 foam closes toward the inner circle without touching the locked 70° causeway', () => {
@@ -47,4 +50,44 @@ it('B2 foam closes toward the inner circle without touching the locked 70° caus
   expect(end.nearest).toBeLessThan(2.5);
   expect(mid.nearest).toBeCloseTo((start.nearest + end.nearest) / 2);
   expect(draw(.8, REDUCE_MOTION_BIT)).toEqual(mid);
+});
+
+it('carries the strike foam between the moving rows, behind every sign and clear of both banks', () => {
+  const key = 'finale-la3/enemy_la3_the_drowned_baron_k6';
+  const pack = JSON.parse(readFileSync('public/assets/la3/pack.json', 'utf8')) as PackJson;
+  const frame = pack.frames[key]!;
+  const loaded = { ...pack, frames: { [key]: frame } };
+  const n = paintNumbers(), w = widths(n, 1 / 64, true, 1 / 96);
+  const card = { kind: 'wedge', x: 4, y: -3, r: 5.5, hole: 2, dir: Math.PI / 2, half: 145 * Math.PI / 180 } as const;
+  const margin = Math.max(w.pale, w.dark + w.pale - n.outsetL);
+  function draw(t: number, flags = 0) {
+    const it = item('hazard', { form: 'tell', card: 'B2', lordMark: true, t, flags });
+    const { sink, parts } = recorder();
+    const radii: number[] = [];
+    const out: PictureSink = { ...sink, part(name, x, y, sx, sy, rot, _tint, _alpha, ax, ay, _add, x0, y0, x1, y1) {
+      expect(parts).toHaveLength(0);
+      expect(name).toBe(key);
+      expect([x0, x1].map(u => Math.round(frame.w * (ax! + (u - x) / sx)))).toEqual([148, 248]);
+      expect([y0, y1].map(v => Math.round(frame.h * (ay! + (v - y) / sy)))).toEqual([160, 182]);
+      const dx = x - card.x, dy = y - card.y, r = Math.hypot(dx, dy);
+      expect(dx * Math.cos(rot) + dy * Math.sin(rot)).toBeCloseTo(0);
+      const side = Math.abs(dx) * Math.cos(35 * Math.PI / 180) + dy * Math.sin(35 * Math.PI / 180);
+      expect(Math.min(side, r - card.hole, card.r - r) - Math.hypot(x1 - x, y1 - y)).toBeGreaterThanOrEqual(margin - 1e-8);
+      radii.push(r);
+    } };
+    gatesTell(it, card, out, n, w);
+    const bare = recorder();
+    gatesTell(it, card, bare.sink, n, w);
+    expect(parts).toEqual(bare.parts);
+    return radii;
+  }
+  expect(draw(0)).toHaveLength(0);
+  hold(loaded);
+  try {
+    const start = draw(0), mid = draw(.5), end = draw(1);
+    for (const row of [start, mid, end]) expect(row).toHaveLength(38);
+    expect(Math.max(...start)).toBeGreaterThan(Math.max(...end));
+    mid.forEach((r, i) => expect(r).toBeCloseTo((start[i]! + end[i]!) / 2));
+    expect(draw(.8, REDUCE_MOTION_BIT)).toEqual(mid);
+  } finally { drop(loaded); }
 });
