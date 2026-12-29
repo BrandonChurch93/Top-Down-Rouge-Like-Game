@@ -11,13 +11,30 @@ export function rideCaps(file: LayoutFile, screen: string, keys: Bindings, focus
   const family = keys.prompts;
   const { confirm, back } = fixedPlaces(family);
   const enter = padCap(confirm, family), leave = padCap(back, family);
-  const result = screen === 'victory' || screen === 'defeat';
+  const finale = screen === 'campaign_ending' || screen === 'credits';
+  const result = screen === 'victory' || screen === 'defeat' || finale;
   // The Results rivets and action lettering stay the same size at every text scale.
   const side = result ? 36 : 36 * file.text_scale;
   const face = (text: string, x: number, y: number): LayoutElement => ({
     name: 'cap ' + text, box: [x, y, side, side], part: 'key.square', style: 'small_bold', text, size: 26, scales: !result,
   });
   if (result) {
+    // First Credits splits the two key hints into separately numbered rows.
+    const onBack = screen === 'credits' && focus === 'back';
+    if (finale) file = { ...file, elements: file.elements.map(el => {
+      if (onBack && enter && el.name === 'credits panel') {
+        const arrow = el.children?.find(c => c.name === 'Back')?.box;
+        if (arrow && el.children) return { ...el, children: [...el.children,
+          face(enter, arrow[0]! + arrow[2]! - side / 2, arrow[1]! - side / 2)] };
+      }
+      if (!el.name.startsWith('key legend') || !el.children) return el;
+      return { ...el, children: el.children.map(c => {
+        if (onBack && c.name === 'legend WORLD MAP') return { ...c, text_key: 'menu.common.back' };
+        if (c.name === 'cap Enter' && enter) return { ...c, text: enter };
+        if (c.name === 'cap Esc' && leave) return { ...c, text: leave };
+        return c;
+      }) };
+    }) };
     // Follow the actual action, not the gold plate: Continue reuses Next Level's plate after a Lord.
     const button = file.elements.find(el => el.text_key === focus && !el.hidden
       && (el.role === 'primary' || el.role === 'secondary'));
