@@ -1,4 +1,6 @@
+import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
+import { drop, hold, type PackJson } from '../../../src/world/sheets/pack';
 import type { WorldItem } from '../../../src/contracts/world';
 import { enemyCardNumber } from '../../../src/data/enemy-card-measures';
 import { SceneModel } from '../../../src/scenes/level/model';
@@ -11,6 +13,39 @@ import { paintNumbers, REDUCE_MOTION_BIT } from '../../../src/world/marks/number
 import { hazard, warning, widths } from '../../../src/world/marks/paint';
 import { makeBed } from '../../sim/enemies/driver';
 import { inPart, recorder } from './raster';
+
+it('keeps the low painted Hellhound splash when the wall clips only the upper ring', ({ onTestFinished }) => {
+  const pack = JSON.parse(readFileSync('public/assets/common/pack.json', 'utf8')) as PackJson;
+  hold(pack);
+  onTestFinished(() => drop(pack));
+  const bed = makeBed(1, undefined, 'LA6.1');
+  const { state, ctx } = bed;
+  const x = state.rider.pos.x + 2.5, y = state.rider.pos.y;
+  const dog = bed.put(bodyId(bed.data, 'LA6', 'Hellhound'), 'regular', { x, y });
+  state.field.solids = [{ id: 1, class: 'wall', shape: solidCapsule(x, y - .36, 3, .1, 0) }];
+  const model = new SceneModel();
+  model.tick(state, []);
+  ctx.modules.enemies.kill(state, ctx, dog.id, null);
+  const pulse = state.hazards.find(h => h.own.hand === PULSE)!;
+  expect(pulse.phase).toBe('tell');
+  expect(clippedAt(state, pulse, x, y - .5)).toBe(true);
+  model.tick(state, ctx.takeEvents());
+  bed.step(pulse.liveAt - state.clock.tick);
+  do {
+    model.tick(state, []);
+    const edge = model.list(state, 0).find(v => v.kind === 'hazard' && v.id === pulse.id && v.edges)!;
+    expect(edge.paintCut).toBeDefined();
+    const { sink } = recorder(.026, state.clock.tick);
+    const coals: string[] = [];
+    sink.picture = key => coals.push(key);
+    sink.riderBox = sink.coverBox = sink.laidBox = () => null;
+    hazard(edge, sink);
+    expect(coals).toEqual(Array(3).fill('fx-cinder/cinder'));
+    bed.step();
+  } while (state.clock.tick < pulse.endAt);
+  model.tick(state, []);
+  expect(model.list(state, 0).some(v => v.id === pulse.id && v.kind === 'hazard')).toBe(false);
+});
 
 it('keeps the wall-side pulse visible over a body after a fatal Ram and clears it on the safe tick', () => {
   const bed = makeBed(1, undefined, 'LA6.1');

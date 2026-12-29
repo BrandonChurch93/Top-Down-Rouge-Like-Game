@@ -2,7 +2,7 @@ import type { WorldItem, WorldSink } from '../../contracts/world';
 import { chevronStep, paintNumbers, REDUCE_MOTION_BIT } from './numbers';
 import { widths } from './paint';
 import { CINDER_FALL } from './cinder-card';
-import { cutting } from './hole';
+import { cutting, cuttingCrop } from './hole';
 import { frameInfo } from '../sheets/pack';
 
 const coal = 'fx-cinder/cinder';
@@ -98,7 +98,11 @@ export function cinderFall(it: WorldItem, sink: WorldSink): void {
   const age = still ? 0 : ((now ?? liveAt) - liveAt) / (endAt - liveAt);
   const heat = 1 - age;
   const reach = s * (.57 + .23 * age);
-  if (painted && !cutting(sink, x, y, reach)) {
+  // The side coals span ±.17s vertically. The upright middle coal
+  // extends .8 of its length above the feet and .2 below. Test their
+  // actual bounds: the growing lateral reach is not vertical clearance.
+  if (painted && !cuttingCrop(sink, x, y, reach, .17 * s, 0) &&
+      !cuttingCrop(sink, x, y - .3 * .52 * s, .21 * s, .26 * s, 0)) {
     // Split the heat sideways at contact, flame ends meeting under the middle coal.
     for (const side of [-1, 1]) {
       sink.picture(coal, x + side * reach * .8, y, reach, .34 * s,
