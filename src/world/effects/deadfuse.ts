@@ -49,6 +49,8 @@
 // item's own share; what differs between two pops differs by the pop's own count: no clock of the machine, no chance
 // (tests/no-clock.test.ts).
 import type { WorldSink } from '../../contracts/world';
+import { burstLA5 } from '../bodies/burst-la5';
+import { FLAG } from '../sheets/words';
 import type { FrameBook, SettingsOf } from './steel';
 
 const TURN = Math.PI * 2;
@@ -349,7 +351,7 @@ export function deadFusePop(sink: WorldSink, book: FrameBook, p: DeadFusePop, pa
 }
 
 /** What the scene hands of a pop (src/contracts/world.ts, WorldItem). */
-interface PopItem { readonly id: number; readonly x: number; readonly y: number; readonly size: number; readonly t: number }
+interface PopItem { readonly id: number; readonly x: number; readonly y: number; readonly size: number; readonly t: number; readonly form?: string; readonly flags?: number }
 
 /**
  * THE PAINTER OF A LOOK, on the scene's item: x, y the death point, size the pop's radius, t the share of the pop's
@@ -361,6 +363,20 @@ export function deadFusePainter(look: DeadFuseLook, book: FrameBook, facts: () =
     const f = facts();
     if (!(item.t < 1)) return;
     const ago = Math.round(clamp01(item.t) * deadFuseLife(f));
+    if (look === 'dead_fuse' && item.form === 'enemy_la5_shatter_wisp') {
+      // Low broken spark and settling ice, never the hot vessel or a second fan.
+      const bright = settings ? settings(sink).brightness : 1;
+      const quiet = ((item.flags ?? 0) & FLAG.reduceMotion) !== 0;
+      if (ago < DEAD_FUSE.flashTicks && sink.flashing !== 'off') {
+        const alpha = bright * DEAD_FUSE.flashPaint[ago]! * (sink.flashing === 'reduced' ? DEAD_FUSE.flashReduced : 1);
+        sink.picture('fx-steel/spark-1', item.x, item.y, item.size * .48, item.size * .3,
+          0, DEAD_FUSE.warmWhite, alpha, .5, .5);
+      }
+      const rest = clamp01((ago - f.strikeTicks) / f.recoverTicks);
+      if (ago > 0) burstLA5(sink, item.x, item.y, item.size * .55,
+        quiet ? 1 : ago / f.strikeTicks, bright * Math.max(0, 1 - rest * 1.38), false);
+      return;
+    }
     deadFusePop(sink, book, { id: item.id, at: { x: item.x, y: item.y }, radiusL: item.size, ago, strikeTicks: f.strikeTicks, recoverTicks: f.recoverTicks, ...(settings ? { bright: settings(sink).brightness } : {}) }, look === 'dead_fuse_smoke' ? 'smoke' : 'ground');
   };
 }
