@@ -99,6 +99,14 @@ function painterOf(thing: Thing): WorldPainter {
     }
     shadowOf(sink, item.x, item.y, thing.wL, wide);
     const up = thing.hovers && !(item.flags & FLAG.reduceMotion) ? hoverOf(item.id, sink.now ?? 0) : 0;
+    // Two diminishing Horn chips on the far side of the actual gem.
+    // No extra clock: the direction stays legible through a Level Up hold.
+    if (thing.kind === 'gem' && item.state === 'magnet') {
+      const dx = Math.cos(item.angle), dy = Math.sin(item.angle);
+      const back = thing.wL / 2 + .12, alpha = (sink.brightnessPct ?? 100) / 100;
+      lay(sink, 'fx-rings/chip', item.x + dx * back, item.y - up + dy * back, .36, false, 0, WHITE, alpha);
+      lay(sink, 'fx-rings/chip', item.x + dx * (back + .2), item.y - up + dy * (back + .2), .22, false, 0, WHITE, .72 * alpha);
+    }
     // a chest the rider touched stands open until the rules open its screen and take it off the field
     const frame = thing.open && (item.flags & FLAG.set) ? thing.open : thing.frame;
     lay(sink, frame, item.x, item.y - up);
