@@ -650,7 +650,7 @@ function layTurn(sink: WorldSink, laid: LaidLength[], frames: TurnFrames, me: Mi
  */
 export function trailFire(book: FrameBook, settings: SettingsOf, mostAlpha: number, stampTicks: number, bandL: number, asOne = true): WorldPainter {
   return (item: WorldItem, sink: WorldSink): void => {
-    if (item.endAt !== undefined || !(item.size > 0) || !(bandL > 0)) return;
+    if (item.endAt !== undefined || item.trailCap === 'covered' || !(item.size > 0) || !(bandL > 0)) return;
     const dx = item.x2 - item.x, dy = item.y2 - item.y;
     const way = Math.hypot(dx, dy);
     const f = book(`${TRAIL_PART}/trail`);
@@ -708,7 +708,7 @@ export function trailFire(book: FrameBook, settings: SettingsOf, mostAlpha: numb
       const st = stretches[i]!;
       // A swept hoof burns one radius past either exposed end. Extend only the soft
       // paint, not the spine used to join stamps or the seam shared with a neighbour.
-      const from = st.from <= SLACK && (item.joined === 'none' || item.joined === 'far') ? -item.size : st.from;
+      const from = st.from <= SLACK && (item.joined === 'none' || item.joined === 'far' || item.trailCap === 'wider') ? -item.size : st.from;
       const to = way - st.to <= SLACK && (item.joined === 'none' || item.joined === 'near') ? way + item.size : st.to;
       const len = to - from;
       // end for end from both ends of the stamp inward: its first and its last stretch meet its neighbours as the whole stamp would
