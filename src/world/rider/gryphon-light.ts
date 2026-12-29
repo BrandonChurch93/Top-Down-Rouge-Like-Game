@@ -1,6 +1,13 @@
 export const GRYPHON = 'ride-mount_gryphon';
 export const FEATHERS = 'gryphon-light';
 
+// Centre of the crown along the top edge of each trimmed mounted pose.
+// The horse's socket is lower, in the path of the rider's forward swing.
+export const gryphonCrown: Record<string, number> = {
+  'gallop-1': 112, 'gallop-2': 111, 'gallop-3': 111, 'gallop-4': 116,
+  'gallop-5': 100, 'gallop-6': 105, 'halt-1': 100, 'halt-2': 101,
+};
+
 // Folded pinions traced in the trimmed ride-mounts.webp keys. The rump
 // and saddle move relative to the feather tips, especially on the rear.
 const contours: Record<string, readonly number[]> = {

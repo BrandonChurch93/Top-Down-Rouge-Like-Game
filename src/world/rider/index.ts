@@ -17,7 +17,7 @@ import { hitPulseRgb, lineColour, lineNumber, regularClipTable } from '../bodies
 import rigJson from './rig.json';
 import { fist, paintedSlope } from './lance-cut';
 import { beastMarks } from './beast-marks';
-import { FEATHERS, GRYPHON } from './gryphon-light';
+import { FEATHERS, GRYPHON, gryphonCrown } from './gryphon-light';
 
 /** A frame's size in L and its anchor as shares of it (the sheets' `frameInfo`). */
 export type FrameBook = (name: string) => { wL: number; hL: number; ax: number; ay: number } | null;
@@ -1430,6 +1430,12 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
       const [x, y, rot] = at[name] as [number, number, number];
       const [sx, sy, srot] = sweep[name] as [number, number, number];
       const beatX = (sx + more[0]! * lifted) * open, beatY = (sy + more[1]! * lifted) * open, beatRot = (srot + more[2]! * lifted) * open;
+      const crown = ownWings ? gryphonCrown[baseKey] : undefined;
+      if (crown !== undefined && name === high.ring) {
+        const centre = crown / 98.534446 - baseFrame.ax * baseFrame.wL;
+        const above = -baseFrame.ay * baseFrame.hL - .26;
+        return [frame, turnedAbout([centre + beatX, above + beatY], pose.pivot, pose.turn), rot + beatRot + pose.turn];
+      }
       return [frame, turnedAbout([x + stop[0]! * lifted + beatX, y + stop[1]! * lifted + beatY], pose.pivot, pose.turn), rot + stop[2]! * lifted + beatRot + pose.turn];
     };
     const farWing = ownWings ? null : lift(high.far), nearWing = ownWings ? null : lift(high.near), halo = lift(high.ring);
