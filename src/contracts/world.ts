@@ -419,6 +419,8 @@ export interface WorldItem extends Readonly<BossCues> {
   readonly bowLaunch?: { x: number; y: number; share: number; travel?: number } | undefined;
   /** Final dive heading in radians, held while a Hunt falcon strikes. */
   readonly falconApproach?: number | undefined;
+  /** Ground contacts still rooted by this particular closed Iron Snare. */
+  readonly snareCatches?: readonly { x: number; y: number }[] | undefined;
   /** Mounted lance only: the seated grip turns independently of the mount. */
   readonly lanceAngle?: number | undefined;
   /** Shared by the active thrust only, never its retained ground image. */

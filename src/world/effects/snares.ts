@@ -188,6 +188,17 @@ export function ironSnare(book: FrameBook, settings: SettingsOf, facts: SnareFac
       return;
     }
     if (item.state === 'held') {
+      // The burst can catch feet beyond the jaws. Join each surviving
+      // catch to the iron, not to the rider or the old burst perimeter.
+      const wire = item.snareCatches && book('fx-flail/chain');
+      if (wire) for (const foot of item.snareCatches!) {
+        const dx = foot.x - item.x, dy = foot.y - item.y;
+        const length = Math.hypot(dx, dy);
+        if (length <= ironR * SNARES.shut) continue;
+        const angle = Math.atan2(dy, dx);
+        const x = item.x + dx / 2, y = item.y + dy / 2;
+        sink.picture('fx-flail/chain', x, y, length, wire.hL, angle, WHITE, most, wire.ax, wire.ay, false);
+      }
       iron(item.y, SNARES.shut, most);
       return;
     }
