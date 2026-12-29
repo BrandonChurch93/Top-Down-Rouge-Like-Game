@@ -47,3 +47,39 @@ it('seats a picked Lance in one grip for its jab and returns to the Greatsword a
   }
   throw Error('No jab and return');
 });
+
+it('grips a picked Greatsword between Lance thrusts, then returns to the equipped Lance', () => {
+  const start = firstRideStart();
+  const loadout = { ...start.loadout, starter: 'knight_lance' };
+  const sim = createSim({ ...start, firstRun: false, loadout }, 1, 'computer', buildModules());
+  const { modules, state, ctx } = sim;
+  const scene = new SceneModel();
+  const { frames } = JSON.parse(readFileSync('public/assets/common/pack.json', 'utf8'));
+  const ride = riderPainter(k => frames[k]);
+  const foe = modules.enemies.spawn(state, ctx, { body: 'enemy_la1_boar_raider', form: 'regular',
+    pos: { x: -1.7, y: 0 }, hp: 500, hpMult: 1, slot: -1 });
+  foe.spawnTick = foe.onScreenTick = -100;
+  let cut = false;
+  for (let i = 0; i < ctx.ticks(2); i++) {
+    if (i === ctx.ticks(.4)) modules.cards.grant(state, ctx, 'greatsword');
+    const { events } = sim.step([{ type: 'face', side: -1, x: -STEER_GRID, y: 0 }]);
+    scene.tick(state, events);
+    const list = scene.list(state, 1);
+    const rider = asWorldItem(list.find(isKnight)!);
+    const keys: string[] = [];
+    ride(rider, { now: state.clock.tick, add() {}, picture(key) { keys.push(key); } });
+    expect(rider.starterId).toBe('knight_lance');
+    const sword = state.shapes.find(s => s.weapon === 'greatsword' && s.shape.kind === 'sector');
+    const lance = list.some(q => q.look === 'knight_lance' && q.shape === 'capsule' && q.endAt === undefined);
+    if (sword && !lance) {
+      expect(keys).toContain('rider/knight-greatsword');
+      expect(keys).not.toContain('rider/lance-shaft');
+      cut ||= sword.phase === 'live';
+    } else {
+      expect(keys).toContain('rider/lance-shaft');
+      expect(keys).not.toContain('rider/knight-greatsword');
+      if (cut && !sword) return;
+    }
+  }
+  throw Error('No Greatsword cut and return');
+});

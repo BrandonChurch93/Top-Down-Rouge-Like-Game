@@ -1318,8 +1318,9 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     const seat = [join.seat[0]!, join.seat[1]! - join.rise];
     // All seated passes use the same silhouette. The original key carries the lance.
     // The scene supplies a bearing only while the lance occupies the hand.
-    // Leave the actual loadout alone; the sword returns as the thrust ends.
-    const starter = item.lanceAngle !== undefined ? 'knight_lance' : item.starterId;
+    // A zero sweep is still a committed cut. Leave the actual loadout alone.
+    const starter = item.lanceAngle !== undefined ? 'knight_lance'
+      : item.swordSweep !== undefined ? 'greatsword' : item.starterId;
     const carry = starter === 'greatsword' || starter === 'longbow' || starter === 'spiked_flail'
       ? `knight-${starter}` : null;
     const seated = carry && frames(`${KNIGHT}/${carry}`) ? carry : 'knight';

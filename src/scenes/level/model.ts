@@ -7227,7 +7227,6 @@ export class SceneModel {
     if (r.starterId === 'longbow') r.bowShot = mountedBowShot(state, a, this.bowRelease);
     const carriesLance = r.starterId === LANCE_LOOK;
     if (carriesLance || r.starterId === 'greatsword') {
-      if (carriesLance) r.lanceAngle = aimAngle(state);
       for (let i = underKnight; i < endOfWeapons; i++) {
         const lane = this.pool[i]!;
         // Sunderlance keeps the starter id. Charge replaces it and may
@@ -7242,8 +7241,9 @@ export class SceneModel {
         break;
       }
     }
-    // Follow only the current sector, never a lingering flash of a previous cut.
-    if (r.starterId === 'greatsword' && r.lanceAngle === undefined) {
+    // A real lance lane keeps the grip. Between thrusts a picked sword
+    // borrows it for the current sector, never a retained flash.
+    if ((carriesLance || r.starterId === 'greatsword') && r.lanceAngle === undefined) {
       for (const sh of state.shapes ?? NO_SHAPES) {
         if (sh.weapon !== 'greatsword' || sh.shape.kind !== 'sector' || now < sh.from || now > sh.until) continue;
         const seen = this.shapesSeen.get(sh.id);
@@ -7260,6 +7260,7 @@ export class SceneModel {
         break;
       }
     }
+    if (carriesLance && r.lanceAngle === undefined && r.swordSweep === undefined) r.lanceAngle = aimAngle(state);
     // The links draw behind the rider, but follow the finished pose of this same picture.
     if (r.starterId === FLAIL_LOOK) {
       for (let i = underKnight; i < endOfWeapons; i++) {
