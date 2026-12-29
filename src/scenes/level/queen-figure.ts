@@ -12,11 +12,29 @@ const queen = 'enemy_la7_the_gloaming_queen';
 export function courtDouble(it: DrawItem, sink: PictureSink, state?: State | null): PictureSink | undefined {
   if (it.pale === undefined || it.look !== queen || !sink.part || state?.boss?.stage !== 'fight') return;
   const card = state.boss.own['card'];
-  if (card !== 'G6' && card !== 'G8') return;
+  if (card !== 'G2' && card !== 'G5' && card !== 'G6' && card !== 'G8') return;
   const strength = it.pale;
   // On the third wind-up key the copies yield to the real Queen. Hold
   // the bow through both sweeps so neither launch reads as a new caster.
   let bow = 0;
+  let offer = 0;
+  if (card === 'G2' || card === 'G5') {
+    const { step, from, until } = state.boss.own;
+    const t = typeof from === 'number' && typeof until === 'number' && until > from
+      ? ((sink.now ?? state.clock.tick) - from) / (until - from) : 0;
+    const ease = (v: number) => {
+      const u = Math.max(0, Math.min(1, v));
+      return u * u * (3 - 2 * u);
+    };
+    // No cast from either reflection. G2 holds still through the lock
+    // and bows late. G5 offers the hand on the second wind-up key.
+    if (it.flags & FLAG.reduceMotion) offer = card === 'G5' ? 1 : 0;
+    else {
+      if (step === 'strike') bow = ease(card === 'G2' ? 3 * t - 1.5 : 2 * t);
+      if (step === 'recovery') bow = 1 - ease(t);
+      if (card === 'G5') offer = step === 'tell' ? ease(5 * t - 1) : step === 'strike' ? 1 - bow : 0;
+    }
+  }
   if (card === 'G8') {
     const { step, from, until } = state.boss.own;
     bow = 1;
@@ -42,6 +60,17 @@ export function courtDouble(it: DrawItem, sink: PictureSink, state?: State | nul
     strip(0, .44, 1);
     strip(.44, .5, .68);
     strip(.5, .56, .32);
+    if (offer > 0) {
+      // Extend only the sleeve cuff and fingers (rows 116–131 on the
+      // 206 × 320 standing cut), pinned to the torso crop on either facing.
+      const wrist = b + .125 * w * offer;
+      const cuff = (left: number, right: number, width: number, origin: number) =>
+        sink.part!(key, origin, y, width, h, rot, 0xb8f4ff, alpha * strength * offer, ax, ay, false,
+          Math.min(left, right), y + (116 / 320 - ay) * h, Math.max(left, right), y + (132 / 320 - ay) * h);
+      const sleeve = 1.6 * w;
+      cuff(b, wrist, sleeve, wrist - (.845 - ax) * sleeve);
+      cuff(wrist, wrist + (187 / 206 - .845) * w, w, wrist - (.845 - ax) * w);
+    }
   };
   return out;
 }
