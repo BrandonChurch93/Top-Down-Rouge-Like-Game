@@ -721,14 +721,33 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     const display = register.fonts.display;
     if (display !== undefined && typeof FontFace !== 'undefined') {
       // The face's own figures are old-style; the screens were composed with the styles' features (lining, tabular).
-      const font = new FontFace(display.family, `url(${JSON.stringify(addressOf(display.file))})`, { weight: display.weights, ...(display.features !== undefined ? { featureSettings: display.features } : {}) });
+      const url = addressOf(display.file);
+      const loadFace = async (src: string): Promise<FontFace> =>
+        new FontFace(display.family, `url(${JSON.stringify(src)})`, { weight: display.weights, ...(display.features !== undefined ? { featureSettings: display.features } : {}) }).load();
+      // FontFace has no progress or abort hook. A silent first request can
+      // still win while the player tries a fresh URL. Only the winner is
+      // registered, so a late load can never reflow a screen already drawn.
+      const playerFace = async (): Promise<FontFace> => {
+        const first = loadFace(url);
+        const wait = 8_000;
+        let timer: ReturnType<typeof setTimeout> | undefined;
+        const timeout = () => new Promise<null>(resolve => { timer = setTimeout(() => resolve(null), wait); });
+        try {
+          const loaded = await Promise.race([first, timeout()]);
+          if (loaded) return loaded;
+          const either = Promise.any([first, loadFace(`${url}?retry=1`)]);
+          const recovered = await Promise.race([either, timeout()]);
+          if (!recovered) throw new Error('Display font timed out');
+          return recovered;
+        } finally { clearTimeout(timer); }
+      };
       faced = false;
-      faceComes = boundedKit(() => font.load()).then((loaded) => {
+      faceComes = (import.meta.env.LOCAL_PLAY ? playerFace() : boundedKit(() => loadFace(url))).then((loaded) => {
         document.fonts.add(loaded);
         face = `${JSON.stringify(display.family)}, ${STAND_IN_FACE}`;
         stamp += 1;
         faced = true;
-      }, () => { faults.push(addressOf(display.file)); faced = true; });
+      }, () => { faults.push(url); faced = true; });
       waits.push(faceComes);
     }
   }
