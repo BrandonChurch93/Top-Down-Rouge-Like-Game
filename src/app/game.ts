@@ -1821,6 +1821,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   const handInput = handPointer(
     core, driven, HAND_SCREEN, upright, refresh, controlsNow, barStands, BACK,
     { get taken() { return taken; }, get composed() { return composed; }, get stale() { return stale; },
+      steer: () => core.layout().family === 'sideways_phone' && !otherCommand() && !ordinaryContact()
+        && thumbs.aims() === null ? stick.pointer : null,
       busy: id => rest !== null || pick !== null || taps.waits(id) || taps.other(id) });
   const { controlAt, waitBackAt, onHandCard, phoneDown, landing } = handInput;
 

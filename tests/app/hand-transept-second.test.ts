@@ -71,6 +71,7 @@ function glass(c: Core, forms: ReturnType<typeof formsOf>) {
     onHand: !!picture && c.screen().id === HAND_STANDARD.id }));
   const pointer = handPointer(c, false, HAND_STANDARD.id, route, refresh, () => picture?.page.controls ?? [],
     () => false, BACK, { taken: null, stale: false, get composed() { return picture?.page ?? null; },
+      steer: () => thumbs.aims() === null ? stick.pointer : null,
       busy: n => !!rest || taps.waits(n) || taps.other(n) });
 
   function refresh(): void {
@@ -134,16 +135,20 @@ function glass(c: Core, forms: ReturnType<typeof formsOf>) {
     expect(count).toBe(1);
     return p;
   }
-  function press(id: string) {
+  function press(id: string, isPrimary = true) {
     const title = id === 'menu.title.ride';
     if (title) refresh();
     const hit = picture!.page.controls.find(t => t.id === id && t.enabled && !t.unseen)!;
     const pt = middle(hit.hit);
-    const down = { type: 'pointerdown', isPrimary: true, button: 0, buttons: 1, pointerId: 1, pointerType: 'touch' };
+    const down = { type: 'pointerdown', isPrimary, button: 0, buttons: 1, pointerId: 1, pointerType: 'touch' };
     margin.down(down, pt);
     expect(c.pressed(pt)).toBe(true);
     expect(tablet.down(down, pt)).toBeUndefined();
     const gate = pointer.phoneDown(down, pt);
+    if (!gate && !isPrimary) {
+      margin.up({ ...down, type: 'pointerup', buttons: 0 }, true);
+      return null;
+    }
     if (!gate) throw Error('Press refused: ' + id);
     c.setRideDevice('touch');
     touch = tabletTouch(c, down, picture!.page, picture!.frame, pt);
@@ -181,7 +186,7 @@ function glass(c: Core, forms: ReturnType<typeof formsOf>) {
       return tap.id;
     };
   }
-  return { paint, press, leave() { tablet.leave(); picture = null; } };
+  return { paint, press, stick, leave() { tablet.leave(); picture = null; } };
 }
 
 function top(t: Ink) {
@@ -545,12 +550,30 @@ for (const cadence of ['omit-one', 'every'] as const) {
     expect(settled.hits).toEqual(atRest.hits);
     expect(settled.hits.map(t => t.id).sort()).toEqual([...ids].sort());
     expect(c.replay()!.inputs.filter(i => i.type === 'pick').map(i => i.position)).toEqual([0]);
-    expect(app.press('card:2')!('tap')).toBe('card:2');
+    if (cadence === 'every') {
+      expect(app.press('card:2', false)).toBeNull();
+      const steer = (id: number) => app.stick.begin(id, 240, 825, { x: 240, y: 825 });
+      steer(1);
+      expect(app.press('card:2', false)).toBeNull();
+      app.stick.end();
+      steer(71);
+      const abandoned = app.press('card:2', false)!;
+      app.stick.end();
+      expect(abandoned('tap')).toBeNull();
+      expect(c.ui().handMoment?.name).toBe('rest');
+      expect(c.replay()!.inputs.filter(i => i.type === 'pick').map(i => i.position)).toEqual([0]);
+      credit(1);
+      steer(73);
+      expect(app.press('card:2', false)!('tap')).toBe('card:2');
+      expect(app.stick.pointer).toBe(73);
+    } else {
+      expect(app.press('card:2')!('tap')).toBe('card:2');
+    }
     credit(1);
     until(() => !hand());
     app.leave();
     expect(c.replay()!.inputs.filter(i => i.type === 'pick').map(i => i.position)).toEqual([0, 2]);
-    expect(state.build.weapons.map(w => w.item)).toContain('longbow');
+    expect(state.build.weapons.filter(w => w.item === 'longbow')).toMatchObject([{ rank: 1 }]);
     expect((await saves.retry()).saved).toBe(true);
     credit(2);
     const reopened = createSaves({ door: memoryDoor(new Map(store)) });

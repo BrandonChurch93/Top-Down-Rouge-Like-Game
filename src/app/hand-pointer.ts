@@ -12,7 +12,7 @@ type Hit = Composed['controls'][number];
 export function handPointer(core: Core, driven: boolean, HAND_SCREEN: string, upright: Route,
   refresh: () => void, controlsNow: () => Composed['controls'], barStands: () => boolean,
   BACK: string, live: { readonly taken: object | null; readonly composed: Composed | null;
-    readonly stale: boolean; busy(pointer: number): boolean }) {
+    readonly stale: boolean; busy(pointer: number): boolean; steer?(): number | null }) {
   // A fitted install or the ordinary second phone entrance starts this
   // obligation. Even a replacement without a HandFrame needs a paint.
   let visit: ReturnType<typeof secondEntrance> = null;
@@ -165,7 +165,11 @@ export function handPointer(core: Core, driven: boolean, HAND_SCREEN: string, up
       return null;
     }
     if (guarded && visit) {
-      if (!e.isPrimary || e.pointerType !== 'touch' || !painted() || opening || !shown || !visit.accepts(shown)) {
+      // Steering can own the primary touch throughout Level Up. Only a
+      // different finger can choose, and the same stick must still be held.
+      const steering = live.steer?.() ?? null;
+      if (steering === e.pointerId || (!e.isPrimary && steering === null) || e.pointerType !== 'touch'
+          || !painted() || opening || !shown || !visit.accepts(shown)) {
         if (e.pointerType !== 'touch' || !visit.current()) { visit.retire(); interrupt(); refresh(); }
         return null;
       }
@@ -175,14 +179,15 @@ export function handPointer(core: Core, driven: boolean, HAND_SCREEN: string, up
       if (!target) return null;
       // A lookup can itself rebind. Require the same painted press owner on
       // both sides. A read can repaint but never convert to an activation.
-      const valid = () => visit === deal && epoch === turn && painted() && !!shown && deal.accepts(shown);
+      const valid = () => visit === deal && epoch === turn && (live.steer?.() ?? null) === steering
+        && painted() && !!shown && deal.accepts(shown);
       let checked = false;
       return (hit: Hit | null) => {
         if (checked || hit !== target || landed !== page || !valid()) return null;
         checked = true;
         deal.grant(hit.id, hit.name);
         return (up: typeof e, end: Hit) => valid() && !!shown?.controls.includes(end) && up.pointerId === e.pointerId &&
-          up.pointerType === e.pointerType && up.isPrimary && end.id === target.id && end.name === target.name;
+          up.pointerType === e.pointerType && up.isPrimary === e.isPrimary && end.id === target.id && end.name === target.name;
       };
     }
     if (guarded && fitted && e.pointerType !== 'touch' && e.pointerType !== 'mouse') {
