@@ -1312,7 +1312,7 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     const cos = Math.cos(lean), sin = Math.sin(lean);
     const bend: PictureBend | undefined = pose.dx || pose.dy || brace || reach
       ? { dx: pose.dx + brace + hand * reach * cos, dy: pose.dy + reach * sin, from: 0, to: HELM_Y, ...(Math.abs(w) === 1 ? { seated: true as const } : {}),
-          ...(bow ? { bowPull: bow.pull } : {}), ...(turn === undefined ? {} : { swordTurn: turn }) } : undefined;
+          ...(bow ? { bowPull: bow.pull } : {}), ...(turn === undefined ? {} : { swordTurn: turn, swordReach: reach }) } : undefined;
     const key = starter === 'knight_lance' && item.lanceAngle !== undefined && frames('rider/knight');
     const grip = key && lanceGrip(item, sink, key, pose);
     const cut = (name: string): string => grip && name.endsWith('knight') ? name + '-grip' : name;

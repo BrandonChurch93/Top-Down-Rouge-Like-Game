@@ -1587,6 +1587,8 @@ export interface PictureBend {
   readonly bowPull?: number;
   /** Turn of the mounted Greatsword about the forward glove, in local radians. */
   readonly swordTurn?: number;
+  /** Forward extension in local L already included in the seated displacement. */
+  readonly swordReach?: number;
 }
 
 /**
