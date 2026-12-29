@@ -82,9 +82,13 @@ export function paintDrumRelease(fight: BossFight, sink: WorldSink, state: State
 
 /** The solid and its line are already gone on the contact tick. Use the
  * recorded break, not the Titan's feet (it may already be stepping away). */
-export function paintDrumBreak(fight: BossFight, sink: WorldSink): void {
-  if (fight.stage !== 'fight' || !fight.own[LOOSE_DRUM_KEY] || sink.now === undefined) return;
-  const { brokeAt, brokeX, brokeY, brokeOn } = looseDrumOwn(fight);
+export function drumContact(fight: BossFight) {
+  if (fight.stage === 'fight' && fight.own[LOOSE_DRUM_KEY]) return looseDrumOwn(fight);
+}
+
+export function paintDrumBreak(contact: ReturnType<typeof drumContact>, sink: WorldSink): void {
+  if (!contact || sink.now === undefined) return;
+  const { brokeAt, brokeX, brokeY, brokeOn } = contact;
   if (brokeAt < 0) return;
   const hit = brokeOn === 'titan';
   const t = (sink.now - brokeAt) / (stepHz() * (hit ? .36 : .22));

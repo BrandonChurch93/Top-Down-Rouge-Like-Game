@@ -28,7 +28,7 @@ import { queenCounter } from '../../world/queen-counter';
 import { thornString } from '../../world/thorn-string';
 import { wyrmCounter } from '../../world/wyrm-counter';
 import { fusedBand } from '../../world/fused-groove';
-import { looseDrum, paintDrumBreak, paintDrumRelease, paintLooseDrum } from '../../world/loose-drum';
+import { drumContact, looseDrum, paintDrumBreak, paintDrumRelease, paintLooseDrum } from '../../world/loose-drum';
 import { marshCounter, marshVent } from '../../world/marsh-counter';
 import { paintSeraphHead, seraphHead } from '../../world/seraph-head';
 import { stepPlates } from '../../world/step-plates';
@@ -372,6 +372,9 @@ function makeLayer(most = 0): Layer {
 }
 
 export class LevelView implements LevelScene {
+  // The signature records contact even when a lethal cut removes the
+  // fight in that same tick. Only the sparks survive onto the death cut.
+  private titanContact: ReturnType<typeof drumContact>;
   readonly root = new Container();
   /** The picture of the tick, and over it the picture before a cut while Reduce motion's cross-fade runs. */
   private readonly world = makeLayer();
@@ -931,6 +934,7 @@ export class LevelView implements LevelScene {
     }
     // A ride's first step is taken: the cap's program was made by the pictures before it (warmCap).
     this.warmCap.visible = false;
+    if (state.boss) this.titanContact = drumContact(state.boss);
     this.model.tick(state, events);
   }
 
@@ -1329,6 +1333,9 @@ export class LevelView implements LevelScene {
           // The suspended weapon is not part of the rider's occlusion box.
           this.riderLaying = false;
           bellToll(this.litState, it, sink);
+        } else if (it.kind === 'enemy' && it.look === 'enemy_la8_gold_seam_titan' && !it.line &&
+            it.deadAt !== undefined && !this.litState.boss && this.titanContact?.brokeOn === 'titan') {
+          paintDrumBreak(this.titanContact, asWorldSink(sink));
         } else if (it.kind === 'enemy' && it.look === 'enemy_la5_icebound_mortarman' && !it.line) {
           frostPressure(asWorldItem(it), asWorldSink(sink));
         } else if (it.kind === 'arena' && !it.line && it.form !== 'dead') {
@@ -1347,7 +1354,7 @@ export class LevelView implements LevelScene {
             paintDrumRelease(fight, asWorldSink(sink), this.litState);
             const drum = looseDrum(fight, this.litState);
             if (drum) paintLooseDrum(drum, asWorldSink(sink));
-            paintDrumBreak(fight, asWorldSink(sink));
+            paintDrumBreak(drumContact(fight), asWorldSink(sink));
           }
         } else if (it.look === 'enemy_la2_hollowmoon_owl') {
           bareWing(it, this.litState.boss, sink);
@@ -2464,6 +2471,7 @@ export class LevelView implements LevelScene {
 
   reset(): void {
     this.model.reset();
+    this.titanContact = undefined;
     this.warmCap.visible = true;
     this.endGate = -1;
     delete this.sink.sinceEnd;
