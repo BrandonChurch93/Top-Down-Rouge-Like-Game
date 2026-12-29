@@ -2,7 +2,7 @@ import type { WorldItem, WorldSink } from '../contracts/world';
 import { kitCardNumber } from '../data/kit-cards';
 import { settingNumber } from '../data/settings';
 import type { BombardierOwn } from '../sim/boss/bombardier';
-import { BACKDRAFT_BLOOM_KEY } from '../sim/boss/bombardier-la2';
+import { BACKDRAFT_BLOOM_KEY, bloomOwn } from '../sim/boss/bombardier-la2';
 import type { State } from '../sim/contract/index';
 import { ticksOf } from '../sim/contract/ticks';
 import { kegLobAt, KEGS } from './effects/kegs';
@@ -13,7 +13,7 @@ const gold = 0xffc32e;
 
 // The Rotcap's held bulb has two ochre cheeks divided by a bark seam.
 // Rotate the seam and freckles with the skin, not the light on the cap.
-function bulb(s: WorldSink, x: number, y: number, r: number, turn: number) {
+function bulb(s: WorldSink, x: number, y: number, r: number, turn: number, filled = false) {
   const a = turn - .75, c = Math.cos(a), d = Math.sin(a);
   s.add('disc', x, y, r, r, 0, bark, 1);
   s.add('disc', x, y, r*.89, r*.89, 0, rind, 1);
@@ -24,7 +24,15 @@ function bulb(s: WorldSink, x: number, y: number, r: number, turn: number) {
     s.add('disc', u - side*c*r*.39, v - side*d*r*.39, r*.11, r*.11, 0, moss, 1);
   }
   s.add('disc', x, y, r, r*.15, a, bark, 1);
-  s.add('disc', x, y - r*.04, r*.85, r*.064, a, 0xa57633, 1);
+  if (filled) {
+    // Carry the swallowed cloud in the rolling seam, never on the safe floor.
+    for (const step of [-1, 0, 1]) {
+      const px = x + step*c*r*.46, py = y + step*d*r*.46;
+      const puff = r*(step === 0 ? .31 : .23);
+      s.add('disc', px, py, puff, puff, 0, 0x292535, 1);
+      s.add('disc', px, py, puff*.82, puff*.82, 0, 0xbcbcc4, 1);
+    }
+  } else s.add('disc', x, y - r*.04, r*.85, r*.064, a, 0xa57633, 1);
   s.add('disc', x - r*.29, y - r*.54, r*.2, r*.09, -.43, 0xffedaf, .9);
 }
 
@@ -43,7 +51,7 @@ export function blackwoodBomb(state: State, it: Bomb, sink: WorldSink): boolean 
     const cx = x - Math.cos(angle)*size, cy = y - Math.sin(angle)*size;
     const turn = still ? 0 : (it.flown ?? 0)/size;
     sink.add('disc', cx, cy, size, size*.42, 0, bark, .42);
-    bulb(sink, cx, cy - size*(2*KEGS.rollLift + .065*Math.sin(2*turn)), size, turn);
+    bulb(sink, cx, cy - size*(2*KEGS.rollLift + .065*Math.sin(2*turn)), size, turn, bloomOwn(fight).earned);
   } else if (it.look === 'keg_set') {
     const r = size*.21;
     sink.add('disc', x, y, r*1.32, r*.48, 0, bark, .48);
