@@ -996,12 +996,12 @@ export interface WorldDoor {
   /**
    * THE WARMING (the lead's YES of Dec 5, 2026, 9:10 PM MT): for the one who knows a level before it is
    * entered (the Title, before RIDE is pressed). The land's pack.json and the sheets `enter(level, shown)`
-   * would load are asked of the net and left to the browser: no picture is decoded, no texture is made,
-   * nothing is for the card and nothing of the door's answers changes; the level's own `enter` asks for the
-   * same files and the browser's store answers. A pack that stands is asked for the level's groups that do not
+   * would load are asked of the net: no picture is decoded and no texture is made. In local play, a land's
+   * opening ride can take the compressed sheets straight from that manifest. Other loads use the browser
+   * cache. A pack that stands is asked for the level's groups that do not
    * stand alone; a pack whose load is on its way, a land with no pack and the shared pack are left alone.
    * No file is asked for twice by `warm` and `ahead` together, unless it did not come; the pack's list is
-   * kept until the land is entered, and no longer. Answers nothing, never throws, writes no fault. Nothing under Node.
+   * kept until entry or, in local play, a change of land. Answers nothing, never throws, writes no fault. Nothing under Node.
    */
   warm?(level: string, shown?: readonly Shown[]): void;
 }
@@ -1143,11 +1143,12 @@ export function install(base: string = ASSETS, packs: readonly string[] = PACKS)
       asking = { level, parts };
       // the enter's own count says the bytes from here on
       warmed = null;
-      // The local copy already asked for this manifest at Title. Consume
-      // it once, so a failed entry's next attempt still gets a fresh list.
+      // Only the selected land can use its preload. Release the other
+      // manifests and their compressed sheets; retries need a fresh list.
       const dir = `${base}${land}/`;
       const manifest = import.meta.env?.LOCAL_PLAY ? lists.get(dir) : undefined;
-      lists.delete(dir);
+      if (import.meta.env?.LOCAL_PLAY) lists.clear();
+      else lists.delete(dir);
       const starter = level === 'LA1.1' && ((opening && ride === null) ||
         (standing.get(land)?.opening?.renew && ride?.clock.tick === 0 &&
           ride.meta.start.firstRun && ride.meta.start.loadout.mount === 'mount_destrier' &&
@@ -1258,6 +1259,10 @@ export function install(base: string = ASSETS, packs: readonly string[] = PACKS)
     warm: (level, shown) => {
       const pack = packOf(level);
       if (pack === SHARED || !packs.includes(pack) || !canLoad() || coming.has(pack)) return;
+      if (import.meta.env?.LOCAL_PLAY) {
+        // Drop a superseded selection even if its list is still in flight.
+        for (const dir of lists.keys()) if (dir !== `${base}${pack}/`) lists.delete(dir);
+      }
       const here = standing.get(pack);
       const mine: Warmed = { level, files: null, said: 0 };
       // the sheets this warming asks for, with the bytes their list names (null where it names none)
@@ -1266,8 +1271,9 @@ export function install(base: string = ASSETS, packs: readonly string[] = PACKS)
       };
       if (!here) {
         warmed = mine;
+        const opening = omitWallRuns(level);
         warmPack(pack, (json) => { const groups = openingGroups(level, groupsOf(json, level, shown ?? null)); note(json, (g) => g === undefined || groups === null || groups.includes(g)); return groups; }, base, fetched, lists,
-          !!import.meta.env?.LOCAL_PLAY && level === 'LA1.1', omitWallRuns(level));
+          !!import.meta.env?.LOCAL_PLAY && opening, opening);
         return;
       }
       if (typeof here.loaded.has !== 'function') return;
