@@ -1,3 +1,4 @@
+import { clipboardReply } from './code-hand';
 import { codePanel } from './code-panel';
 import type { Core } from './core';
 
@@ -13,11 +14,12 @@ export function exportCodeHand(core: Pick<Core, 'screen' | 'exported' | 'tipLeav
       const from = core.screen();
       let copied = false;
       try {
-        if (navigator.clipboard?.writeText) {
-          await navigator.clipboard.writeText(code);
+        const write = navigator.clipboard?.writeText?.(code);
+        if (write) {
+          await clipboardReply(write);
           copied = true;
         }
-      } catch { /* Permission denied or unavailable in this browser. */ }
+      } catch { /* Denied, unavailable, or still waiting for permission. */ }
       if (ticket !== request || core.screen().id !== from.id || core.screen().moment !== from.moment) return;
       core.exported(copied);
       // The storage banner replaces the normal Settings copy tip. Confirm
